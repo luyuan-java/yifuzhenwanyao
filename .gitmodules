@@ -1,0 +1,16 @@
+[submodule "yifuzhenwanyao-art"]
+	path = yifuzhenwanyao-art
+	url = ../yifuzhenwanyao-art.git
+	branch = main
+[submodule "yifuzhenwanyao-client"]
+	path = yifuzhenwanyao-client
+	url = ../yifuzhenwanyao-client.git
+	branch = main
+[submodule "yifuzhenwanyao-server"]
+	path = yifuzhenwanyao-server
+	url = ../yifuzhenwanyao-server.git
+	branch = main
+[submodule "yifuzhenwanyao-battle-server"]
+	path = yifuzhenwanyao-battle-server
+	url = ../yifuzhenwanyao-battle-server.git
+	branch = main
