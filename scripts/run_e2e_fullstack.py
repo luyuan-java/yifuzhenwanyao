@@ -228,10 +228,10 @@ def main() -> int:
 
         print("=== [4/6] Verifying 2-player co-op room, shared team theme & live WSS battle ===")
         st, _, rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
-            "playerId": p1, "mode": "coop", "maxPlayers": 4, "heroId": "hero_daotong",
+            "playerId": p1, "mode": "coop", "maxPlayers": 5, "heroId": "hero_daotong",
             "affixes": ["affix_festive_bounty", "affix_swift_wind"]
         })
-        assert st == 200 and rm["ok"]
+        assert st == 200 and rm["ok"] and rm["room"]["maxPlayers"] == 5
         room_id = rm["room"]["roomId"]
         room_code = rm["room"]["roomCode"]
 

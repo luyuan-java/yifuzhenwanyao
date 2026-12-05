@@ -1,9 +1,13 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
-## 2026-12-05（续）· 4 开 WebGL 多人客户端构建、账号隔离与一键联机托管
+## 2026-12-05（续）· 5 人开黑上限升级、4 开 WebGL 客户端构建、账号隔离与一键联机托管
 
 ### 本次交付与核验
-1. **WebGL 多人联机客户端多开隔离与自动入战**：
+1. **最大组队人数升级为 5 人（全栈统一对齐）**：
+   - `yifuzhenwanyao-server/yifu_platform`：`CreateRoom` 上限与默认值升至 5 人，新增 `TestFivePlayerPartyCap` 单测核验 5 人正常入队、第 6 人返回 `400 room is full`（修改上游文件数仍为 0）；
+   - `yifuzhenwanyao-battle-server`：战斗房上限与 `GetOrCreateFromTicket` 默认升至 5 人，玩家出生点改为按 `2π / maxPlayers` 五方位均匀环布避免第 5 人与 1 号位重叠，怪物上限与血量平滑适配 1~5 人；
+   - `yifuzhenwanyao-client`：开黑建房默认请求 `maxPlayers = 5`，结算弹窗 3~5 人自动切紧凑排版防溢出，WebGL 槽位支持 `slot=5`（`五行道友5号`）；`scripts/run_e2e_fullstack.py` 同步校验 `maxPlayers == 5`。
+2. **WebGL 多人联机客户端多开隔离与自动入战**：
    - `yifuzhenwanyao-client/Assets/Plugins/WebGL/YifuWebSocketBridge.jslib`：显式声明 Unity 7000 Emscripten `__deps`（`$UTF8ToString` / `$SendMessage` / `$lengthBytesUTF8` / `$stringToUTF8`），并隔离已关闭旧 Socket 回调防止重连串扰；
    - `yifuzhenwanyao-client/Assets/Scripts/Platform/WebGlMiniGamePlatformService.cs`：支持按 URL 查询参数 `?slot=1..4` 与 `?name=` 独立生成 `deviceId`（`web_slot_1..4`）及道家昵称，避免同机多浏览器窗口共享 `PlayerPrefs` 撞号；
    - `yifuzhenwanyao-client/Assets/Scripts/Game/YifuMultiplayerGameController.cs`：支持 `?api=` / `?ws=` / `?hero=` 参数覆盖；入队后每 1.2s 自动同步房间成员与状态，**房主点击【立即开战】后，2/3/4 号队友自动获取战斗票据并同步进入同一场实时多人战斗**；
