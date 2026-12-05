@@ -1,5 +1,23 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-05（续）· 4 开 WebGL 多人客户端构建、账号隔离与一键联机托管
+
+### 本次交付与核验
+1. **WebGL 多人联机客户端多开隔离与自动入战**：
+   - `yifuzhenwanyao-client/Assets/Plugins/WebGL/YifuWebSocketBridge.jslib`：显式声明 Unity 7000 Emscripten `__deps`（`$UTF8ToString` / `$SendMessage` / `$lengthBytesUTF8` / `$stringToUTF8`），并隔离已关闭旧 Socket 回调防止重连串扰；
+   - `yifuzhenwanyao-client/Assets/Scripts/Platform/WebGlMiniGamePlatformService.cs`：支持按 URL 查询参数 `?slot=1..4` 与 `?name=` 独立生成 `deviceId`（`web_slot_1..4`）及道家昵称，避免同机多浏览器窗口共享 `PlayerPrefs` 撞号；
+   - `yifuzhenwanyao-client/Assets/Scripts/Game/YifuMultiplayerGameController.cs`：支持 `?api=` / `?ws=` / `?hero=` 参数覆盖；入队后每 1.2s 自动同步房间成员与状态，**房主点击【立即开战】后，2/3/4 号队友自动获取战斗票据并同步进入同一场实时多人战斗**；
+   - 新增全屏响应式 WebGL 模板 `Assets/WebGLTemplates/YifuResponsive/index.html` 与菜单/CLI 一键构建入口 `YifuGameSceneBuilder.BuildWebGLClient`（开启 `insecureHttpOption=AlwaysAllowed`、`runInBackground=true`、`WebGLCompressionFormat.Disabled`）。
+2. **4 端口 WebGL 独立托管与 2×2 四开联机控制台（全仓库相对路径，换机可复现）**：
+   - 新增 `scripts/serve_4_webgl_clients.py`：在 `127.0.0.1:18090` 提供 2×2 四开同屏联机控制台与 `/healthz`，并在 `18091..18094` 四个独立 Origin 端口分别托管 `yifuzhenwanyao-client/Builds/WebGL`；
+   - 新增 `scripts/start_4_webgl_clients.ps1`：一键拉起本地双服（`:18081` / `:18082`）与 4 客户端 WebGL 服务（缺构建时可加 `-Rebuild` 自动定位本机 Unity 构建）。
+3. **实证验收**：
+   - Unity 7000.0.0a22 批处理 `BuildWebGLClient` 零报错构建成功（`IntegrationReports/webgl-build-report.json`，`totalErrors: 0`）；
+   - 浏览器加载 `http://127.0.0.1:18090/` 后，平台服日志证实 4 个 WebGL 客户端（`p_webgl_web_slot_1..4`）均以独立身份登录，且完成真实 WebSocket 实时战斗与 HMAC 结算回调；
+   - 全栈 `python scripts/run_e2e_fullstack.py` 100% 通过。
+
+---
+
 ## 2026-12-05 · Unity 7000 粉屏/精灵合批根因修复、OpenAI 生图日光春节战场地标升级与战斗技能 HUD 闭环
 
 ### 根因修复与交付核验
