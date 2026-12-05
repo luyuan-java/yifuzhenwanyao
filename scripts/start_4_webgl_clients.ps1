@@ -126,8 +126,8 @@ $portalUrl = "http://127.0.0.1:$WebBasePort/"
 $clientUrls = @(
     "http://127.0.0.1:$($WebBasePort+1)/?slot=1&hero=hero_daotong&api=http://127.0.0.1:$PlatformPort&ws=ws://127.0.0.1:$BattlePort",
     "http://127.0.0.1:$($WebBasePort+2)/?slot=2&hero=hero_lingyi&api=http://127.0.0.1:$PlatformPort&ws=ws://127.0.0.1:$BattlePort",
-    "http://127.0.0.1:$($WebBasePort+3)/?slot=3&hero=hero_leixiu&api=http://127.0.0.1:$PlatformPort&ws=ws://127.0.0.1:$BattlePort",
-    "http://127.0.0.1:$($WebBasePort+4)/?slot=4&hero=hero_daotong&api=http://127.0.0.1:$PlatformPort&ws=ws://127.0.0.1:$BattlePort"
+    "http://127.0.0.1:$($WebBasePort+3)/?slot=3&hero=hero_huofu&api=http://127.0.0.1:$PlatformPort&ws=ws://127.0.0.1:$BattlePort",
+    "http://127.0.0.1:$($WebBasePort+4)/?slot=4&hero=hero_jianxia&api=http://127.0.0.1:$PlatformPort&ws=ws://127.0.0.1:$BattlePort"
 )
 
 Write-Output "=== 《一符镇万妖》4 WebGL 客户端已就绪 ==="

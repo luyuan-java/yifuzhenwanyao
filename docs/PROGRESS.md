@@ -1,5 +1,28 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-05（续 2）· 全端拉收闭环落地（5 英雄 + 满屏特效皮肤 + 平台落盘/验签/埋点 + 高转化结算触点）
+
+### 本次交付与核验
+1. **OpenAI API (`gpt-image-2.6-sunburst` / `max`, DPAPI Slot 1) 新增 2 位可玩英雄与 2 套满屏技能弹幕特效**：
+   - 新增 4 项 1024×1024 透明 PNG 与 `.generation.json` 回执，同步写入 `yifuzhenwanyao-art`（Git LFS）与 `yifuzhenwanyao-client` 双图鉴（总运行图增至 **248 项**，Actor 增至 **13 个 / 52 帧**）：
+     - `hero_huofu.png`（第 4 英雄 **赤焰符师** · 三昧火符 / 赤焰招财阵）
+     - `hero_jianxia.png`（第 5 英雄 **玉衡剑侠** · 八卦旋镖 / 玉衡万刃阵）
+     - `vfx_proj_golden_ingot.png`（金元宝祥云符法弹幕特效，局内全队 5 人实时可见）
+     - `vfx_proj_peach_sword.png`（桃花御剑新春飞剑弹幕特效，局内全队 5 人实时可见）
+2. **平台服商用基建落地（`yifuzhenwanyao-server/yifu_platform`，修改上游文件数仍为 0）**：
+   - 新增 `internal/store/filestore.go` 原子 JSON 文件持久化落盘（`YIFU_DATA_FILE`，跨进程重启完整恢复玩家资产、订单账本、结算幂等表与漏斗统计）；
+   - 新增幂等订单验签与订单账本接口 `POST /api/v1/payments/verify`、`GET /api/v1/orders`，以及转化漏斗上报/汇总接口 `POST /api/v1/analytics/event`、`GET /api/v1/analytics/summary`；
+   - 扩充 0 数值商城目录至 17 项 SKU（含五英雄春节外观、3 套满屏技能特效、¥38 五福临门五人开黑合集、房主共享全队 5 人的 DLC `dlc_classic_heroes_gallery`），单测新增 `TestPersistencePaymentVerifyAndAnalyticsFunnel` 核验落盘恢复与签名防伪。
+3. **战斗服 5 英雄与局内特效皮肤实时透传（`yifuzhenwanyao-battle-server`）**：
+   - 新增 `hero_huofu` / `hero_jianxia` 及专属大招，票据与实时快照透传 `equippedVfxId` / `vfxSkinId`，全队 5 人局内实时可见队友装备的金元宝/桃花御剑/瑞雷金龙特效（严格 0 伤害/0 冷却变化）。
+4. **客户端高转化触点与小游戏/全端渠道桥接（`yifuzhenwanyao-client`）**：
+   - 大厅同排展示 **5 位道家英雄**（5 人开黑不撞角）；房内共享主题条显示分享者昵称与一键「同款主题」入口；
+   - 商城升级 5 类页签 + 分页浏览全部 17 SKU，现金直购走 `/api/v1/payments/verify` 幂等落账；
+   - **结算页三大情绪高点触点**：永不过期游历通行证实时进度条 + 「¥18 永久解锁立领典藏」按钮、队友行一键「赠福礼」（直连 `/api/v1/shop/gift`）、小游戏/网页端合规自愿福利 + 「¥12 永久免广告」快捷入口；
+   - `YifuWebSocketBridge.jslib` 新增微信/抖音/快手/QQ 小游戏分享、激励视频与虚拟支付原生桥接函数。
+
+---
+
 ## 2026-12-05（续）· 5 人开黑上限升级、4 开 WebGL 客户端构建、账号隔离与一键联机托管
 
 ### 本次交付与核验

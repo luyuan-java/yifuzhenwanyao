@@ -156,6 +156,7 @@ def main() -> int:
     subprocess.run(["go", "build", "-o", str(battle_bin), "./cmd/battle-server"], cwd=BATTLE_DIR, check=True)
     subprocess.run(["go", "build", "-o", str(platform_bin), "./cmd/platform-server"], cwd=PLATFORM_DIR, check=True)
 
+    e2e_data_file = ROOT / ".local-data" / f"e2e_platform_{int(time.time() * 1000)}.json"
     env = os.environ.copy()
     env.update({
         "YIFU_BATTLE_SHARED_SECRET": SHARED_SECRET,
@@ -164,6 +165,7 @@ def main() -> int:
         "YIFU_BATTLE_HTTP_URL": BATTLE_URL,
         "YIFU_BATTLE_WS_URL": f"ws://127.0.0.1:{BATTLE_PORT}",
         "YIFU_PLATFORM_PUBLIC_URL": PLATFORM_URL,
+        "YIFU_DATA_FILE": str(e2e_data_file),
         "YIFU_REWARDED_AD_ENABLED": "false",
     })
 
@@ -224,7 +226,19 @@ def main() -> int:
             "fromPlayerId": p1, "toPlayerId": p2, "itemId": "emote_pack_spring_coop", "payWithCoins": False
         })
         assert st == 200 and gift["combatBonus"] == 0 and "emote_pack_spring_coop" in gift["giftedItemIds"]
-        print("  [PASS] Tiered monetization, ad-free bypass, 0-P2W shop & friend gifting verified.")
+        st, _, vpay = http_req("POST", f"{PLATFORM_URL}/api/v1/payments/verify", {
+            "playerId": p1, "platformId": "steam", "itemId": "dlc_classic_heroes_gallery",
+            "receiptId": "e2e_steam_dlc_001", "amountCentsCny": 1800
+        })
+        assert st == 200 and vpay["ok"] and not vpay["duplicate"] and vpay["combatBonusGranted"] == 0
+        st, _, vpay_dup = http_req("POST", f"{PLATFORM_URL}/api/v1/payments/verify", {
+            "playerId": p1, "platformId": "steam", "itemId": "dlc_classic_heroes_gallery",
+            "receiptId": "e2e_steam_dlc_001", "amountCentsCny": 1800
+        })
+        assert st == 200 and vpay_dup["ok"] and vpay_dup["duplicate"]
+        st, _, summary = http_req("GET", f"{PLATFORM_URL}/api/v1/analytics/summary")
+        assert st == 200 and summary["ok"] and summary["totalOrders"] >= 3 and summary["totalRevenueCentsCny"] >= 1800
+        print("  [PASS] Tiered monetization, ad-free bypass, 0-P2W shop, idempotent payment verify, analytics funnel & friend gifting verified.")
 
         print("=== [4/6] Verifying 2-player co-op room, shared team theme & live WSS battle ===")
         st, _, rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {

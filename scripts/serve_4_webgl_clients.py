@@ -23,8 +23,8 @@ DEFAULT_BUILD_DIR = ROOT / "yifuzhenwanyao-client" / "Builds" / "WebGL"
 CLIENT_SLOTS = [
     {"slot": 1, "port_offset": 1, "name": "清风道童1号", "hero": "hero_daotong", "role": "房主 · 青云符剑"},
     {"slot": 2, "port_offset": 2, "name": "药王灵医2号", "hero": "hero_lingyi", "role": "队友 · 回春符阵"},
-    {"slot": 3, "port_offset": 3, "name": "天师雷修3号", "hero": "hero_leixiu", "role": "队友 · 掌心雷符"},
-    {"slot": 4, "port_offset": 4, "name": "招财道友4号", "hero": "hero_daotong", "role": "队友 · 招财聚宝"},
+    {"slot": 3, "port_offset": 3, "name": "赤焰符师3号", "hero": "hero_huofu", "role": "队友 · 三昧火符"},
+    {"slot": 4, "port_offset": 4, "name": "玉衡剑侠4号", "hero": "hero_jianxia", "role": "队友 · 八卦旋镖"},
 ]
 
 
