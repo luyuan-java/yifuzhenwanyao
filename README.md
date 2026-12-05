@@ -6,10 +6,10 @@
 
 | 子模块目录 | GitHub 仓库 | 可见性 | 职责定位 |
 |---|---|---|---|
-| `yifuzhenwanyao-art` | `https://github.com/luyuan-java/yifuzhenwanyao-art` | **Private** | Git LFS 瘦身正式美术仓（463 项审核美术：242 无损运行图、131 春节 UI WebP 参考、30 名著人物 90 图、2 套字体 + OFL；较 1.97 GB 冷归档缩减 **89.38%**） |
-| `yifuzhenwanyao-client` | `https://github.com/luyuan-java/yifuzhenwanyao-client` | Public | Unity 全主流平台客户端（3 大运行时底座 + `IPlatformService` + 主机预留 + WSS `jslib` 桥接 + 242 去重运行图/11 身份 44 帧 + `MainGame.unity` + `EventSystem`） |
+| `yifuzhenwanyao-art` | `https://github.com/luyuan-java/yifuzhenwanyao-art` | **Private** | Git LFS 瘦身正式美术仓（244 运行图、131 春节 UI WebP 参考、30 名著人物 90 图、2 套字体 + OFL；较 1.97 GB 冷归档缩减 **89.38%**） |
+| `yifuzhenwanyao-client` | `https://github.com/luyuan-java/yifuzhenwanyao-client` | Public | Unity 全主流平台客户端（3 大运行时底座 + `IPlatformService` + 主机预留 + WSS `jslib` 桥接 + 244 运行图/11 身份 44 帧 + `MainGame.unity` + `EventSystem` + WebGL 一键构建） |
 | `yifuzhenwanyao-server` | `https://github.com/luyuan-java/yifuzhenwanyao-server` | Public（Fork） | 局外平台服（原生 Fork 自 `luyuan-cpp/xuanming-server-mmo` 保留 `upstream`，**0 修改上游文件**；本项目独立目录 `yifu_platform/`） |
-| `yifuzhenwanyao-battle-server` | `https://github.com/luyuan-java/yifuzhenwanyao-battle-server` | Public | 独立 Go 多人实时权威战斗服（1~4 人开黑 + 单人秒开、20Hz Actor 模拟、RFC 6455 WSS、断线重连、奇遇/词缀/重随跳过/无尽模式） |
+| `yifuzhenwanyao-battle-server` | `https://github.com/luyuan-java/yifuzhenwanyao-battle-server` | Public | 独立 Go 多人实时权威战斗服（1~5 人开黑 + 单人秒开、20Hz Actor 模拟、RFC 6455 WSS、断线重连、主动大招、奇遇/词缀/重随跳过/无尽模式） |
 
 ## 2. 核心设计文档
 
@@ -33,7 +33,10 @@ python scripts/run_e2e_fullstack.py
 # 3. 本地一键启动双服供 Unity 编辑器实机联调（平台服 :18081 / 战斗服 :18082）
 pwsh scripts/start_local_stack.ps1
 
-# 4. 如需跟进上游 xuanming-server-mmo 的最新修复（零冲突校验）
+# 4. 一键拉起双服 + 4 个独立 WebGL 客户端与 2x2 联机控制台（首次缺构建可加 -Rebuild）
+pwsh scripts/start_4_webgl_clients.ps1 -OpenQuadPortal
+
+# 5. 如需跟进上游 xuanming-server-mmo 的最新修复（零冲突校验）
 pwsh yifuzhenwanyao-server/yifu_platform/scripts/sync_upstream.ps1
 ```
 

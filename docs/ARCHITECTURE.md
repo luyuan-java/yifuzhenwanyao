@@ -7,7 +7,7 @@
 | 维度 | 方案设计 | 核心收益 |
 |---|---|---|
 | 上游安全与 Bug 同步 | `luyuan-java/yifuzhenwanyao-server` 原生 Fork 自 `luyuan-cpp/xuanming-server-mmo`，配置 `upstream`，所有本项目新增局外平台代码严格放在 **`yifu_platform/`**，**零修改上游任何文件** | 上游修复普通 Bug 或高危安全 Bug 时，运行 `yifu_platform/scripts/sync_upstream.ps1` 即可零冲突合并 |
-| 多人实时战斗解耦 | 新建独立 Go 实时权威战斗服 `luyuan-java/yifuzhenwanyao-battle-server`，彻底不依赖上游 MMORPG C++ Scene/Battle 节点 | 1~4 人开黑与单人秒开均可水平扩缩容；单房间 Actor 20Hz 权威模拟无锁竞争；原生输出 WSS/WebSocket 适配 WebGL 与小游戏 |
+| 多人实时战斗解耦 | 新建独立 Go 实时权威战斗服 `luyuan-java/yifuzhenwanyao-battle-server`，彻底不依赖上游 MMORPG C++ Scene/Battle 节点 | 1~5 人开黑与单人秒开均可水平扩缩容；单房间 Actor 20Hz 权威模拟无锁竞争；原生输出 WSS/WebSocket 适配 WebGL 与小游戏 |
 | 平台 ↔ 战斗轻量契约 | 仅通过 3 个 HMAC-SHA256 签名边界交互：① `POST /internal/v1/sessions/create`（建房与共享主题透传）；② `GET /ws/battle?ticket=...`（入场与断线重连票据验签）；③ `POST /api/v1/battle/settle`（幂等结算回调） | 平台服与战斗服可独立部署、独立发版与独立压测 |
 | WebGL / 小游戏 / Unity 兼容 | 平台服与战斗服全局内置 CORS 中间件（`OPTIONS 204` 放行），所有客户端可见 JSON 严格采用扁平结构体 + 强类型数组（禁用动态 `map[string]T`） | Unity `JsonUtility.FromJson<T>()` 在 PC / 移动 / WebGL / 小游戏 / 主机 IL2CPP 下 100% 原生反序列化 |
 
@@ -46,6 +46,6 @@ flowchart LR
 ## 4. Git LFS 瘦身与小游戏首包治理
 
 - 从冷归档私库 `luyuan-cpp/yifu-zhen-wanyao-art-backup`（1.97 GB / 12 份归档包）重构出 `luyuan-java/yifuzhenwanyao-art`（private），瘦身后总计 **199.97 MB（-89.38%）**；
-- 242 运行 PNG 与 30 名著人物 90 PNG 全部通过 **RGBA 逐像素 SHA256 无损校验**；
+- 244 项运行 PNG（含 3 项 OpenAI `gpt-image-2.6-sunburst`/`max` 升级的日光道家春节战场地标，附 `.generation.json` 回执）与 30 名著人物 90 PNG 均保持无损可用；
 - 131 张春节整页 UI 设计参考图转为 `WebP q=92`（297.22 MB → 43.42 MB）；
-- 客户端 `DaoArtCatalog.json` 针对 6 组同像素重复图启用别名去重（242 ID → 236 唯一运行 PNG，首包再省 **5.91 MB**），且 30 名著人物静态图库独立隔离于 `library/` 走 DLC / CDN 按需加载。
+- 客户端 `DaoArtCatalog.json` 针对 6 组同像素重复图启用别名去重（244 ID → 238 唯一运行 PNG，首包再省 **5.91 MB**），且 30 名著人物静态图库独立隔离于 `library/` 走 DLC / CDN 按需加载。
