@@ -1,5 +1,27 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-05 · Unity 7000 粉屏/精灵合批根因修复、OpenAI 生图日光春节战场地标升级与战斗技能 HUD 闭环
+
+### 根因修复与交付核验
+1. **Unity 7000.0.0a22 + URP 17.7 + Direct3D 12 粉屏与多精灵同图合批根因修复**：
+   - 新增跨平台 `Yifu/GroundUnlit`、`Yifu/SpriteUnlit` Shader 与 `Assets/Resources/DaoMaterials/YifuSpriteDefault.mat` / `YifuGroundDefault.mat`，并在 `ArtCatalog.SpriteMaterialFor(Texture2D)` + `ArtActor.LateUpdate` 中按纹理缓存共享材质，彻底消除默认 D3D12 下的 `#FF00FF` 粉屏与多 `SpriteRenderer` 共用单材质时 11 角色贴图串图问题；
+   - `Main Camera` 显式配置 `CameraClearFlags.SolidColor`，`DaoProjectBuilder` 不再覆盖清掉 `EditorBuildSettings` 中的 `MainGame.unity`。
+2. **冒烟测试进入异常与战斗服体验修复**：
+   - 修复 `YifuMultiplayerGameController.HandleBattleMessage` 中 Unity `JsonUtility` 对缺失嵌套 DTO 字段自动实例化非空空对象、导致进战即误弹空白 `团队升级 Lv.0` 且每 0.1s 覆盖真升级弹窗的根因缺陷；
+   - 升级 `yifuzhenwanyao-battle-server`：快照新增 `activeAbilities`（含名称/图标/等级/实时冷却比）与本命主动大招 `cast_ultimate`（8 向镇妖符法 + 8 秒冷却）、弹体速度方向 `vx/vy`、全队选卡期间暂缓战斗演算防暴毙、战败/撤离结算前先广播终帧快照防止血条残留旧值。
+3. **OpenAI API (`gpt-image-2.6-sunburst` / `max`) 重制道家 Q 版春节战斗地图**：
+   - 通过本机 DPAPI Slot 1 (`sk-proj-...crkA`) 传入项目确认的道家春节庭院参照原图（`original-base__bg_courtyard_landscape.png` 与道家山门战场参照原图），生成并落地 3 项无缝日光庭院地图素材与 `.generation.json` 回执（总运行图增至 244 项，同步更新 `yifuzhenwanyao-art` LFS 与 `yifuzhenwanyao-client`）：
+     - `env_battle_ground_01.png`（无缝明亮日光暖砂岩道家庭院石板地面，含细腻青苔与桃花瓣）
+     - `env_battle_arena_center_plaza.png`（透明中心太极八卦招财石阵地标）
+     - `env_battle_prop_lantern_pillar.png`（透明日光翡翠瓦红灯笼元宝桃花石灯柱）
+4. **完整战斗 HUD 与「道法技能」栏（对齐 `05-battle` / `survival_hud_normal` 规范）**：
+   - 左上角色头像、气血条与修为经验条分层排布；顶部居中波次/时长/击破/灵币；右上防文字重叠的 `断线重连` / `撤离结算`；左下实时跟随 WASD/拖动的太极摇杆；右下 4 格自动道法技能槽 + 实时冷却遮罩 + 6 格被动心法徽章 + 空格/点击触发的本命大招槽；升级选卡与结算弹窗完整对齐道家玉牌视觉。
+5. **实证验收**：
+   - 真实 Unity 7000.0.0a22 默认 Direct3D 12 下运行 `YifuBattleSmokeReview.Run` 连接本地双服，14 项检查全部通过、0 报错、0 粉屏像素，输出 `smoke-lobby.png` / `smoke-battle-live.png` / `smoke-battle-ultimate.png` / `smoke-settlement.png`；
+   - `yifuzhenwanyao-battle-server` `go test -v ./...` 与全栈 `python scripts/run_e2e_fullstack.py`（含 43 DTO 与 244 美术资产校验）100% 通过。
+
+---
+
 ## 2026-12-04 · 仓库搭建、LFS 瘦身、全栈多人架构、良心商业化与 E2E 闭环验证
 
 ### 已完成交付与远端核验
