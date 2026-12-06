@@ -309,6 +309,41 @@ def main() -> int:
         assert pass_st["currentXp"] > 0, f"Expected pass XP incremented by battle settlement callback, got {pass_st}"
         print(f"  [PASS] Live settlement callback credited Never-Expiring Travel Pass XP={pass_st['currentXp']}.")
 
+        print("=== [5b/6] Verifying 1v1 friend duel room -> live PvP battle -> forfeit settlement ===")
+        st, _, duel = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
+            "playerId": p1, "mode": "duel_1v1", "maxPlayers": 5, "heroId": "hero_jianxia"
+        })
+        assert st == 200 and duel["room"]["maxPlayers"] == 2
+        st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/join", {
+            "playerId": p2, "roomCode": duel["room"]["roomCode"], "heroId": "hero_huofu"
+        })
+        assert st == 200
+        st, _, dstart = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p1, "roomId": duel["room"]["roomId"]})
+        assert st == 200 and dstart["ok"], dstart
+        dgrants = {g["playerId"]: g for g in dstart["playerGrants"]}
+        d1 = RawWSClient(dgrants[p1]["battleWsUrl"])
+        d2 = RawWSClient(dgrants[p2]["battleWsUrl"])
+        try:
+            dw1 = d1.recv_json()
+            dw2 = d2.recv_json()
+            assert dw1["snapshot"]["mode"] == "duel_1v1"
+            teams = {p["playerId"]: p["team"] for p in dw2["snapshot"]["players"]}
+            assert teams[p1] != teams[p2], teams
+            d2.send_json({"type": "extract_now", "seq": 1})  # p2 认输
+            deadline = time.time() + 4.0
+            duel_settle = None
+            while time.time() < deadline and duel_settle is None:
+                msg = d1.recv_json()
+                if msg.get("type") == "settlement":
+                    duel_settle = msg["settlement"]
+            assert duel_settle and duel_settle["result"] == "pvp_finished" and duel_settle["winnerTeam"] == teams[p1], duel_settle
+            rows = {r["playerId"]: r for r in duel_settle["players"]}
+            assert rows[p1]["won"] and not rows[p2]["won"] and rows[p2]["passXpEarned"] > 0
+        finally:
+            d1.close()
+            d2.close()
+        print("  [PASS] 1v1 duel: mirrored teams, PvP snapshot mode, forfeit settlement & loser still earns pass XP.")
+
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         subprocess.run(
             ["dotnet", "run", "--project", str(CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"), "--", str(CLIENT_DIR)],
