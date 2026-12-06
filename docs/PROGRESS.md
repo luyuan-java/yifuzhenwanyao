@@ -1,5 +1,27 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-06（续）· 代码审核 11 项问题全量清零（战斗服拆分与边界修复 + 斗法 E2E + 客户端全端 UI/WebGL 精修）
+
+### 本次审核与修复核验
+1. **战斗服（`yifuzhenwanyao-battle-server`）**：
+   - 将 2,247 行 `room.go` 按职责拆分为 `room.go` / `combat.go` / `monsters.go`，清理死代码 `findNearestMonster` 与重复快照广播；
+   - 修复镇妖斗法单人撤离误判全队认输问题（改为仅本人离场，全队无人存活再判负；`waiting_opponent` 撤离判平）；
+   - 修复刷怪、空投精英、远程后撤、冲锋与分裂坐标越墙问题，统一按阵营场地裁剪到 `[cx±28, ±28]`；
+   - 修复八卦旋镖 PvP 一撞即消失与打 Boss 3 秒只判定 1 次问题（引入 0.5 秒每目标命中冷却，PvP 同样遵守 `orbit`/`pierce`）；
+   - 修复 `handleJoin` 按平台服 `ExpectedPlayerIDs` 确定性交替分队 + 满员当帧转 `running`；修复 1v1 演武单方选卡防「快手偷杀」（任一方选卡即暂停，8 秒上限自动选首张）；`ModeDuel` 保持 `wave=0` 不污染 PvE 记录；`BuildUpgradeCards` 对齐客户端 4 格武器上限；
+   - 补齐 `gameplay_test.go` 全部回归用例（含玄坛石尊三招轮换、冲锋蓄力、治疗怪、旋镖多段、斗法确定性分队与单人撤离容错）。
+2. **平台服（`yifu_platform`，上游文件修改数仍为 0）**：
+   - 结算回调模型补充 `Mode`/`WinnerTeam`/`Team`/`Won`，`duel_1v1` 结算不刷写 PvE `BestWave`（仍照常发放永不过期战令经验），新增单测核验。
+3. **客户端（`yifuzhenwanyao-client`）**：
+   - 结算弹窗全量遍历 `players` 计算本局战令经验，6~10 人斗法双列完整展示青龙队/朱雀队战绩；
+   - 结算页永不过期战令条改浅米黄高对比文字 + 左避卷轴边 + 单行按钮；战令页标题防重叠且未达标/未解锁/已领档位自动置灰防误点 400；
+   - 法宝 4 槽改为左侧边竖排，彻底避让升级/结算弹窗；修复共享主题房当帧覆盖「获得法宝」横幅（加 3.5 秒保护期）；竖屏小游戏独立成行展示「1v1 好友演武 / 镇妖斗法 5v5」；
+   - 斗法模式在 `x=±70` 镜像生成太极阵与 12 座灯笼柱；仅对己方倒地队友画绿复活圈；
+   - 手建 4 顶点 Quad `Mesh` 彻底消除 WebGL `MeshCollider doesn't exist` 日志；法阵与妖弹自转改用 `Time.unscaledTime` 顺滑驱动。
+4. **全栈核验**：双服 `go test -count=1 ./...`、4 人 2v2 斗法 + 1v1 演武全栈 E2E、`ClientContractCheck` 52 DTO 与 Unity 7000 WebGL 构建（0 错误）全部通过。
+
+---
+
 ## 2026-12-06 · 玩法深度三件套：武器机制分化 + 局内法宝 + 妖魔/Boss 预警，以及 1v1 演武与镇妖斗法（PvPvE）
 
 设计细节见 [GAMEPLAY_DESIGN.md](GAMEPLAY_DESIGN.md)。

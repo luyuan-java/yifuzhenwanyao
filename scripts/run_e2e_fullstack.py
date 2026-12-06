@@ -344,6 +344,52 @@ def main() -> int:
             d2.close()
         print("  [PASS] 1v1 duel: mirrored teams, PvP snapshot mode, forfeit settlement & loser still earns pass XP.")
 
+        print("=== [5c/6] Verifying 4-player 2v2 doufa (deterministic teams, single extract does not abort match) ===")
+        st, _, l3 = http_req("POST", f"{PLATFORM_URL}/api/v1/auth/login", {"platformId": "webgl", "deviceId": "e2e_dev_3", "nickname": "道友三号"})
+        st4, _, l4 = http_req("POST", f"{PLATFORM_URL}/api/v1/auth/login", {"platformId": "webgl", "deviceId": "e2e_dev_4", "nickname": "道友四号"})
+        assert st == 200 and st4 == 200
+        p3, p4 = l3["profile"]["playerId"], l4["profile"]["playerId"]
+        st, _, df = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {"playerId": p1, "mode": "doufa", "maxPlayers": 10, "heroId": "hero_daotong"})
+        assert st == 200 and df["room"]["maxPlayers"] == 10
+        for pid, hid in [(p2, "hero_lingyi"), (p3, "hero_huofu"), (p4, "hero_jianxia")]:
+            st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/join", {"playerId": pid, "roomCode": df["room"]["roomCode"], "heroId": hid})
+            assert st == 200
+        st, _, df_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p1, "roomId": df["room"]["roomId"]})
+        assert st == 200 and df_start["ok"] and len(df_start["playerGrants"]) == 4
+        df_grants = {g["playerId"]: g for g in df_start["playerGrants"]}
+        # 故意乱序连接（p1, p3, p4, p2），验证仍严格按入房顺序交替分队 (p1,p3)=0 vs (p2,p4)=1
+        df_ws = {}
+        try:
+            for pid in (p1, p3, p4, p2):
+                ws = RawWSClient(df_grants[pid]["battleWsUrl"])
+                df_ws[pid] = ws
+                w = ws.recv_json()
+                assert w["type"] == "welcome"
+            last_snap = w["snapshot"]
+            teams = {p["playerId"]: p["team"] for p in last_snap["players"]}
+            assert teams[p1] == 0 and teams[p3] == 0 and teams[p2] == 1 and teams[p4] == 1, teams
+            # 等进入 running 后 p1 单人撤离，比赛应继续；再 p3 撤离，Team 1 胜
+            deadline = time.time() + 3.0
+            while time.time() < deadline and last_snap.get("phase") != "running":
+                msg = df_ws[p2].recv_json()
+                if msg.get("snapshot"):
+                    last_snap = msg["snapshot"]
+            assert last_snap.get("phase") == "running", last_snap
+            df_ws[p1].send_json({"type": "extract_now", "seq": 1})
+            time.sleep(0.25)
+            df_ws[p3].send_json({"type": "extract_now", "seq": 1})
+            df_settle = None
+            deadline = time.time() + 4.0
+            while time.time() < deadline and df_settle is None:
+                msg = df_ws[p2].recv_json()
+                if msg.get("type") == "settlement":
+                    df_settle = msg["settlement"]
+            assert df_settle and df_settle["mode"] == "doufa" and df_settle["winnerTeam"] == 1 and len(df_settle["players"]) == 4, df_settle
+        finally:
+            for ws in df_ws.values():
+                ws.close()
+        print("  [PASS] 4-player 2v2 doufa: deterministic teams, single-extract resilience, and full 4-player settlement verified.")
+
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         subprocess.run(
             ["dotnet", "run", "--project", str(CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"), "--", str(CLIENT_DIR)],
