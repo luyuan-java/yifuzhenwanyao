@@ -390,6 +390,56 @@ def main() -> int:
                 ws.close()
         print("  [PASS] 4-player 2v2 doufa: deterministic teams, single-extract resilience, and full 4-player settlement verified.")
 
+        print("=== [5d/6] Verifying Weekly Wuxing Rotation, Free PvE Forge, Quick Matchmaking & Rotation Modes ===")
+        st, _, rot = http_req("GET", f"{PLATFORM_URL}/api/v1/rotation/current")
+        assert st == 200 and rot["ok"] and rot["weeklyAffixId"] and rot["featuredMode"] and rot["cloneWeaponId"], rot
+        st, _, fg = http_req("POST", f"{PLATFORM_URL}/api/v1/forge/enhance", {"playerId": p3, "slotIndex": 0})
+        assert st == 200 and fg["ok"] and fg["succeeded"] and fg["newTier"] == 1 and fg["essenceSpent"] == 30 and fg["essenceLeft"] == 75, fg
+
+        # 1v1 一键快速匹配：p3 入队排队，p4 入队瞬间撮合拿到战斗票据并连入实时战局
+        st, _, mq1 = http_req("POST", f"{PLATFORM_URL}/api/v1/matchmaking/enqueue", {"playerId": p3, "mode": "duel_1v1", "heroId": "hero_huofu"})
+        assert st == 200 and mq1["status"] == "queued", mq1
+        st, _, mq2 = http_req("POST", f"{PLATFORM_URL}/api/v1/matchmaking/enqueue", {"playerId": p4, "mode": "duel_1v1", "heroId": "hero_jianxia"})
+        assert st == 200 and mq2["status"] == "matched" and mq2["battleWsUrl"], mq2
+        st, _, mq1_st = http_req("GET", f"{PLATFORM_URL}/api/v1/matchmaking/status?playerId={p3}")
+        assert st == 200 and mq1_st["status"] == "matched" and mq1_st["matchId"] == mq2["matchId"], mq1_st
+
+        # 万法同源克隆赛 + 免费道家阵法 + 公平预设（忽略 p3 炼器阶数）
+        st, _, sc = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
+            "playerId": p3, "mode": "skill_clone", "maxPlayers": 5, "heroId": "hero_daotong",
+            "formationId": "formation_fengyang", "cloneWeaponId": "weapon_thunder"
+        })
+        assert st == 200 and sc["room"]["formationId"] == "formation_fengyang", sc
+        st, _, sc_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p3, "roomId": sc["room"]["roomId"]})
+        assert st == 200 and sc_start["ok"], sc_start
+        sc_ws = RawWSClient(sc_start["playerGrants"][0]["battleWsUrl"])
+        try:
+            sw = sc_ws.recv_json()
+            snap = sw["snapshot"]
+            assert snap["mode"] == "skill_clone" and snap["formationId"] == "formation_fengyang" and snap["useFreePreset"] is True, snap
+            assert snap["players"][0]["pveForgeLevel"] == 0 and "weapon_thunder" in snap["players"][0]["activeAbilityIds"], snap["players"][0]
+            sc_ws.send_json({"type": "extract_now", "seq": 1})
+        finally:
+            sc_ws.close()
+
+        # 护卫招财炉模式 + 免费 PvE 炼器生效验证
+        st, _, gf = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
+            "playerId": p3, "mode": "guard_furnace", "maxPlayers": 5, "heroId": "hero_daotong", "formationId": "formation_dizai"
+        })
+        assert st == 200 and gf["ok"], gf
+        st, _, gf_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p3, "roomId": gf["room"]["roomId"]})
+        assert st == 200 and gf_start["ok"], gf_start
+        gf_ws = RawWSClient(gf_start["playerGrants"][0]["battleWsUrl"])
+        try:
+            gw = gf_ws.recv_json()
+            gsnap = gw["snapshot"]
+            assert gsnap["mode"] == "guard_furnace" and gsnap["furnaceHp"] == 1000 and gsnap["useFreePreset"] is False, gsnap
+            assert gsnap["players"][0]["pveForgeLevel"] == 1, gsnap["players"][0]
+            gf_ws.send_json({"type": "extract_now", "seq": 1})
+        finally:
+            gf_ws.close()
+        print("  [PASS] Weekly Wuxing rotation, free PvE forge (PvE active / fair preset zeroed), 1v1 quick matchmaking, skill_clone & guard_furnace verified.")
+
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         subprocess.run(
             ["dotnet", "run", "--project", str(CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"), "--", str(CLIENT_DIR)],

@@ -1,5 +1,31 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-07 · 方案 A+B 全量交付：3 大新春节 Boss（最高画质）+ 装备双层强化 + 5 套免费阵法 + 五行周常词缀 + 弹性一键匹配 + 三大零加肝轮换 + 放置挂机
+
+### 本次交付与核验
+1. **OpenAI API (`gpt-image-2.6-sunburst` / `max`, DPAPI Slot 1 `sk-proj-...crkA`) 新增 3 位春节道家 Boss（凑齐 5 大差异化 Boss）**：
+   - 传入项目标准参照原图 `original-base__orig_boss01_runtime_E.png`，生成 3 项 1024×1024 透明 PNG 与 `.generation.json` 来源回执，同步写入 `yifuzhenwanyao-art`（Git LFS `92b81c4`）与 `yifuzhenwanyao-client` 双图鉴（总运行图增至 **251 项**，Actor 增至 **16 个 / 64 帧**）：
+     - `boss_gold_toad.png`（**金甲招财蟾王** · Wave 3：三连跳震地溅元宝 / 八方铜钱弹幕环 / 召冲锋小魅）
+     - `boss_lantern_spirit.png`（**红莲灯魅娘** · Wave 6：红莲火灯十字爆 / 双旋 10 球扇 / 召远程青符灵 + 6% 自疗）
+     - `boss_thunder_drake.png`（**九霄玄雷蛟** · Wave 8 与玄坛石尊按周常轮换：全队点名延迟天雷 / 11 道雷霆宽扇 / 奔雷突进留雷阵）
+2. **战斗服（`yifuzhenwanyao-battle-server` · `33ce8d0`）**：
+   - **局内法宝 5 阶升品（凡→灵→宝→仙→鸿蒙）+ 云游招财道商**：4 槽装满后首领宝箱自动升品，战斗中也可点击左侧法宝槽消耗本局临时灵币 100% 不掉级升品（25/50/75/100 币，空槽 30 币）；击败中盘 Boss 场中现身「云游招财道商」奇遇坛全队免费升 1 阶；
+   - **5 套全员免费道家阵法**（`天覆/地载/风扬/云垂/虎翼`）+ **每 20 秒全队五行共鸣波** + **跨复活保留的叠层心法「道心叠浪」**（上限 5 层，守 60% 减伤红线）；
+   - **五行周常词缀自动轮换**（UTC+8 周一 05:00 零时钟 5 周确定性循环，共享奖励池不加肝）；
+   - **三大零加肝娱乐轮换模式**：`skill_clone`（万法同源克隆赛，`use_free_preset=true`）、`guard_furnace`（护卫招财炉，拾元宝修炉 +15 HP）、`polarity_doufa`（阴阳易势斗法，每 25 秒阳/阴极 +40% 爆发，`use_free_preset=true`）；
+   - 7 组单元测试全通过（`go test -count=1 ./...`）。
+3. **平台服（`yifuzhenwanyao-server/yifu_platform` · `0ddb04901`，上游文件修改数仍为 0）**：
+   - 新增 **免费 PvE 炼器台** `POST /api/v1/forge/enhance`（仅消耗对局免费产出的灵粹，严禁付费出售，永不掉级 + 3 败硬保底；PvP/克隆赛经 `use_free_preset=true` 自动归零拉平）；
+   - 新增 **零加肝周常轮换查询** `GET /api/v1/rotation/current`；
+   - 新增 **一键快速匹配队列** `POST /api/v1/matchmaking/enqueue|cancel`、`GET /api/v1/matchmaking/status`（散人与 2~5 人好友小队不可拆混排、8 秒动态扩窗平衡分边、15 秒兜底不卡死）；
+   - 5 组单元测试全通过（`go test -count=1 ./...`）。
+4. **客户端（`yifuzhenwanyao-client`）与全栈核验**：
+   - 58 个扁平 `[Serializable]` DTO 与 23 个平台 API 路由全部对齐；大厅新增阵法一键切换、免费 PvE 炼器台弹窗、本周轮换模式入口与一键快速匹配；战斗 HUD 新增可点击升品的 4 槽法宝栏、护炉血量/阴阳极倒计时显示、以及 PvE 专属一键「放置挂机：开/关」护道开关；
+   - `python scripts/run_e2e_fullstack.py` 全栈 E2E（含 1v1、4 人 2v2 斗法、周常轮换、免费炼器、快速匹配、克隆赛公平归零、护卫招财炉、C# Contract Check 251 图/16 Actor）100% 通过；
+   - Unity 7000 WebGL 构建（0 错误）并在实时浏览器 `http://127.0.0.1:18091/` 完成大厅、免费炼器台强化、万法同源克隆赛实战与放置挂机开关实拍验证。
+
+---
+
 ## 2026-12-06（续）· 代码审核 11 项问题全量清零（战斗服拆分与边界修复 + 斗法 E2E + 客户端全端 UI/WebGL 精修）
 
 ### 本次审核与修复核验
