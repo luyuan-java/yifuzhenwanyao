@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-《一符镇万妖》4 个 WebGL 客户端本地静态服务与 2x2 四开控制台：
-- 端口 18090：2x2 四开同屏联机控制台 + 4 个独立客户端入口 + /healthz
-- 端口 18091..18094：分别托管 yifuzhenwanyao-client/Builds/WebGL（独立 Origin，零存储冲突）
+《一符镇万妖》5 个 WebGL 客户端本地静态服务与 5 开同屏控制台：
+- 端口 18090：5 开同屏联机控制台（上3下2网格）+ 5 个独立客户端入口 + /healthz
+- 端口 18091..18095：分别托管 yifuzhenwanyao-client/Builds/WebGL（独立 Origin，五英雄不撞号）
 仅使用 Python 标准库与仓库相对路径。
 """
 import argparse
@@ -21,10 +21,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BUILD_DIR = ROOT / "yifuzhenwanyao-client" / "Builds" / "WebGL"
 
 CLIENT_SLOTS = [
-    {"slot": 1, "port_offset": 1, "name": "清风道童1号", "hero": "hero_daotong", "role": "房主 · 青云符剑"},
-    {"slot": 2, "port_offset": 2, "name": "药王灵医2号", "hero": "hero_lingyi", "role": "队友 · 回春符阵"},
-    {"slot": 3, "port_offset": 3, "name": "赤焰符师3号", "hero": "hero_huofu", "role": "队友 · 三昧火符"},
-    {"slot": 4, "port_offset": 4, "name": "玉衡剑侠4号", "hero": "hero_jianxia", "role": "队友 · 八卦旋镖"},
+    {"slot": 1, "port_offset": 1, "name": "清风道童1号", "hero": "hero_daotong", "role": "房主 · 青云飞剑"},
+    {"slot": 2, "port_offset": 2, "name": "药王灵医2号", "hero": "hero_lingyi", "role": "队友 · 回春灵葫"},
+    {"slot": 3, "port_offset": 3, "name": "玄霆雷修3号", "hero": "hero_leixiu", "role": "队友 · 九霄天雷"},
+    {"slot": 4, "port_offset": 4, "name": "赤焰符师4号", "hero": "hero_huofu", "role": "队友 · 三昧火符"},
+    {"slot": 5, "port_offset": 5, "name": "玉衡剑侠5号", "hero": "hero_jianxia", "role": "队友 · 八卦旋镖"},
 ]
 
 
@@ -101,7 +102,7 @@ def build_portal_html(host: str, base_port: int, api_url: str, ws_url: str) -> s
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>一符镇万妖 · 4开 WebGL 多人联机控制台</title>
+  <title>一符镇万妖 · 5开 WebGL 五人联机控制台</title>
   <style>
     * {{ box-sizing: border-box; }}
     html, body {{ margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e2d26; color: #f6eed8; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }}
@@ -119,13 +120,15 @@ def build_portal_html(host: str, base_port: int, api_url: str, ws_url: str) -> s
     }}
     .btn:hover {{ background: #cf4633; }}
     .grid {{
-      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr;
       gap: 6px; padding: 6px; width: 100%; height: calc(100% - 46px);
     }}
     .pane {{
+      grid-column: span 2;
       display: flex; flex-direction: column; border: 1px solid #8c6d38; border-radius: 6px;
       overflow: hidden; background: #ece4ca; min-height: 0;
     }}
+    .pane:nth-child(4), .pane:nth-child(5) {{ grid-column: span 3; }}
     .pane-head {{
       height: 30px; padding: 0 10px; display: flex; align-items: center; gap: 8px;
       background: #243b32; border-bottom: 1px solid #6e5932; font-size: 12px; flex-shrink: 0;
@@ -139,10 +142,10 @@ def build_portal_html(host: str, base_port: int, api_url: str, ws_url: str) -> s
 </head>
 <body>
   <div class="topbar">
-    <div class="title">一符镇万妖 · 4 WebGL 客户端联机台</div>
-    <div class="steps">① P1 点【创建开黑房间】 → ② P2/P3/P4 点【公开开黑房 → 一键加入】 → ③ P1 点【立即开战】，4 人自动同局开黑（WASD 移动 / 空格大招）</div>
+    <div class="title">一符镇万妖 · 5 WebGL 客户端联机台</div>
+    <div class="steps">① P1 点【创建开黑房间】 → ② P2~P5 点【公开开黑房 → 一键加入】 → ③ P1 点【立即开战】，5 人五英雄自动同局开黑（WASD 移动 / 空格大招 / 支持一键快速匹配）</div>
     <div class="actions">
-      <button class="btn" onclick="openAll()">分4个标签页打开</button>
+      <button class="btn" onclick="openAll()">分5个标签页打开</button>
     </div>
   </div>
   <main class="grid">
@@ -209,9 +212,9 @@ def make_portal_handler(host: str, base_port: int, build_dir: Path, api_url: str
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Serve 4 isolated WebGL clients + 2x2 quad portal.")
+    parser = argparse.ArgumentParser(description="Serve 5 isolated WebGL clients + 5-pane portal.")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--base-port", type=int, default=18090, help="Portal port; clients bind base+1..base+4")
+    parser.add_argument("--base-port", type=int, default=18090, help="Portal port; clients bind base+1..base+5")
     parser.add_argument("--build-dir", default=str(DEFAULT_BUILD_DIR))
     parser.add_argument("--api-url", default="http://127.0.0.1:18081")
     parser.add_argument("--ws-url", default="ws://127.0.0.1:18082")
@@ -250,7 +253,7 @@ def main():
         t.start()
         threads.append(t)
 
-    print(f"Portal (2x2 Quad): http://{args.host}:{args.base_port}/", flush=True)
+    print(f"Portal (5-Player Grid): http://{args.host}:{args.base_port}/", flush=True)
     for item in CLIENT_SLOTS:
         port = args.base_port + item["port_offset"]
         print(
