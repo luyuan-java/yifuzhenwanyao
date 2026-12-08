@@ -440,11 +440,65 @@ def main() -> int:
             gf_ws.close()
         print("  [PASS] Weekly Wuxing rotation, free PvE forge (PvE active / fair preset zeroed), 1v1 quick matchmaking, skill_clone & guard_furnace verified.")
 
+        print("=== [5e/6] Verifying Travel Pass Bookshelf, Complete-the-Set Bundle, 1h Free Trial -> Live Battle & Room Celebration ===")
+        # 1. 多卷永不过期手记书架切换
+        st, _, p_sel = http_req("POST", f"{PLATFORM_URL}/api/v1/pass/select", {
+            "playerId": p1, "passId": "travel_pass_wuyue_v2"
+        })
+        assert st == 200 and p_sel["ok"] and p_sel["activePassId"] == "travel_pass_wuyue_v2" and len(p_sel["books"]) == 3, p_sel
+
+        # 2. Steam 式套装按缺口自动折算补齐包
+        st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {
+            "playerId": p3, "itemId": "vfx_talisman_golden_ingot", "payWithCoins": False
+        })
+        assert st == 200
+        st, _, cat = http_req("GET", f"{PLATFORM_URL}/api/v1/shop/catalog?playerId={p3}")
+        trio = next(i for i in cat["items"] if i["itemId"] == "bundle_vfx_trio")
+        assert trio["ownedInBundleCount"] == 1 and trio["effectivePriceCentsCny"] == 1575, trio
+        st, _, buy_trio = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {
+            "playerId": p3, "itemId": "bundle_vfx_trio", "payWithCoins": False, "expectedPriceCentsCny": 1575
+        })
+        assert st == 200 and buy_trio["paidAmountCentsCny"] == 1575 and buy_trio["combatBonusGranted"] == 0, buy_trio
+
+        # 3. 1 小时免费试穿（0 战斗数值、0 改动战斗服）直接透传进实时 WebSocket 战局快照 + 开黑同乐礼炮
+        st, _, tr_vfx = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {"playerId": p4, "itemId": "vfx_sword_peach_blossom"})
+        st2, _, tr_thm = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {"playerId": p4, "itemId": "theme_immortal_tea_pavilion"})
+        assert st == 200 and st2 == 200 and tr_vfx["combatBonusGranted"] == 0 and tr_thm["combatBonusGranted"] == 0
+        st, _, cel_rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {"playerId": p4, "mode": "coop", "maxPlayers": 5, "heroId": "hero_jianxia"})
+        assert st == 200 and cel_rm["room"]["sharedRoomThemeId"] == "theme_immortal_tea_pavilion", cel_rm
+        st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/join", {"playerId": p3, "roomCode": cel_rm["room"]["roomCode"], "heroId": "hero_huofu"})
+        assert st == 200
+        st, _, cel_cast = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/celebrate", {
+            "playerId": p3, "roomId": cel_rm["room"]["roomId"], "itemId": "celebration_firework", "payWithCoins": True
+        })
+        assert st == 200 and cel_cast["ok"] and cel_cast["combatBonusGranted"] == 0, cel_cast
+        st, _, cel_claim = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/celebrate/claim", {
+            "playerId": p4, "roomId": cel_rm["room"]["roomId"], "celebrationId": cel_cast["celebration"]["celebrationId"]
+        })
+        assert st == 200 and cel_claim["ok"] and cel_claim["coinsGranted"] == 35 and cel_claim["weeklyCoinsCap"] == 300, cel_claim
+
+        st, _, cel_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p4, "roomId": cel_rm["room"]["roomId"]})
+        assert st == 200 and cel_start["ok"], cel_start
+        p4_grant = next(g for g in cel_start["playerGrants"] if g["playerId"] == p4)
+        tr_ws = RawWSClient(p4_grant["battleWsUrl"])
+        try:
+            tw = tr_ws.recv_json()
+            tsnap = tw["snapshot"]
+            p4_view = next(p for p in tsnap["players"] if p["playerId"] == p4)
+            assert tsnap["roomThemeId"] == "theme_immortal_tea_pavilion" and tsnap["teamThemeCombatBonus"] == 0, tsnap
+            assert p4_view["equippedVfxId"] == "vfx_sword_peach_blossom", p4_view
+            tr_ws.send_json({"type": "extract_now", "seq": 1})
+        finally:
+            tr_ws.close()
+        print("  [PASS] Travel Pass bookshelf, Complete-the-Set bundle, 1h free trial live WS passthrough (0 battle-server edits), & room celebration verified.")
+
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
-        subprocess.run(
-            ["dotnet", "run", "--project", str(CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"), "--", str(CLIENT_DIR)],
-            check=True,
-        )
+        csproj = CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"
+        dotnet_cmd = ["dotnet", "run"]
+        if (csproj.parent / "obj" / "project.assets.json").exists():
+            dotnet_cmd.append("--no-restore")
+        dotnet_cmd += ["--project", str(csproj), "--", str(CLIENT_DIR)]
+        subprocess.run(dotnet_cmd, check=True)
         print("FULL-STACK E2E VERIFICATION PASSED 100%!")
         return 0
     finally:

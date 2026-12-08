@@ -1,5 +1,22 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-07（续）· 良心拉收入四大引擎落地（多卷永不过期手记书架 + Steam 式缺口补齐包 + 1 小时免费试穿 + 开黑同乐礼炮/仙茶席，0 修改战斗服移动同步）
+
+### 本次交付与核验
+1. **严格守住零改动约束**：`yifuzhenwanyao-battle-server` 改动文件数 = **0**（未触碰任何战斗服移动同步与模拟代码）；`yifuzhenwanyao-server` 上游 `xuanming-server-mmo` 文件改动数 = **0**（全部局外商业化增量隔离在 `yifu_platform/`）。
+2. **平台服（`yifuzhenwanyao-server/yifu_platform`）新增四大 0-P2W / 0-打卡拉收引擎**（目录扩至 **26 项 0 数值 SKU** + **3 卷永不过期游历手记**）：
+   - **永不绝版多卷游历手记书架**（`POST /api/v1/pass/select` + `GET /api/v1/pass/status?passId=...`）：第 1 卷「新春招财」/ 第 2 卷「五岳仙锋」/ 第 3 卷「群英赏灯」（各 ¥18 永不过期、支持好友赠礼）；单局经验仅注入当前选定的 1 卷防同时刷穿，满 920 经验自动顺延下一未满卷；
+   - **Steam 式套装按缺口自动折算补齐包**（`bundle_spring_grand_set` 7 折 / `bundle_vfx_trio` 75 折 / `bundle_five_blessings_coop` 65 折 / `dlc_founder_archive_pack` 75 折）：实时按未拥有成员折算灵币与人民币补齐价，带 `expectedPriceCoins / expectedPriceCentsCny` 报价防呆，已集齐套装自动拦截防重买；
+   - **1 小时免费试穿种草**（`POST /api/v1/shop/trial`）：未拥有的英雄皮肤/满屏特效/共享庭院主题每件终身 1 次 1 小时实战免费试穿（0 数值、不写入 `ownedItemIds`、到期自动还原），直接随平台服战斗票据透传进实时战局（无需修改战斗服）；
+   - **开黑同乐礼炮 / 聚宝仙茶席**（`POST /api/v1/rooms/celebrate` & `/api/v1/rooms/celebrate/claim`）：房间内可复购小额情绪耗材（¥3 礼炮全队各领 +35 币 / ¥6 仙茶席全队各领 +70 币），单房同屏上限 3 场防刷屏 + 每账号每周 300 币软顶（UTC+8 周一 05:00 重置，无每日打卡）；
+   - 新增单测 `TestTravelPassBookshelfCompleteSetTrialAndCelebration`，`yifu_platform` 全部 6 组单测全绿。
+3. **客户端（`yifuzhenwanyao-client`）与全栈核验**：
+   - `YifuProtocolModels.cs` 扩充至 **69 个扁平 `[Serializable]` DTO**，`YifuPlatformApiClient.cs` 接通全部 **27 条平台 API 路由**；
+   - 大厅房间条新增「放招财礼炮(请全队)」「摆仙茶席」与队友实时「沾喜气」领币入口；商城新增套装缺口抵扣价展示与「免费试穿」按钮；游历通行证新增 3 卷书架切换条与按卷解锁领奖；战斗画面兼容 `theme_immortal_tea_pavilion` 共享庭院装饰；
+   - `python scripts/run_e2e_fullstack.py` 全栈 E2E（含 `[5e/6]` 书架切换、缺口补齐包、1 小时免费试穿实连未改动的战斗服 WS 快照验证、房间同乐礼炮与 `ClientContractCheck` 69 DTO / 27 路由 / 251 图）100% 通过。
+
+---
+
 ## 2026-12-07 · 方案 A+B 全量交付：3 大新春节 Boss（最高画质）+ 装备双层强化 + 5 套免费阵法 + 五行周常词缀 + 弹性一键匹配 + 三大零加肝轮换 + 放置挂机
 
 ### 本次交付与核验
