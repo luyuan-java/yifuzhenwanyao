@@ -1,5 +1,48 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-10（续）· 体验+轻社交变现打磨包全量交付（4 只 OpenAI 灵宠道伴 + 斗法空投喜报旗 + 0 打卡仙途轻享卡 + 飘血跳字/顿帧/超武音效）
+
+### 本次交付与核验
+1. **OpenAI API (`gpt-image-2.6-sunburst` / `max`, DPAPI Slot 3 `sk-proj-...O_MA`) 新增 4 只道家春节伴随灵宠**：
+   - 传入标准参照原图 `original-base__hero_daotong.png`，生成 4 张 1024×1024 透明 PNG 与 `.generation.json` 来源回执，写入 `yifuzhenwanyao-art`（Git LFS）与 `yifuzhenwanyao-client` 双图鉴（运行图扩至 **255 项**，Actor 扩至 **20 个 / 80 帧**，Unity 7000 批处理生成 4 套 `Assets/Resources/DaoActors/pet_*.prefab`）：
+     - `pet_fox_free.png`（**青云小灵狐** · 全员免费永久自带）
+     - `pet_gold_toad_cub.png`（**招财金蟾崽** · 420 灵币 / ¥12，0 数值）
+     - `pet_nian_lion_cub.png`（**醒狮年兽崽** · 520 灵币 / ¥15，0 数值）
+     - `pet_jade_rabbit.png`（**丹炉小玉兔** · 420 灵币 / ¥12，0 数值）
+2. **平台服（`yifuzhenwanyao-server/yifu_platform`，上游 `xuanming-server-mmo` 零改动）**：
+   - 目录扩至 **31 项 0 数值 SKU**：新增 3 只灵宠外观（`pet_skin`，支持 1 小时试穿/赠礼/灵币或直购）、**斗法空投喜报 · 财神送福旗**（`taunt_airdrop_caishen`，180 币 / ¥6）、**仙途轻享卡（30天 · 0打卡）**（`light_card_monthly`，¥12/30 天，绝无每日签到：每周 3 次任意外观 1 小时实战试穿 + 结算纯外观灵币 +20%，0 战斗数值）；
+   - 全员登录默认 `equippedPetId = "pet_fox_free"`，支持随时免费切回；`equippedPetId` / `equippedTauntId`（含试穿生效态）透传至 `RoomMember` 与签名 `BattleClaims`；新增 `TestPetsTauntBannerAndLightCardMonetization`，8 组单测全绿。
+3. **战斗服（`yifuzhenwanyao-battle-server`）**：
+   - `BattleClaims` 与 `PlayerView` 同步 `equippedPetId` / `equippedTauntId`；斗法/阴阳易势 `sendEliteTo` 装备 `taunt_airdrop_caishen` 时广播 `taunt:` 喜报横幅（精英属性 100% 零差异）；新增 `TestPetSyncAndDoufaAirdropTauntZeroStatDiff`，17 组单测全绿。
+4. **Unity 客户端（`yifuzhenwanyao-client`）与实机验屏**：
+   - 全队 1~5 人局内 60FPS 平滑伴随灵宠跟随渲染（`1.45×` 比例 + 脚底投影 + 转向跟随）；
+   - 新增 0 GC 池化飘血伤害跳字（`SpawnDamagePopup`）、重叠安全微顿帧（`TriggerHitStop` 35~55ms，首领击破/超武觉醒/大招爆发）、超武觉醒与铜锣/拾币程序化音效、受击红边柔闪（`<= 3Hz`）以及局内右上角 184×48「音效：开/静」「震屏：开/柔」持久化开关；商城补齐灵宠/空投旗/轻享卡/一键换回免费灵狐；
+   - `python scripts/run_e2e_fullstack.py`、`ClientContractCheck`（69 DTO / 255 图 / 20 Actor / 27 路由）、Unity `7000.0.0a22` WebGL 构建（0 错误）与本地浏览器 `http://127.0.0.1:18091/` 实机两轮验屏（0 控制台报错）100% 通过。
+
+---
+
+## 2026-12-10 · 5 维度深度审计与可验证全栈优化（GameDev Skills 驱动）
+
+### 本次交付与核验
+1. **审计报告落盘**：新增 [FIVE_DIMENSION_OPTIMIZATION_AUDIT.md](FIVE_DIMENSION_OPTIMIZATION_AUDIT.md)，按 P0/P1/P2 系统梳理代码/联机/性能、策划/数值/Boss AI、UI/UX/字体、角色/特效/打击感、场景层级/音频五大维度问题与验收数据。
+2. **战斗服优化（`yifuzhenwanyao-battle-server`）**：
+   - 未结算空房超时回收（`abandonedTimeoutSec=90s`）与重连计时清零，防止长期运行协程与房间表泄漏；
+   - 场内散落经验珠/灵石超过 `160` 时无损归并到同半区邻近同类掉落，守恒总收益并封顶快照体积；
+   - 修复 `passive_cooldown` 覆盖更低冷却下限（`< 0.45`）的倒退 Bug，补齐升级全满级 `bonus_recover_qi` 聚灵回元保底卡防止突破 `MaxLevel`；
+   - 斗法模式快照按阵营过滤怪物/弹幕/掉落/红圈；第 8 波关底 Boss 按队伍人数平滑缩放（单人保持 `1.0`）；护炉模式 Boss 推进中可对附近修士正常施法；铜铃卫接入 3 招 Utility AI；调优灵露圈前期伤怪与八卦旋镖贴脸盲区；
+   - 新增单测 `TestAbandonedRoomTimeoutCooldownFloorAndPickupCompaction`、`TestDoufaSnapshotIsolationWave8ScalingAndGuardFurnaceBossSkills`，`go vet` 与全量单测通过。
+3. **平台服优化（`yifuzhenwanyao-server/yifu_platform`，上游零改动）**：
+   - 同账号重登淘汰旧 `tokenToPlayer` 映射、过期匹配票据按 10 分钟 TTL 清理、已结算 `finished` 房间注销房号并按 128 上限裁剪冷房；新增 `TestBoundedTokensMatchedGrantsAndFinishedRooms`，`go vet` 与全量单测通过。
+4. **Unity 客户端优化（`yifuzhenwanyao-client`）**：
+   - 统一渲染 `sortingOrder` 层带（地表 `-12000` / 阵区 `-10600..-10500` / 阴影 `-9500` / 掉落 `-4000` / 角色与灯柱 `-Mathf.RoundToInt(y*100)` / 粒子 `+3800` / 弹幕 `+4000` / 血条 `+5000..+5001`），根除南北半场遮挡穿插；
+   - 引入弹幕/掉落/阵区/粒子/按 `actorId` 分桶怪物/血条对象池与集合复用，修复精英缩放被 `Update` 覆盖与地面 `YifuGroundQuad` 原生 `Mesh` 泄漏；
+   - `ArtActor` 增加零额外贴图受击闪白与挤压回弹 + 池化受击/击杀火花粒子；新增纯程序化 `YifuAudioManager`（主/战斗/UI 平方法 dB 音量控制与静音持久化）；
+   - 大厅背景全出血置于 `safeRoot` 底层，新增小游戏右上胶囊 `YifuGetMiniGameTopInsetRatio` 安全区避让与统一模态 `CanvasGroup` 焦点隔离；
+   - 将未运行时加载的 `MaShanZheng-Regular.ttf`（5.59 MB）移出 `Resources/` 至 `Assets/DaoFonts/`；新增 `YifuBuildAndAtlasOptimizer.cs` 启用 `SpriteAtlas V2` 仅合批 `<=512px` 精灵（`YifuUI(53)` + `YifuCombat(98)` 压入 4 张图集页，消除 1024px 大帧裂出 63 页浪费），并写入 WebGL `OptimizeSize` / `High` 裁剪 / `Gzip` 与 Shader 裁剪配置；
+   - 真实 Unity `7000.0.0a22` 批处理 `ApplyAllFromMenu` 退出码 `0`（0 编译报错），`ClientContractCheck` 与 `python scripts/run_e2e_fullstack.py` 100% 通过。
+
+---
+
 ## 2026-12-08 · 5 大首领类玩家策略引擎落地（情境效用打分 + 反应延迟避阵 + 预判封路连招 + 性格喊话）
 
 ### 本次交付与核验

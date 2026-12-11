@@ -460,10 +460,15 @@ def main() -> int:
         })
         assert st == 200 and buy_trio["paidAmountCentsCny"] == 1575 and buy_trio["combatBonusGranted"] == 0, buy_trio
 
-        # 3. 1 小时免费试穿（0 战斗数值、0 改动战斗服）直接透传进实时 WebSocket 战局快照 + 开黑同乐礼炮
+        # 3. 1 小时免费试穿（0 战斗数值）直接透传进实时 WebSocket 战局快照 + 开黑同乐礼炮 + 灵宠与轻享卡闭环
         st, _, tr_vfx = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {"playerId": p4, "itemId": "vfx_sword_peach_blossom"})
         st2, _, tr_thm = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {"playerId": p4, "itemId": "theme_immortal_tea_pavilion"})
-        assert st == 200 and st2 == 200 and tr_vfx["combatBonusGranted"] == 0 and tr_thm["combatBonusGranted"] == 0
+        st3, _, tr_pet = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {"playerId": p4, "itemId": "pet_gold_toad_cub"})
+        st4, _, tr_tnt = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {"playerId": p4, "itemId": "taunt_airdrop_caishen"})
+        assert st == 200 and st2 == 200 and st3 == 200 and st4 == 200
+        assert tr_vfx["combatBonusGranted"] == 0 and tr_thm["combatBonusGranted"] == 0 and tr_pet["combatBonusGranted"] == 0 and tr_tnt["combatBonusGranted"] == 0
+        st, _, buy_lc = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {"playerId": p4, "itemId": "light_card_monthly", "payWithCoins": False})
+        assert st == 200 and buy_lc["ok"] and buy_lc["combatBonusGranted"] == 0 and buy_lc["profile"]["lightCardExpiresAtUnix"] > 0, buy_lc
         st, _, cel_rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {"playerId": p4, "mode": "coop", "maxPlayers": 5, "heroId": "hero_jianxia"})
         assert st == 200 and cel_rm["room"]["sharedRoomThemeId"] == "theme_immortal_tea_pavilion", cel_rm
         st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/join", {"playerId": p3, "roomCode": cel_rm["room"]["roomCode"], "heroId": "hero_huofu"})
@@ -487,10 +492,11 @@ def main() -> int:
             p4_view = next(p for p in tsnap["players"] if p["playerId"] == p4)
             assert tsnap["roomThemeId"] == "theme_immortal_tea_pavilion" and tsnap["teamThemeCombatBonus"] == 0, tsnap
             assert p4_view["equippedVfxId"] == "vfx_sword_peach_blossom", p4_view
+            assert p4_view["equippedPetId"] == "pet_gold_toad_cub" and p4_view["equippedTauntId"] == "taunt_airdrop_caishen", p4_view
             tr_ws.send_json({"type": "extract_now", "seq": 1})
         finally:
             tr_ws.close()
-        print("  [PASS] Travel Pass bookshelf, Complete-the-Set bundle, 1h free trial live WS passthrough (0 battle-server edits), & room celebration verified.")
+        print("  [PASS] Travel Pass bookshelf, Complete-the-Set bundle, 1h free trial (VFX/Theme/Pet/Taunt) live WS passthrough, Light Card & room celebration verified.")
 
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         csproj = CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"

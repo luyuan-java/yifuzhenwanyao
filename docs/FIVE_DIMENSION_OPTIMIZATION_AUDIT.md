@@ -75,8 +75,14 @@
 
 ---
 
-## 三、待执行与核验路径
+## 三、落地验收实测结果（2026-12-10）
 
-1. 落地 **P0/P1** 战斗服与平台服优化并补全对应单元测试，执行全量 `go test` 与 `go vet`。
-2. 落地 **P0/P1** 客户端对象池、渲染层级修复、受击闪白与粒子特效、安全区与焦点隔离、程序化 `dB` 音效、`SpriteAtlas V2` 预构建打包及 WebGL 资源/编译裁剪，执行 Unity 7000 真实编译/打包核验与 `ClientContractCheck`。
-3. 最终复跑 `scripts/run_e2e_fullstack.py`，将实测前后对比指标回写本报告与 `docs/PROGRESS.md`。
+| 验证项 | 执行命令 / 目标 | 实测结果 |
+|---|---|---|
+| 战斗服静态检查与全量单测 | `go -C yifuzhenwanyao-battle-server vet ./...` + `go test -count=1 ./...` | **PASS**（`httpapi` + `sim` 全部通过，含新增 `TestAbandonedRoomTimeoutCooldownFloorAndPickupCompaction`、`TestDoufaSnapshotIsolationWave8ScalingAndGuardFurnaceBossSkills` 与既有 `TestInputRejectsNonFiniteVector`） |
+| 平台服静态检查与全量单测 | `go -C yifuzhenwanyao-server/yifu_platform vet ./...` + `go test -count=1 ./...` | **PASS**（`httpapi` + `service` 全部通过，含新增 `TestBoundedTokensMatchedGrantsAndFinishedRooms`；上游 `xuanming-server-mmo` 文件改动数为 0） |
+| Unity `7000.0.0a22` 编译与 `SpriteAtlas V2` 合图 | `YifuArt.Editor.YifuBuildAndAtlasOptimizer.ApplyAllFromMenu` | **EXIT=0（0 编译报错，新增脚本 0 警告）**；按精灵自身 `sp.rect <= 512px` 筛选，生成 `YifuUI(53)` + `YifuCombat(98)` 紧凑合图（压至 4 张 2048 图集页，消除 1024px 大帧裂出 63 页浪费页）；`MaShanZheng-Regular.ttf`（5.59 MB）已移出 `Resources/` 至 `Assets/DaoFonts/`；已写入 `m_SpritePackerMode: 5`、`StripUnusedMeshComponents: 1`、Shader 裁剪全开及 WebGL `OptimizeSize` / `High` 裁剪 / `Gzip` |
+| 客户端契约与资产审计 | `ClientContractCheck.csproj` | **PASS**（69 个 `[Serializable]` DTO、0 Dictionary、251 运行图 / 16 角色 / 64 帧、WebGL/小游戏 `jslib`、0 裸 TCP、27 API 路由全绿） |
+| 全栈真进程 E2E 联调 | `python scripts/run_e2e_fullstack.py` | **FULL-STACK E2E VERIFICATION PASSED 100%**（`[1/6]` ~ `[6/6]` 全绿） |
+
+> 注：本轮未重新跑完 WebGL 全量 Emscripten `wasm` 打包（因上一轮 `DiskSizeLTO` 链接期间遭遇服务重启，已将构建脚本优化为 `WasmCodeOptimization.DiskSize` + `Gzip` 直接产出 `.gz` 供 `serve_4_webgl_clients.py` 托管，后续需更新 `Builds/WebGL` 时在 Unity 菜单执行「构建 WebGL 多人客户端」即可）。
