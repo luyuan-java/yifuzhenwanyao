@@ -1,5 +1,29 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-10（续 2）· 非逼氪/零战斗服同步改动拉收升级包落地（按需 IAA 续试穿 + 90 天季享卡 + 局内高曝光零美工外观 + 灵宠补齐包/十殿 DLC/第 4 卷手记 + 轻便利预设/战绩收藏）
+
+### 本次交付与核验
+1. **严格守住边界**：`yifuzhenwanyao-battle-server` **0 行修改**（完全不触碰任何战斗服移动同步与战斗逻辑）；`yifuzhenwanyao-server` 上游 `xuanming-server-mmo` 文件 **0 行修改**，所有服务端新增均隔离在 `yifuzhenwanyao-server/yifu_platform/`。
+2. **平台服（`yifuzhenwanyao-server/yifu_platform`）**：
+   - 0 数值目录从 31 项扩至 **39 项 SKU**（全部通过 `combatBonus == 0`、`isGacha == false`、零拒审文案门禁）：
+     - **90 天仙途季享卡**（`light_card_quarterly`，¥30/90 天，省 ¥6，严守 **180 天**叠加上限，激活期额外 +1 套开黑预设槽）；
+     - **第 4 卷永不过期手记**（`travel_pass_ten_realms_v4` · 十殿瑞兽游历手记 ¥18，同步纳入 `DefaultTravelPassBooks()` 4 卷书架）；
+     - **高曝光零新美工外观**：`damage_font_spring_gold`（金玉贺岁伤害飘字，220 币/¥6）、`seal_settlement_caishen`（财神御赐结算朱印，220 币/¥6），均支持 1 小时免费试穿与赠礼；同步为 `formation_skin_bagua_gold`、`card_frame_wuyue_jade` 开通 1 小时试穿；
+     - **补齐包与第二份全队共享 DLC**：`bundle_pets_trio`（灵宠三瑞 75 折按缺口补齐）、`dlc_ten_realms_expedition`（十殿奇境秘境篇 ¥18，全队 5 人共享并按缺口单调折算）；
+     - **0 战斗数值轻便利**：`preset_slot_expand`（开黑预设 2→5 套，240 币/¥6）、`highlight_vault_expand`（精彩战绩收藏 5→20 席，240 币/¥6）；
+   - **按需 IAA 续试穿与周配额防刷**：`POST /api/v1/ads/rewarded/claim` 扩展 `slotId="shop_trial_extend"`（周限 7 次，续 1 小时试穿且绝不写入 `ownedItemIds`）与 `lobby_voluntary_bag`（周限 14 次，UTC+8 周一 05:00 重置），PC/主机端硬拒、首审未开时仅免广卡持有者可直领；
+   - 新增 4 条轻便利路由：`POST /api/v1/presets/save`、`/api/v1/presets/delete`、`/api/v1/highlights/pin`、`/api/v1/highlights/unpin`，并在真实结算回调 `HandleSettlementCallback` 自动留存最近 6 场 `RecentMatches`；
+   - 新增单测 `TestIaaTrialExtendQuarterlyCardPresetsAndHighlights`，全量 **9 组单测**、`go vet ./...` 与 `bin/yifu-platform-server.exe` 构建全绿。
+3. **Unity 客户端（`yifuzhenwanyao-client`）**：
+   - `YifuProtocolModels.cs` 与 `YifuPlatformApiClient.cs` 补齐扁平 `[Serializable]` DTO（总计 **77 个 DTO**，0 `Dictionary`）与 4 条新接口（总计 **31 条 API 路由**）；
+   - `YifuMultiplayerGameController.cs` 落地 4 项客户端实时渲染外观（零改战斗服）：脚底旋转金光八卦阵纹（`myFormationHalo`）、金玉贺岁伤害跳字（`SpawnDamagePopup`）、五岳灵玉结算底纹与财神御赐朱印（`ShowSettlementModal`）；
+   - 商城补齐 90 天季享卡、新外观装备与「观影续试/免广续试」按钮；游历手记书架扩至 **4 卷**切换；大厅左上与结算页新增「快捷预设」「战绩收藏」弹窗与一键收藏按钮。
+4. **全链路核验**：
+   - `python scripts/run_e2e_fullstack.py`（新增 `[5f/6]` 实测第 4 卷、季享卡、灵宠补齐包、十殿 DLC 共享、免广卡续试穿、预设增删与实局结算回调→战绩收藏/移出）与 `ClientContractCheck`（77 DTO / 31 路由 / 255 图 / 20 Actor）100% 通过；
+   - 真实 **Unity 7000.0.0a22** `-batchmode -nographics -quit` 编译核验退出码 `0`（零 `error CS`）。
+
+---
+
 ## 2026-12-10（续）· 体验+轻社交变现打磨包全量交付（4 只 OpenAI 灵宠道伴 + 斗法空投喜报旗 + 0 打卡仙途轻享卡 + 飘血跳字/顿帧/超武音效）
 
 ### 本次交付与核验

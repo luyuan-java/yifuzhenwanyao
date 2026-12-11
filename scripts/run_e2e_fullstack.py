@@ -445,7 +445,7 @@ def main() -> int:
         st, _, p_sel = http_req("POST", f"{PLATFORM_URL}/api/v1/pass/select", {
             "playerId": p1, "passId": "travel_pass_wuyue_v2"
         })
-        assert st == 200 and p_sel["ok"] and p_sel["activePassId"] == "travel_pass_wuyue_v2" and len(p_sel["books"]) == 3, p_sel
+        assert st == 200 and p_sel["ok"] and p_sel["activePassId"] == "travel_pass_wuyue_v2" and len(p_sel["books"]) == 4, p_sel
 
         # 2. Steam 式套装按缺口自动折算补齐包
         st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {
@@ -497,6 +497,56 @@ def main() -> int:
         finally:
             tr_ws.close()
         print("  [PASS] Travel Pass bookshelf, Complete-the-Set bundle, 1h free trial (VFX/Theme/Pet/Taunt) live WS passthrough, Light Card & room celebration verified.")
+
+        print("=== [5f/6] Verifying Book 4, Quarterly Light Card, Pets Bundle, Ten-Realms DLC, IAA Trial-Extend & Presets/Highlights ===")
+        st, _, p5_login = http_req("POST", f"{PLATFORM_URL}/api/v1/auth/login", {
+            "platformId": "steam", "deviceId": "e2e_rev2_p5", "nickname": "十殿藏锋"
+        })
+        assert st == 200 and p5_login["ok"], p5_login
+        p5 = p5_login["profile"]["playerId"]
+
+        # 1. 第4卷手记切换 + 仙途季享卡(90天) + 灵宠三瑞补齐包 + 十殿奇境DLC全队共享
+        st, _, sel4 = http_req("POST", f"{PLATFORM_URL}/api/v1/pass/select", {"playerId": p5, "passId": "travel_pass_ten_realms_v4"})
+        assert st == 200 and sel4["ok"] and sel4["activePassId"] == "travel_pass_ten_realms_v4", sel4
+        st, _, buy_q = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {"playerId": p5, "itemId": "light_card_quarterly", "payWithCoins": False})
+        assert st == 200 and buy_q["ok"] and buy_q["combatBonusGranted"] == 0 and buy_q["profile"]["presetSlotCap"] == 3, buy_q
+        st, _, _ = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {"playerId": p5, "itemId": "pet_jade_rabbit", "payWithCoins": False})
+        assert st == 200
+        st, _, cat5 = http_req("GET", f"{PLATFORM_URL}/api/v1/shop/catalog?playerId={p5}")
+        pets_b = next(i for i in cat5["items"] if i["itemId"] == "bundle_pets_trio")
+        assert pets_b["ownedInBundleCount"] == 1 and pets_b["effectivePriceCentsCny"] == 2025, pets_b
+        st, _, buy_dlc2 = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {"playerId": p5, "itemId": "dlc_ten_realms_expedition", "payWithCoins": False})
+        assert st == 200 and buy_dlc2["ok"] and buy_dlc2["combatBonusGranted"] == 0, buy_dlc2
+        st, _, dlc_rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {"playerId": p5, "mode": "coop", "maxPlayers": 5, "heroId": "hero_daotong"})
+        assert st == 200 and dlc_rm["room"]["sharedDlcId"] == "dlc_ten_realms_expedition" and dlc_rm["room"]["sharedThemeCombatBonus"] == 0, dlc_rm
+
+        # 2. 免广告卡用户按需续享 1 小时试穿（0 战斗数值、绝不写入 ownedItemIds）
+        st, _, ext_ad = http_req("POST", f"{PLATFORM_URL}/api/v1/ads/rewarded/claim", {
+            "playerId": p2, "platformId": "wechat_minigame", "slotId": "shop_trial_extend",
+            "targetItemId": "damage_font_spring_gold", "userInitiated": True
+        })
+        assert st == 200 and ext_ad["ok"] and ext_ad["skippedViaAdFree"] is True and ext_ad["trialExtendedItemId"] == "damage_font_spring_gold" and ext_ad["combatBonusGranted"] == 0, ext_ad
+        assert "damage_font_spring_gold" not in ext_ad["profile"]["ownedItemIds"], ext_ad["profile"]["ownedItemIds"]
+
+        # 3. 轻便利：开黑快捷预设增删 + 实局战绩收藏/移出（基于 [4/6] 真实战斗回调写入的 recentMatches）
+        st, _, pr_save = http_req("POST", f"{PLATFORM_URL}/api/v1/presets/save", {
+            "playerId": p5, "name": "五人招财队", "mode": "coop", "heroId": "hero_huofu",
+            "formationId": "formation_tianfu", "affixes": ["affix_festive_bounty"]
+        })
+        assert st == 200 and pr_save["ok"] and len(pr_save["loadoutPresets"]) == 1, pr_save
+        st, _, pr_del = http_req("POST", f"{PLATFORM_URL}/api/v1/presets/delete", {
+            "playerId": p5, "presetId": pr_save["loadoutPresets"][0]["presetId"]
+        })
+        assert st == 200 and pr_del["ok"] and len(pr_del["loadoutPresets"]) == 0, pr_del
+
+        st, _, p1_prof = http_req("GET", f"{PLATFORM_URL}/api/v1/profile?playerId={p1}")
+        assert st == 200 and p1_prof["ok"] and len(p1_prof["profile"]["recentMatches"]) >= 1, p1_prof
+        live_match_id = p1_prof["profile"]["recentMatches"][0]["matchId"]
+        st, _, pin_res = http_req("POST", f"{PLATFORM_URL}/api/v1/highlights/pin", {"playerId": p1, "matchId": live_match_id})
+        assert st == 200 and pin_res["ok"] and len(pin_res["pinnedHighlights"]) == 1 and pin_res["pinnedHighlights"][0]["matchId"] == live_match_id, pin_res
+        st, _, unpin_res = http_req("POST", f"{PLATFORM_URL}/api/v1/highlights/unpin", {"playerId": p1, "matchId": live_match_id})
+        assert st == 200 and unpin_res["ok"] and len(unpin_res["pinnedHighlights"]) == 0, unpin_res
+        print("  [PASS] Book 4, Quarterly Light Card, Pets Trio bundle, Ten-Realms DLC share, ad-free trial extend & live presets/highlights verified.")
 
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         csproj = CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"
