@@ -548,6 +548,55 @@ def main() -> int:
         assert st == 200 and unpin_res["ok"] and len(unpin_res["pinnedHighlights"]) == 0, unpin_res
         print("  [PASS] Book 4, Quarterly Light Card, Pets Trio bundle, Ten-Realms DLC share, ad-free trial extend & live presets/highlights verified.")
 
+        print("=== [5g/6] Verifying Custom PVE Template (6-char shareCode -> Live WS), Refund Bitmask Revocation & Replay Guard ===")
+        st, _, tpl_save = http_req("POST", f"{PLATFORM_URL}/api/v1/pve-templates/save", {
+            "playerId": p1, "name": "E2E虚晃试炼", "aiPersonality": "feint",
+            "monsterHpMult": 1.25, "monsterSpeedMult": 1.10, "spawnRateMult": 1.15, "feintFreqMult": 1.6,
+            "enableSlowBrain": True, "enableEasterEggs": True
+        })
+        assert st == 200 and tpl_save["ok"] and len(tpl_save["template"]["shareCode"]) == 6, tpl_save
+        share_code = tpl_save["template"]["shareCode"]
+        st, _, tpl_by_code = http_req("GET", f"{PLATFORM_URL}/api/v1/pve-templates/by-code?shareCode={share_code}")
+        assert st == 200 and tpl_by_code["ok"] and tpl_by_code["template"]["name"] == "E2E虚晃试炼", tpl_by_code
+
+        st, _, pve_rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
+            "playerId": p1, "mode": "coop", "maxPlayers": 5, "heroId": "hero_daotong", "pveShareCode": share_code
+        })
+        assert st == 200 and pve_rm["ok"] and pve_rm["room"]["pveShareCode"] == share_code, pve_rm
+        st, _, pve_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p1, "roomId": pve_rm["room"]["roomId"]})
+        assert st == 200 and pve_start["ok"], pve_start
+        pve_ws = RawWSClient(pve_start["playerGrants"][0]["battleWsUrl"])
+        try:
+            pw = pve_ws.recv_json()
+            assert pw["snapshot"]["pveShareCode"] == share_code and pw["snapshot"]["pveTemplateName"] == "E2E虚晃试炼", pw["snapshot"]
+            pve_ws.send_json({"type": "extract_now", "seq": 1})
+        finally:
+            pve_ws.close()
+
+        # 权威预下单 -> 支付回调 -> 黑卡退款位图精准回收（赠礼给 p5 后退款精准收回）
+        st, _, ord_res = http_req("POST", f"{PLATFORM_URL}/api/v1/payments/create-order", {
+            "playerId": p1, "recipientPlayerId": p5, "platformId": "steam", "itemId": "banner_spring_caishen"
+        })
+        assert st == 200 and ord_res["ok"] and ord_res["combatBonus"] == 0, ord_res
+        oid = ord_res["order"]["orderId"]
+        now_ts = int(time.time())
+        st, _, pay_cb = http_req("POST", f"{PLATFORM_URL}/api/v1/payments/callback", {
+            "orderId": oid, "playerId": p1, "platformId": "steam", "itemId": "banner_spring_caishen",
+            "receiptId": f"e2e_rcpt_{now_ts}", "amountCentsCny": ord_res["order"]["amountCentsCny"], "timestampUnix": now_ts
+        })
+        assert st == 200 and pay_cb["ok"] and "banner_spring_caishen" in pay_cb["profile"]["ownedItemIds"], pay_cb
+        st, _, ref_res = http_req("POST", f"{PLATFORM_URL}/api/v1/payments/refund", {
+            "orderId": oid, "receiptId": f"e2e_rcpt_{now_ts}", "reason": "e2e_chargeback_test", "timestampUnix": now_ts
+        })
+        assert st == 200 and ref_res["ok"] and ref_res["revocationMask"] > 0 and "banner_spring_caishen" not in ref_res["affectedProfile"]["ownedItemIds"], ref_res
+
+        # Nonce 防重放守门
+        nonce_hdr = {"X-Request-Nonce": f"e2e_nonce_{now_ts}"}
+        st_n1, _, _ = http_req("GET", f"{PLATFORM_URL}/api/v1/rotation/current", headers=nonce_hdr)
+        st_n2, _, _ = http_req("GET", f"{PLATFORM_URL}/api/v1/rotation/current", headers=nonce_hdr)
+        assert st_n1 == 200 and st_n2 == 409, (st_n1, st_n2)
+        print("  [PASS] Custom PVE template (shareCode -> live WS), payment order/callback, chargeback bitmask revocation & replay nonce guard verified.")
+
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         csproj = CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"
         dotnet_cmd = ["dotnet", "run"]

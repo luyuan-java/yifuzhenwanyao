@@ -11,10 +11,15 @@
 | `yifuzhenwanyao-server` | `https://github.com/luyuan-java/yifuzhenwanyao-server` | Public（Fork） | 局外平台服（原生 Fork 自 `luyuan-cpp/xuanming-server-mmo` 保留 `upstream`，**0 修改上游文件**；本项目独立目录 `yifu_platform/`） |
 | `yifuzhenwanyao-battle-server` | `https://github.com/luyuan-java/yifuzhenwanyao-battle-server` | Public | 独立 Go 多人实时权威战斗服（1~5 人开黑 + 单人秒开、20Hz Actor 模拟、RFC 6455 WSS、断线重连、主动大招、奇遇/词缀/重随跳过/无尽模式） |
 
-## 2. 核心设计文档
+## 2. 核心设计文档与品质门禁报告
 
 - [架构评估与全栈技术设计](docs/ARCHITECTURE.md)
 - [玩家体验四条红线与良心商业化体系](docs/CONSCIENCE_MONETIZATION_AND_EXPERIENCE.md)
+- [10,000 局蒙特卡洛数值平衡仿真报告](docs/BALANCE_MONTE_CARLO_REPORT.md)
+- [UI 视觉契约与三层明度分离规范](docs/UI_VISUAL_CONTRACT.md)
+- [公网生产部署、渠道提审切换与安全运维手册](docs/PRODUCTION_DEPLOYMENT_AND_CHANNEL_GUIDE.md)
+- [多人联机安全审计报告](docs/SECURITY_AUDIT_REPORT.md)
+- [5 维度 GameDev Skills 深度审计](docs/FIVE_DIMENSION_OPTIMIZATION_AUDIT.md)
 - [项目进度与换电脑无缝接续记录](docs/PROGRESS.md)
 
 ## 3. 新电脑无缝接续（Clone → 一键联调 → 全栈 E2E）
@@ -38,6 +43,14 @@ pwsh scripts/start_4_webgl_clients.ps1 -OpenQuadPortal
 
 # 5. 如需跟进上游 xuanming-server-mmo 的最新修复（零冲突校验）
 pwsh yifuzhenwanyao-server/yifu_platform/scripts/sync_upstream.ps1
+
+# 6. 运行 10,000 局数值平衡蒙特卡洛仿真 & WebGL 小游戏首包体积审计
+python scripts/simulate_balance_montecarlo.py --runs 10000 --write-report docs/BALANCE_MONTE_CARLO_REPORT.md
+python scripts/audit_webgl_budget.py
+
+# 7. 公网生产一键编排与状态自动备份/恢复（先复制 deploy/.env.prod.example -> deploy/.env.prod）
+docker compose -f deploy/docker-compose.prod.yml up -d --build
+pwsh deploy/scripts/backup_state.ps1
 ```
 
 ## 4. 新美术/UI 补图与换机协作规范

@@ -1,0 +1,38 @@
+# 《一符镇万妖》Caddy 自动 HTTPS + WSS + WebGL 静态托管模板
+game.example.com {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options    "nosniff"
+        X-Frame-Options           "SAMEORIGIN"
+        Referrer-Policy           "strict-origin-when-cross-origin"
+    }
+
+    @internal path /internal/*
+    respond @internal 403
+
+    handle /api/* {
+        reverse_proxy 127.0.0.1:18081
+    }
+
+    handle /ws/battle* {
+        reverse_proxy 127.0.0.1:18082 {
+            flush_interval -1
+        }
+    }
+
+    handle {
+        root * /var/www/yifuzhenwanyao-webgl
+        @wasm_gz path *.wasm.gz
+        header @wasm_gz Content-Encoding gzip
+        header @wasm_gz Content-Type application/wasm
+        @js_gz path *.js.gz
+        header @js_gz Content-Encoding gzip
+        header @js_gz Content-Type application/javascript
+        @data_gz path *.data.gz
+        header @data_gz Content-Encoding gzip
+        header @data_gz Content-Type application/octet-stream
+        file_server
+    }
+}

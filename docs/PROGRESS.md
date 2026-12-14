@@ -1,5 +1,33 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-13 · 拟人 PVE 快慢双脑（免费大模型自动热换 + 过时/突变拦截）+ 玩家自定义 PVE 模板 + 真实渠道/黑卡位图退款 + 公网部署加固 + 万局蒙特卡洛调优 + 四屏实机验屏全量闭环
+
+### 本次交付与核验
+1. **拟人 PVE 快慢双脑 & 免费大模型自动升级热换（`yifuzhenwanyao-battle-server`）**：
+   - 新增多源免费大模型注册表 `config/free_llm_providers.json`（零明文 Key，按优先级级联 Groq / Cerebras / Gemini Flash / OpenRouter `:free` / 硅基流动 / 智谱 GLM-Flash / 本地 Ollama）；
+   - 新增异步慢脑包 `internal/tactics/slow_brain.go`：非阻塞协程仅下达 15~18s 宏观战术方针与 Boss 台词；支持 `model: "auto"` 定时查询 `/v1/models` 自动追踪最新最强免费模型（强校验 `:free` 等免费约束防误调收费模型）、文件 `mtime` 零重启热重载、自动剥离 `<think>` 与 Markdown 围栏、429 自动冷却切源、无 Key 0 延迟回退本地启发式军师；
+   - 强实装异步回包「过时 & 战局突变拦截器」（`ValidateDirectiveAgainstLive`）：TTL 超时拦截、救人结束拦截 `hunt_rescuer`、残血奶满拦截 `all_in_burst`、集火目标倒地自动改选存活目标；
+   - 快脑升级（`boss_ai.go` / `monsters.go` / `combat.go`）：近战小妖个体弧线偏转角包抄、远程/Boss 提前量 `±7°` 人类手感角抖动、脚下法阵 `0.4s` 拟人反应延迟、5 大 AI 性格（`balanced/flank/kite/hunt_rescuer/feint`）、假动作突进扑空进入 **`1.2s` 破绽易伤窗（受反击 `+35%` 暴击伤害）**；
+   - 新增战斗服 IP/账号令牌桶限流、单 IP WebSocket 并发连接上限、单连接消息限频与 `16 KiB` 单包体上限；全量 **24 组单测**（含多房 Soak 稳压测试）与 `go vet ./...` 全绿。
+2. **玩家自定义 PVE 战术模板 + 真实渠道适配 + 黑卡退款位图精准回收 + 存储抽象（`yifuzhenwanyao-server/yifu_platform`，上游 `xuanming-server-mmo` 修改文件数仍为 **0**）**：
+   - 新增 `pve_templates.go`（4 条路由：保存/列表/6 位分享码查询/删除，服务端强制安全上下界 `[0.6..2.2]` 与防刷收益折算，内置 3 套官方模板，按 6 位码一键建房透传至战斗服）；
+   - 新增 `internal/channels/adapters.go`：支持 `DAO_AUTH_MODE=sandbox|prod`（微信 `jscode2session` / 抖音 `code2Session` / Steam `ISteamUserAuth`）与 `DAO_PAY_MODE=sandbox|prod`；国内无版号小游戏在 prod 下物理置 `realMoneyIapEnabled=false`、`giftingEnabled=false` 并拦截真钱下单与赠礼；
+   - 新增 `channel_payments.go`：权威预下单（`/api/v1/payments/create-order`）、异步回调验签补单（`/api/v1/payments/callback`）、**黑卡/退款 64 位位图精准回收硬闸**（`/api/v1/payments/refund`，精准收回自购或赠礼目标玩家外观并卸载穿戴槽，保留其他合法来源资产）、以及激励视频服务端回调（`/api/v1/ads/rewarded/callback`）；
+   - 新增平台服 IP/账号限流与 `X-Request-Nonce` 防重放守门 + `StateStore` 存储抽象；全量 **13 组单测**与 `go vet ./...` 全绿。
+3. **10,000 局 Python 蒙特卡洛数值平衡仿真与实装调优（`scripts/simulate_balance_montecarlo.py` + `docs/BALANCE_MONTE_CARLO_REPORT.md`）**：
+   - 仿真抓出 `weapon_gourd` 多圈叠奶退化策略（调优前 5 英雄胜率极差达 **50.00%**）与 Wave 5 铜铃卫血量倒挂 / Wave 8 关底过脆问题；
+   - 在 `combat.go` 落地 `hasActiveZone` 限 1 圈防叠奶、大招自疗与火符/天雷微调，在 `catalog.go` 对齐 5 英雄气血移速与单调递增 Boss 血量曲线；
+   - 重跑 10,000 局验证：5 英雄胜率极差收敛至 **3.60%**（远优于 ≤ 8% 红线，全部处于 58.8%~62.4%）、整体通关率 **60.41%**、Boss TTK 单调递增（`6.9s → 7.6s → 7.8s → 9.1s`）、单局中位数 **3.33 分钟**，结论 **HEALTHY**。
+4. **公网生产部署加固与自动备份恢复（`deploy/` + `docs/PRODUCTION_DEPLOYMENT_AND_CHANNEL_GUIDE.md` + `docs/SECURITY_AUDIT_REPORT.md`）**：
+   - 沉淀 `deploy/.env.prod.example`、`deploy/nginx/yifu.conf`、`deploy/caddy/Caddyfile`、`deploy/docker-compose.prod.yml`、`Dockerfile.platform/battle`、`systemd/*.service`、PostgreSQL / MySQL / SQLite WAL 建表脚本，以及带 SHA256 校验的 `backup_state` / `restore_state`（PowerShell + Bash 双端已实测自检通过）。
+5. **Unity 客户端升级与实机 4 屏验收（`yifuzhenwanyao-client` + `docs/UI_VISUAL_CONTRACT.md` + `docs/VISUAL_SCORECARD.md`）**：
+   - `YifuSpriteUnlit.shader` 升级支持 `MaterialPropertyBlock` `0.08s` 真正纯白受击闪白与 4 邻域暖金边缘光/破绽脉动；`YifuGroundUnlit.shader` 落地 Layer 1 降饱和/降明三层分离；
+   - `ArtActor.cs` 补齐 4 段动作节奏包络、方向性视觉击退回弹与破绽高亮；`YifuAudioManager.cs` 补齐道家五声音阶背景总线、爆发 `-10 dB` 平滑 `MusicDuck` 与 ±3~5% 随机音高；
+   - `YifuProtocolModels.cs`（扩至 **84 DTO**，0 `Dictionary`）、`YifuPlatformApiClient.cs`（**36 路由**）与 `YifuMultiplayerGameController.cs` 落地大厅 **「PVE 战术工坊」**（调参、生成 6 位码、按码一键开黑）与战内慢脑宏观方针横幅 + 破绽暴击反馈；
+   - 真实 **Unity `7000.0.0a22` Direct3D 12** 运行 `YifuBattleSmokeReview.Run` 连接本地双服 **15/15 项全绿**（退出码 `0`、0 报错、0 粉屏像素），四屏实拍视觉评分 **91.8/100**；`scripts/run_e2e_fullstack.py`（含 `[5g/6]`）与 `scripts/audit_webgl_budget.py`（首包 **0.107 MiB ≤ 4 MiB**）100% 通过。
+
+---
+
 ## 2026-12-10（续 2）· 非逼氪/零战斗服同步改动拉收升级包落地（按需 IAA 续试穿 + 90 天季享卡 + 局内高曝光零美工外观 + 灵宠补齐包/十殿 DLC/第 4 卷手记 + 轻便利预设/战绩收藏）
 
 ### 本次交付与核验
