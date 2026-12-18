@@ -1,5 +1,21 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-18 · 高复玩「不肝不氪」局内机制四件套落地（6 大天命海克斯 + 3 大跨武器五行连携 + 爆竹炸药桶机关 + 贪财聚妖坛/鸿运爆箱）
+
+### 本次交付与核验
+1. **严格守住边界**：`yifuzhenwanyao-server`（含 `yifu_platform` 与上游 `xuanming-server-mmo`）**0 行修改**，所有局内机制严格 0 付费数值、0 加肝、0 打卡，覆盖合作/单人/无尽/斗法/克隆/护炉等全模式。
+2. **战斗服（`yifuzhenwanyao-battle-server`）**：
+   - `internal/protocol/messages.go` 新增 `BarrelView`（`BattleSnapshot.Barrels`）、`PlayerView.ActiveSynergies` 与 `UpgradeOfferView.IsHexOffer`（全扁平数组，0 `map`）；
+   - `internal/sim/catalog.go` 新增 6 大规则改写型 **天命海克斯**（`HexCatalog`：不动如山/灵珠爆煞/剑走偏锋/劫雷护道/法相天地/血燃道心，Lv.3/6/9 里程碑三选一，免费重随与跳过全兼容）与 3 大 **跨武器五行连携**（雷火交加/寒露冰刃/万剑八卦）；
+   - `internal/sim/room.go`、`combat.go`、`monsters.go` 实装全部 6 项海克斯规则、3 项武器连携、3+ 不同英雄「五行合鸣」共鸣升级、可交互「新春爆竹炸药桶」（符法击爆/擦过 0.65s 引燃/连锁引爆/震出首领 1.2s 破绽/溅元宝）、以及「贪财聚妖坛」（主动踩满召贪财精英，击破掉双倍法宝宝箱 + 80 灵币）与 15% 首领鸿运多爆箱；
+   - 新增 3 组专项单测（`TestHexMilestoneOffersRerollAndRuleModifiers`、`TestWeaponSynergiesAndThreeHeroResonance`、`TestFirecrackerBarrelsAndGreedAltarRiskReward`），`go vet ./...`、全量单测与 `bin/yifu-battle-server.exe` 构建全绿。
+3. **Unity 客户端（`yifuzhenwanyao-client`）**：
+   - `YifuProtocolModels.cs` 扩至 **85 个扁平 `[Serializable]` DTO**（0 `Dictionary`）；
+   - `YifuMultiplayerGameController.cs` 落地耀金「天命道果」选卡面板与被动徽章「道果」标记、`SyncBarrels` 爆竹桶渲染（引燃脉冲抖动）、`firecracker` / `combo_blast` / `xp_nova` 爆炸法阵与顿帧/震屏/火星粒子、朱红脉冲「贪财聚妖坛」及 `synergy:` / `event:` 顶部喜庆横幅播报；
+   - `ClientContractCheck`、全栈 `python scripts/run_e2e_fullstack.py` 与真实 Unity `7000.0.0a22` 批处理编译核验（退出码 `0`、0 `error CS`）100% 通过。
+
+---
+
 ## 2026-12-13 · 拟人 PVE 快慢双脑（免费大模型自动热换 + 过时/突变拦截）+ 玩家自定义 PVE 模板 + 真实渠道/黑卡位图退款 + 公网部署加固 + 万局蒙特卡洛调优 + 四屏实机验屏全量闭环
 
 ### 本次交付与核验
