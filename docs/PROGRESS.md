@@ -1,5 +1,25 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-26 · 对齐 `spring-ui-131` 预览图 UI/局外面板重塑 + 战场光影落花层次 + 古筝拨弦音频升级 + 8 屏实拍验收与 WebGL 重打
+
+### 本次交付与核验
+1. **严格守住边界**：`yifuzhenwanyao-server` 与 `yifuzhenwanyao-battle-server` **0 行修改**，所有 UI/表现升级全部在 `yifuzhenwanyao-client` 落地。
+2. **对齐 `spring-ui-131` 预览图重构 4 大界面并激活闲置切图（`YifuMultiplayerGameController.cs` + 新增 `YifuMultiplayerGameController.Panels.cs`）**：
+   - **大厅（对齐 `01-main.webp`）**：将原遮挡左上春联门楼的 3 枚工具按钮收口至左侧铭牌下方；右侧指令卡底栏重构为经典 5 圆章坞（角色 / 图鉴 / 炼器台 / 外观商城 / 永不战令）+ 公开房/设置条；全部主次按钮接入真实 `SpriteSwap`（`_pressed` / `_disabled`）与文字描边；
+   - **雕花升级选卡（对齐 `levelup_three.webp`）**：启用仓库闲置的 `original-base__panel_main` 雕花碧玉框与 `original-base__card_normal/selected` 碧玉弧顶卡，支持整卡点击；
+   - **结算页（对齐 `07-results.webp` + `survival_results_win.webp`）**：重构为左主角与灵宠立绘 + 右上 4 格玉框指标卡 + 队友战绩明细与 3 枚奖励图标块 + 永不过期战令条 + 右上角 `preserved-ui__close` 翠玉关闭叉；
+   - **补齐 3 套缺失局外面板**：① **角色详情页**（对齐 `03-character.webp`：属性总览 / 道法与连携 / 外观与道伴 3 页签 + 6 格玉槽 + 5 英雄切换）；② **灵影图鉴**（对齐 `10-bestiary-overview.webp`：复用全部闲置高清妖魔/首领头像，覆盖 6 小妖 + 5 首领 + 4 灵宠及点击查看机制与破绽反打技巧）；③ **三页签设置页**（对齐 `02-settings.webp`：4 条真 UGUI 翠玉拖动滑块 `slider_track/fill/thumb` + 画面手感开关 + 操作指南，战内右上亦可直接呼出）。
+3. **战场层次与道家音频质感升级**：
+   - `YifuGroundUnlit.shader` 增加柔和日光斑驳、中央广场暖光与 `[-28, 28]` 庭院外围渐暗（兼容斗法 `±70` 双场，严守 Layer-1 降饱和规范）；
+   - `BuildBattleArenaWorld` / `SpawnArenaLandmarks` 补齐 `±26.5` 庭院界碑石灯、主题色温适配、中心柔光环与 14 枚低层池化飘落桃花瓣/金尘环境粒子；
+   - `YifuAudioManager.cs` 升级 16 拍古筝拨弦泛音 + 低音磬/箫铺底循环 BGM 与独立 `MusicLinear` 滑块调节，新增 `PlayExplosion()` 绑定爆竹桶/连携爆炸。
+4. **全链路真机核验（100% 实证过关）**：
+   - 扩展 `YifuBattleSmokeReview.cs`，在真实 **Unity `7000.0.0b2` Direct3D 12** 下连接本地双服完成两轮实机冒烟（首轮现场发现并修复 `NotoSansCJKsc` 行高裁切滑块标签等 4 处细节），最终 **27/27 项全绿、0 报错、0 粉屏像素**，实拍全部 8 张 1920×1080 画面均已逐张核验；
+   - 重新构建 `yifuzhenwanyao-client/Builds/WebGL`（`Succeeded`，`0 errors`，补齐此前停留在 12-10 的滞后包）；`scripts/audit_webgl_budget.py` 实测首包 **0.106 MiB ≤ 4 MiB**（CDN 资源 `45.76 MiB`）；
+   - `ClientContractCheck` 与 `python scripts/run_e2e_fullstack.py` 100% 通过。
+
+---
+
 ## 2026-12-18 · 高复玩「不肝不氪」局内机制四件套落地（6 大天命海克斯 + 3 大跨武器五行连携 + 爆竹炸药桶机关 + 贪财聚妖坛/鸿运爆箱）
 
 ### 本次交付与核验
