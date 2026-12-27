@@ -1,5 +1,19 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-27 · 新电脑换机全量同步与干净克隆补漏
+
+### 本次补漏与同步核验
+1. **补齐两处被 `.gitignore` 误忽略的新机关键文件**：
+   - `yifuzhenwanyao-client`（`16518bb`）：`.gitignore` 放行并纳入 `Tools/ClientContractCheck/ClientContractCheck.csproj`，确保新电脑干净克隆后 `python scripts/run_e2e_fullstack.py` 可直接编译运行 C# 契约校验；
+   - `yifuzhenwanyao-server`（`36c2084a8`）：强制纳入 `yifu_platform/scripts/sync_upstream.ps1`（未改动任何上游文件，上游改动数仍为 **0**）。
+2. **全 5 仓同步基线（`luyuan-java` 远端 `main` 已逐仓校验一致、Git LFS 无未推对象）**：
+   - `yifuzhenwanyao-art`：`fe11ff1`（Private，含全部 LFS 正式图与参考图）
+   - `yifuzhenwanyao-battle-server`：`3ac0f5f`
+   - `yifuzhenwanyao-client`：`16518bb`（Unity `7000.0.0b2`，含 12-26 8 屏 UI 升级与 `ClientContractCheck.csproj`）
+   - `yifuzhenwanyao-server`：`36c2084a8`（含 `yifu_platform/` 与 `sync_upstream.ps1`）
+
+---
+
 ## 2026-12-26 · 对齐 `spring-ui-131` 预览图 UI/局外面板重塑 + 战场光影落花层次 + 古筝拨弦音频升级 + 8 屏实拍验收与 WebGL 重打
 
 ### 本次交付与核验
