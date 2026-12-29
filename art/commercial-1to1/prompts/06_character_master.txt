@@ -1,0 +1,34 @@
+CANVAS & TRANSPARENT SAFE MARGINS:
+- Output exact 1680x944 PNG with 100% pure transparent RGBA exterior background (alpha == 0 at all four corners and around the outer ornate frame; zero courtyard background behind the modal).
+- Leave 28–40px transparent breathing margin on all four sides so every carved gold scroll, left red lantern, right red Chinese knot tassel, jade close clasp, and corner flower/ingot ornament is 100% uncropped.
+
+REFERENCE USAGE RULE:
+- Use Reference 1 (03-character.png) for the functional character-screen layout: top title plaque + top-right circular jade X close button + 3 top category tabs + left 6 square equipment slots flanking a centered hero showcase pedestal + right large attribute/detail parchment card + bottom row with 5 hero switcher medallions and right primary action button.
+- Use Reference 2 (modal_shell_master_approved.png) as the EXACT architectural frame, material, gold-jade bevel, top emerald title plaque with taiji gem, hanging red lantern on the left, Chinese knot tassel on the right, corner plum blossoms & golden ingots, and top-right jade X close button so this modal belongs 100% to the exact same UI kit.
+- Use Reference 3 (team-ui-main.png) to enforce AAA commercial Xuanming hand-painted gouache craftsmanship with crisp gold embossing, emerald jade sheen, layered depth, and soft contact shadows — strictly reject flat white web-form boxes.
+
+LIGHTING & PALETTE:
+- Bright warm sunlit Chinese New Year Daoist hand-painted matte/satin finish; zero neon bloom, zero plastic CGI, zero harsh dark shadows.
+- Palette: warm cream rice-paper parchment (#F4ECD8 / #EFE3C4), deep pine emerald jade (#145A40 / #1D6E4F), imperial festive vermilion (#C22B22), sculpted antique gold (#E5B54D), deep ink brown (#2C1F14).
+
+MATERIAL HIERARCHY & EXACT LAYOUT (1680x944):
+1. Outer double-layered sculpted emerald-jade and filigree-gold window frame matching Reference 2, with left hanging red plum lantern, right hanging red Chinese knot tassel, corner white-gold plum blossoms and golden ingots, and delicate low-contrast misty green-blue Daoist mountains subtly painted along the very bottom inner parchment margin.
+2. Top center carved emerald-jade title plaque topped by a tiny taiji pearl, bearing crisp brushed gold-cream Chinese text: 「角色」.
+3. Top-right circular carved jade-gold close button with cream 「×」 icon.
+4. Upper-inside tab row (y ~ 172..244): 3 horizontally aligned carved scroll-edge tabs with crisp separation and subtle drop shadows:
+   - Tab 1 (selected, deep emerald jade with gold cloud finials, cream text): 「属性总览」
+   - Tab 2 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「道法与连携」
+   - Tab 3 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「外观与道伴」
+5. Left showcase zone (x ~ 180..850, y ~ 260..750):
+   - Top subtle warm-gold scrolled nameplate banner centered above the hero area with dark ink sample text: 「青云道童 · 均衡御剑」.
+   - Center soft-lit circular golden-halo rice-paper pedestal alcove (diameter ~320px, EMPTY clean warm cream interior with subtle faint taiji ring on the ground — DO NOT draw any character inside so the game engine renders any of the 5 live heroes cleanly!).
+   - Left column of 3 identical square carved emerald-gold equipment slots (each ~96x96px, EMPTY soft warm cream center, NO icons inside!) and right column of 3 identical square carved emerald-gold equipment slots (each ~96x96px, EMPTY soft warm cream center, NO icons inside!) symmetrically flanking the hero pedestal.
+6. Right detail panel (x ~ 890..1510, y ~ 268..748):
+   - One large recessed ornate parchment-and-gold detail card with delicate gold corner scrolls and subtle misty mountain silhouette at its bottom interior edge; keep its interior clean warm rice paper with subtle sample 2x3 light stat sub-boxes or clean space (no cluttered overlapping ornaments).
+7. Bottom action bar inside the frame (y ~ 774..850):
+   - Left side (x ~ 196..820): 5 evenly spaced circular carved gold-jade hero switcher medallions (each ~74x74px, EMPTY warm cream centers — DO NOT draw faces inside so the game engine mounts all 5 hero portraits!).
+   - Right side (x ~ 1120..1490): one sculpted festive vermilion-red and gold primary CTA button with crisp cream text: 「切换出战」.
+
+TEXT ACCURACY & SLICE-FRIENDLY SEPARATION:
+- Only render crisp, accurately written Simplified Chinese characters: 角色、属性总览、道法与连携、外观与道伴、青云道童、均衡御剑、切换出战. Zero gibberish, zero corrupted strokes, zero English words.
+- Every tab, square equipment slot, hero medallion, right detail card, and vermilion button must sit cleanly on the warm parchment with clear margins and zero stray branches or ornaments crossing clickable interiors.

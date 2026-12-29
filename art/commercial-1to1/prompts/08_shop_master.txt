@@ -1,0 +1,38 @@
+CANVAS & TRANSPARENT SAFE MARGINS:
+- Output exact 1680x944 PNG with 100% pure transparent RGBA exterior background (alpha == 0 at all four corners and around the outer ornate frame; zero courtyard background behind the modal).
+- Leave 28–40px transparent breathing margin on all four sides so every carved gold scroll, left red lantern, right red Chinese knot tassel, jade close clasp, and corner flower/ingot ornament is 100% uncropped.
+
+REFERENCE USAGE RULE:
+- Use Reference 1 (modal_shell_master_approved.png) as the EXACT architectural outer frame, emerald-gold bevels, top emerald title plaque with taiji pearl, left hanging red lantern, right hanging red Chinese knot tassel, corner plum blossoms & golden ingots, and top-right jade X close button so this shop modal belongs 100% to the exact same UI kit.
+- Use Reference 2 (team-ui-main.png) for AAA commercial Xuanming hand-painted gouache richness, double gold filigree frames, deep emerald jade badges, imperial vermilion primary CTA buttons, and soft drop shadows — strictly reject flat white web-form boxes and strictly include ZERO gacha/lootbox/VIP/pay-to-win badges.
+
+LIGHTING & PALETTE:
+- Bright warm sunlit Chinese New Year Daoist hand-painted matte/satin finish; zero neon glow, zero harsh dark shadows, zero plastic CGI.
+- Palette: warm cream rice-paper parchment (#F4ECD8 / #EFE3C4), deep pine emerald jade (#145A40 / #1D6E4F), imperial festive vermilion (#C22B22), sculpted antique gold (#E5B54D), deep ink brown (#2C1F14).
+
+MATERIAL HIERARCHY & EXACT LAYOUT (1680x944):
+1. Outer double-layered sculpted emerald-jade and filigree-gold window frame matching Reference 1, with left hanging red plum lantern, right hanging red Chinese knot tassel, corner white-gold plum blossoms & golden ingots, and subtle low-contrast misty Daoist mountain silhouettes along the very bottom inner parchment margin.
+2. Top center carved emerald-jade title plaque topped by a tiny taiji pearl, bearing crisp cream-gold Chinese text: 「外观百宝阁」.
+3. Top-right circular carved jade-gold close button with cream 「×」 icon.
+4. Top utility & fair-play strip (y ~ 166..218):
+   - Far left ivory gold-rimmed compact button: 「返回大厅」.
+   - Center sculpted cream-and-gold fair-play & currency bar showing a small pile of golden coins icon on the left followed by crisp dark ink text: 「良心纯外观 · 0付费数值 · 招财灵币 3,200」.
+   - Far right ivory gold-rimmed compact button: 「换回免费灵狐」.
+5. 5-tab category filter row (y ~ 228..286): 5 evenly spaced carved scroll-edge tabs across x ~ 188..1492 with clean gaps:
+   - Tab 1 (selected, deep emerald jade with gold cloud finials, cream text): 「全部商品」
+   - Tab 2 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「轻享与战令」
+   - Tab 3 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「满屏特效」
+   - Tab 4 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「五英雄外观」
+   - Tab 5 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「灵宠与合集」
+6. Main 4x2 grid of 8 identical sculpted parchment-and-gold shop item cards (x ~ 188..1492, y ~ 300..774; 4 columns x 2 rows, each card ~310x226px with clean 18px horizontal and 18px vertical gutters and soft drop shadows):
+   - Each card has a refined sculpted gold-and-jade corner-scrolled frame on warm cream parchment.
+   - Top-center inside each card is a small soft sunlit circular/rounded-square showcase medallion alcove (~74x74px) with EMPTY clean cream interior — DO NOT draw any items, skins, coins, or characters inside the 8 alcoves so the game engine renders all dynamic shop item sprites cleanly!
+   - Middle and lower interior of each card is clean uniform warm cream parchment ready for dynamic item title, 0-stat description, and price/trial/gift action buttons (DO NOT bake text or small buttons inside the 8 cards).
+7. Bottom pagination bar inside the frame (y ~ 792..852):
+   - Left-center ivory gold-rimmed button: 「上一页」
+   - Center clean warm parchment space with dark ink text: 「第 1 / 3 页」
+   - Right-center ivory gold-rimmed button: 「下一页」
+
+TEXT ACCURACY & SLICE-FRIENDLY SEPARATION:
+- Only crisp, accurately written Simplified Chinese characters: 外观百宝阁、返回大厅、换回免费灵狐、全部商品、轻享与战令、满屏特效、五英雄外观、灵宠与合集、上一页、下一页. Zero gibberish, zero corrupted strokes, zero English words, zero gacha/抽卡/VIP markings.
+- Crisp boundaries with clean margins on every tab, all 8 empty shop cards, top bar buttons, and bottom pagination buttons.

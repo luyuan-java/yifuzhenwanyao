@@ -1,0 +1,26 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game level-up skill selection modal panel for 《一符镇万妖》 on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`). Leave generous pure transparent safe margins around all four edges (all 4 corners strictly `alpha = 0`) so NO hanging red lantern, crimson silk tassel, golden cloud scroll, or top Taiji jade crest touches or gets clipped by the canvas border.
+
+[2. REFERENCE USAGE RULE]
+Honor the beloved 3-card carved jade arch layout of `levelup_three.webp` while dramatically elevating the architectural frame thickness, layered emerald-jade & matte-gold craftsmanship, recessed mist-mountain watercolor parchment depth, sculpted vertical jade cards, and crisp contact shadows to the exact Xuanming commercial standard in `team-ui-main.png`. Completely reject flat plain white-paper slabs.
+
+[3. LIGHTING & FINISH]
+Bright soft daylight hand-painted Chinese cel-shaded matte and satin finish: antique warm ivory parchment, rich deep emerald-jade lacquered plaques and arch rims, sculpted matte gold cloud filigree, festive vermilion accents, warm soft shadows. ZERO neon glow, ZERO HDR bloom, ZERO plastic 3D CGI, ZERO dark horror mood.
+
+[4. MATERIAL HIERARCHY & EXACT MODAL LAYOUT]
+Centered symmetrically inside the 1680x944 transparent canvas (NO close button — players must pick or skip an upgrade):
+- OUTER CARVED PAVILION WINDOW FRAME (x=88..1592, y=76..888): Double-layered sculpted antique-gold and emerald-jade rectangular Daoist pavilion frame with ornate carved cloud corners, delicate warm red paper lantern hanging off the upper-left corner (clear of inner panel), crimson Chinese knot with jade bead & silk tassel hanging off the upper-right corner, small golden plum blossoms & ingots at bottom outer corners, and faint low-contrast misty ink-wash Daoist mountain silhouettes along the bottom parchment interior.
+- TOP-CENTER CARVED JADE TITLE PLAQUE (x=540..1140, y=22..136): Sculpted deep emerald-jade cloud-scroll arch plaque crowned by a small circular jade-and-ivory Taiji emblem, displaying bold gilded cream calligraphy reading 「道法精进」.
+- SUBTITLE LINE (x=340..1340, y=156..204): Centered refined dark-ink calligraphy reading 「修为突破 · 团队等级 Lv.3（选卡期间已暂停妖魔进攻）」.
+- THREE BESPOKE CARVED JADE-ARCH SKILL CARDS (y=222..742, cleanly separated with 44px gaps):
+  - Card 1 (x=196..576), Card 2 (x=650..1030), Card 3 (x=1104..1484) — all three identically sized (380x520) sculpted vertical ogee-arch jade-and-gold cards with soft contact shadows on the parchment:
+    - Upper circular gilded-jade icon medallion recess (leave inner circle clean soft cream-parchment with NO weapon icon painted inside so live skill icons mount cleanly);
+    - Clean open warm-ivory middle typography zone with subtle filigree divider (sample calligraphy 「飞剑诀 / Lv.2 → Lv.3 / 剑气更盛，自动追踪最近妖魔」 on Card 1, 「护身金光 / 新心法 · Lv.1 / 凝聚护体罡气，气血上限提升」 on Card 2, 「青囊灵葫 / 新道法 · Lv.1 / 抛洒灵露护佑队友并伤妖」 on Card 3);
+    - Integrated sculpted deep emerald-jade & matte-gold bottom CTA pill centered inside the lower arch of each card reading 「选定此法」.
+- BOTTOM ACTION BUTTONS ROW (y=774..850): TWO cleanly separated carved warm-ivory & matte-gold secondary buttons centered symmetrically — left (x=420..790) reading 「免费重随（剩 2 次）」, right (x=890..1260) reading 「跳过（回血 + 经验）」.
+
+[5. CHINESE TYPOGRAPHY & CHARACTER ACCURACY]
+Crisp hand-brushed calligraphic Kai Chinese lettering (matching LXGW WenKai / Xuanming standard). Verify every character stroke carefully with zero typos: 道, 法, 精, 进, 修, 为, 突, 破, 团, 队, 等, 级, 飞, 剑, 诀, 护, 身, 金, 光, 青, 囊, 灵, 葫, 选, 定, 此, 免, 费, 重, 随, 跳, 过, 回, 血, 经, 验.
+
+[6. SLICE-FRIENDLY SEPARATION]
+Ensure crisp, closed gold and jade boundaries around the 3 vertical cards, each card's inner CTA pill, and the 2 bottom action buttons with at least 24px clean separation. NO lanterns, tassels, or blossoms may touch any card interior or text zone.

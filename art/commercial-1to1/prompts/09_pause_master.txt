@@ -1,0 +1,33 @@
+CANVAS & TRANSPARENT SAFE MARGINS:
+- Output exact 1680x944 PNG with 100% pure transparent RGBA exterior background (alpha == 0 at all four corners and around the outer ornate frame; zero courtyard background behind the modal).
+- Leave 28–40px transparent breathing margin on all four sides so every carved gold scroll, left red lantern, right red Chinese knot tassel, jade close clasp, and corner flower/ingot ornament is 100% uncropped.
+
+REFERENCE USAGE RULE:
+- Use Reference 1 (modal_shell_master_approved.png) as the EXACT architectural outer frame, double-layered sculpted emerald-jade and filigree-gold window border, top emerald title plaque with taiji pearl, left hanging red plum lantern, right hanging red Chinese knot tassel, corner plum blossoms & golden ingots, and top-right circular jade X close button so this pause modal belongs 100% to the exact same UI kit.
+- Use Reference 2 (team-ui-main.png) for AAA commercial Xuanming hand-painted gouache richness, crisp gold embossing, emerald jade depth, vermilion primary CTA craftsmanship, and soft contact shadows — strictly reject flat white web-form boxes.
+
+LIGHTING & PALETTE:
+- Bright warm sunlit Chinese New Year Daoist hand-painted matte/satin finish; zero neon glow, zero harsh dark shadows, zero plastic CGI.
+- Palette: warm cream rice-paper parchment (#F4ECD8 / #EFE3C4), deep pine emerald jade (#145A40 / #1D6E4F), imperial festive vermilion (#C22B22), sculpted antique gold (#E5B54D), deep ink brown (#2C1F14).
+
+MATERIAL HIERARCHY & EXACT LAYOUT (1680x944):
+1. Outer double-layered sculpted emerald-jade and filigree-gold window frame matching Reference 1, with left hanging red plum lantern, right hanging red Chinese knot tassel, corner white-gold plum blossoms & golden ingots, and subtle low-contrast misty green-blue Daoist mountains along the very bottom interior margin.
+2. Top center carved emerald-jade title plaque topped by a tiny taiji pearl, bearing crisp cream-gold Chinese text: 「暂停休整」.
+3. Top-right circular carved jade-gold close button with cream 「×」 icon.
+4. Asymmetric 2-column interior inside the frame (y ~ 180..770):
+   - LEFT LARGE CARVED PANEL (x ~ 186..1014, y ~ 196..760):
+     - Sculpted double gold-and-jade corner-scrolled recessed parchment card with subtle misty mountains along its bottom interior edge.
+     - Top centered emerald-and-gold sub-plaque ribbon overlapping the top edge of this left card, bearing crisp cream text: 「当前流派构筑与配方」.
+     - Keep the interior of this left card 100% EMPTY clean warm parchment so the game engine renders live weapons, Lv.5 evolutions, Hexes, Wuxing synergies, and relics dynamically with zero text collisions!
+   - RIGHT ACTION COLUMN (x ~ 1054..1486, y ~ 206..760):
+     - Compact top carved ivory status badge (x ~ 1064..1476, y ~ 208..286) with clean parchment interior (sample dark ink text: 「单人暂停 · 时间已冻结」).
+     - 3 evenly spaced, generously sized sculpted action buttons stacked vertically with crisp contact shadows:
+       - Button 1 (y ~ 326..420, imperial vermilion-red with sculpted gold cloud ends, cream text): 「继续镇妖」
+       - Button 2 (y ~ 454..544, sculpted emerald-jade with gold cloud ends, cream text): 「系统设置」
+       - Button 3 (y ~ 578..668, warm ivory parchment with double gold cloud ends, dark ink text): 「平安撤离」
+     - Subtle compact footer badge below buttons (y ~ 694..750) or clean warm parchment space for a one-line reassurance note.
+5. Bottom centered calm reassurance strip above the lower gold rim (y ~ 786..836): clean warm parchment space with dark muted brown text: 「随时可停 · 撤离仍保留本局全部经验与招财灵币」.
+
+TEXT ACCURACY & SLICE-FRIENDLY SEPARATION:
+- Only render crisp, accurately written Simplified Chinese characters: 暂停休整、当前流派构筑与配方、单人暂停、时间已冻结、继续镇妖、系统设置、平安撤离、随时可停. Zero gibberish, zero corrupted strokes, zero English words.
+- Every button, badge, and left card must have crisp edges, generous parchment gaps, and zero ornaments crossing clickable interiors.

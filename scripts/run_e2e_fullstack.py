@@ -169,8 +169,16 @@ def main() -> int:
         "YIFU_REWARDED_AD_ENABLED": "false",
     })
 
-    battle_proc = subprocess.Popen([str(battle_bin)], cwd=BATTLE_DIR, env=env)
-    platform_proc = subprocess.Popen([str(platform_bin)], cwd=PLATFORM_DIR, env=env)
+    def spawn_go_service(bin_path: Path, pkg: str, cwd: Path):
+        try:
+            return subprocess.Popen([str(bin_path)], cwd=cwd, env=env)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 4551:
+                return subprocess.Popen(["go", "run", pkg], cwd=cwd, env=env)
+            raise
+
+    battle_proc = spawn_go_service(battle_bin, "./cmd/battle-server", BATTLE_DIR)
+    platform_proc = spawn_go_service(platform_bin, "./cmd/platform-server", PLATFORM_DIR)
     try:
         wait_health(f"{BATTLE_URL}/healthz", "battle-server")
         wait_health(f"{PLATFORM_URL}/healthz", "platform-server")
@@ -607,10 +615,15 @@ def main() -> int:
         print("FULL-STACK E2E VERIFICATION PASSED 100%!")
         return 0
     finally:
-        battle_proc.terminate()
-        platform_proc.terminate()
-        battle_proc.wait(timeout=5)
-        platform_proc.wait(timeout=5)
+        for proc in (battle_proc, platform_proc):
+            try:
+                if os.name == "nt":
+                    subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                else:
+                    proc.terminate()
+                proc.wait(timeout=5)
+            except Exception:
+                pass
         for p in (battle_bin, platform_bin):
             try:
                 p.unlink(missing_ok=True)

@@ -1,0 +1,28 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game battle settlement modal panel for 《一符镇万妖》 on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`). Leave generous pure transparent safe margins around all four edges (all 4 corners strictly `alpha = 0`) so NO hanging red lantern, crimson silk tassel, golden cloud corner, close clasp, or top Taiji crest touches or gets clipped by the image border.
+
+[2. REFERENCE USAGE RULE]
+Honor the left-hero + right-KPI-and-rewards layout of `07-results.webp` while elevating the architectural depth, double carved jade-gold pavilion framing, recessed scroll trays, misty mountain parchment backing, sculpted Never-Expiring Travel Pass bar, and jewel-toned buttons to the exact Xuanming commercial standard in `team-ui-main.png` and `settlement_master_approved.png`. Completely reject flat beige paper boxes.
+
+[3. LIGHTING & FINISH]
+Bright soft daylight hand-painted Chinese cel-shaded matte and satin finish: warm antique ivory-parchment body, deep emerald-jade lacquered plaques, antique matte gold cloud scrolls, vivid vermilion-lacquer primary CTA highlights, warm soft drop shadows. ZERO neon glow, ZERO HDR bloom, ZERO dark gloom, ZERO 3D plastic CGI.
+
+[4. MATERIAL HIERARCHY & EXACT MODAL LAYOUT]
+Centered symmetrically inside the 1680x944 transparent canvas:
+- OUTER CARVED PAVILION FRAME (x=88..1592, y=72..888): Double-layered sculpted antique-gold and emerald-jade rectangular Daoist frame with ornate cloud corners, warm hanging red paper lantern on outer upper-left corner, crimson Chinese knot with jade bead & tassel on outer right-lower edge, golden plum blossoms & yuanbao ingots at lower corners, subtle low-contrast misty ink-wash mountain silhouettes along the bottom parchment edge.
+- TOP-CENTER CARVED JADE TITLE PLAQUE (x=540..1140, y=20..132): Sculpted deep emerald-jade cloud arch plaque crowned by a circular jade-and-ivory Taiji emblem, displaying bold gilded cream calligraphy reading 「镇妖告捷」.
+- TOP-RIGHT INTEGRATED CLOSE CLASP (centered at x=1554, y=98, diameter 78px): Crisp circular carved deep emerald-jade & matte-gold medallion with clean ivory-gold 「×」 mark integrated seamlessly into the upper-right corner of the frame.
+- LEFT HERO & COMPANION SHOWCASE ALCOVE (x=140..496, y=164..604):
+  1) Ornate circular carved matte-gold & pale-jade halo alcove (x=152..484, y=168..496; leave the interior clean soft warm-cream parchment with subtle golden radial halo and NO hero or pet painted inside so the engine mounts the live selected Hero + Companion Pet cleanly);
+  2) Clean caption space (y=502..536) reading 「青云道童 · 镇妖合作」;
+  3) Crisp carved warm-ivory & gold secondary button below (x=184..452, y=544..602) reading 「收藏本局战绩」.
+- RIGHT-TOP FOUR KPI JADE TILES (y=164..284, x=524..1544, 4 identically sized 240x120 tiles with 20px gaps): Recessed warm-ivory parchment tiles framed by fine double matte-gold & jade borders with subtle corner clouds — Tile 1 「游历用时 / 03:20」, Tile 2 「推进波次 / 第 8 波」, Tile 3 「击破妖魔 / 268」, Tile 4 「本局灵币 / +180」.
+- RIGHT-MIDDLE SQUAD & REWARDS SCROLL TRAY (x=524..1544, y=304..604): Large recessed warm-parchment card with crisp double gold-and-jade border and a top-center carved emerald-jade header ribbon reading 「道友战绩与本次所得」; leave the interior clean soft warm parchment with faint decorative corner filigree (so dynamic 1~5 player rows & reward tiles mount cleanly without baked overlapping text).
+- LOWER FULL-WIDTH NEVER-EXPIRING TRAVEL PASS BAR PLAQUE (x=140..1540, y=626..734): Grounded carved deep emerald-jade & matte-gold horizontal bar plaque — left side (x=176..1184): top cream calligraphy reading 「永不过期战令 · 本局 +120 经验 · 永不清零」 above a sculpted recessed dark-jade progress bar trough with golden fill bar; right side (x=1224..1504, y=646..714): crisp carved vermilion-lacquer & gold CTA button reading 「前往领战令」.
+- BOTTOM ACTION BAR (y=758..846): THREE cleanly separated carved buttons — left warm-ivory & gold pill (x=284..584) reading 「免广卡直领 +40币」, center flagship carved vermilion-lacquer & gold primary button (x=660..1020) reading 「返回大厅」, right warm-ivory & gold pill (x=1096..1396) reading 「永久免广告」.
+
+[5. CHINESE TYPOGRAPHY & CHARACTER ACCURACY]
+Crisp hand-brushed calligraphic Kai Chinese lettering (matching LXGW WenKai / Xuanming standard). Zero typos: 镇, 妖, 告, 捷, 青, 云, 道, 童, 收, 藏, 本, 局, 战, 绩, 游, 历, 用, 时, 推, 进, 波, 次, 击, 破, 魔, 灵, 币, 友, 与, 所, 得, 永, 不, 过, 期, 令, 经, 验, 清, 零, 前, 往, 领, 免, 广, 卡, 直, 返, 回, 大, 厅, 久, 告.
+
+[6. SLICE-FRIENDLY SEPARATION]
+Ensure crisp, closed gold and jade boundaries around every KPI tile, squad scroll tray, travel pass plaque, pass CTA button, bookmark button, and bottom 3 action buttons with at least 20px clean separation. Zero stray blossoms or tassels overlapping clickable interiors or text.

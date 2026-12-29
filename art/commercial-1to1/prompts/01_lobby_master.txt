@@ -1,0 +1,33 @@
+[1. CANVAS & SAFE MARGINS]
+1920x1080 full-bleed widescreen 16:9 2D commercial mobile/PC game lobby hall UI screen for 《一符镇万妖》 (Daoist Spring Festival co-op action roguelike & boss rush). Preserve generous outer margins so zero lanterns, tassels, eaves, or carved corners are cropped by the canvas edges. Leave the far upper-right 140x72px corner clean for mini-game capsule safe area.
+
+[2. REFERENCE USAGE RULE]
+The attached references provide: (a) the exact beloved sunlit Daoist mountain courtyard composition, left spring-couplet temple gate (`迎春纳福 / 吉庆安康`), misty Xianxia peaks, Taiji stone courtyard steps, and right command card composition (`01-main.webp`), and (b) the Xuanming commercial carved jade-and-gold double-bordered architectural thickness, deep emerald lacquered plaques, sculpted jewel buttons, recessed mist-mountain watercolor parchment texture, and crisp contact shadows (`team-ui-main.png`). Preserve the sunlit Daoist courtyard world on the left-center while COMPLETELY rejecting flat plain-paper web-form slabs — elevate every plaque, medallion, card border, and button to AAA commercial hand-painted craftsmanship!
+
+[3. LIGHTING & FINISH]
+Bright soft daylight hand-painted Chinese cel-shaded matte and satin finish. Warm antique ivory-parchment panels, deep emerald-jade lacquered plaques, sculpted matte-gold cloud rims, vivid vermilion-lacquer primary CTA highlights, delicate pink peach blossoms and auspicious red silk knots. ZERO neon bloom, ZERO HDR glare, ZERO dark night theme, ZERO plastic 3D CGI.
+
+[4. MATERIAL HIERARCHY & EXACT COMMERCIAL LAYOUT]
+Arrange cleanly on the 1920x1080 canvas with strict separation between the open sunlit courtyard stage (left-center) and the sculpted command pavilion panel (right):
+- OPEN SUNLIT COURTYARD HERO STAGE (left-center, x=140..1080, y=180..850): Keep the sunlit spring-couplet Daoist temple gate on the far left, blue sky & misty immortal mountain pavilions behind, and sunny warm Taiji stone plaza completely open and bright. Leave the center-left stone plaza (x=280..860, y=260..810) COMPLETELY EMPTY of characters (NO hero and NO pet painted there!) so the Unity engine mounts the player's live animated Hero & Companion Pet cleanly on the stone steps.
+- TOP-LEFT PLAYER IDENTITY PLAQUE (x=36..444, y=20..100): Carved jade-trimmed warm-parchment pill plaque with a circular gilded avatar medallion socket on its left end (clean empty cream circle inside) and crisp text tray on the right reading 「青云道友 · Lv.12」.
+- TOP-CENTER TITLE PLAQUE & WEEKLY RIBBON:
+  1) Ornate carved deep emerald-jade and matte-gold cloud arch plaque (x=660..1260, y=14..114) with small hanging warm red lantern on its left scroll and red auspicious knot on its right scroll, displaying bold gilded cream calligraphy reading 「一符镇万妖」;
+  2) Slim carved warm-ivory and gold ribbon directly below it (x=720..1200, y=124..166) reading 「本周五行 · 锋芒破阵周」.
+- TOP-RIGHT CURRENCY & SETTINGS CLUSTER (x=1296..1766, y=24..94, safely left of top-right capsule): Two sleek identically sized carved ivory-gold resource plaques reading 「灵币 3,200」 (x=1296..1490) and 「灵粹 180」 (x=1504..1684), plus one circular carved jade-and-gold medallion button on the right (x=1698..1766, clean soft jade center for settings icon).
+- BOTTOM-LEFT GROUNDED HERO & UTILITY DOCK BAR (x=36..1084, y=882..1046): Grounded carved emerald-jade and matte-gold horizontal stone-dock bar with soft shadow on the courtyard floor, NEVER blocking the temple gate above. Left section (x=56..616, y=896..1034): FIVE evenly spaced circular carved golden-jade hero portrait medallions in one horizontal row (leave their inner circles clean soft warm cream parchment with NO characters drawn inside so live 5-hero portraits mount cleanly). Right section (x=638..1064, y=916..1016): THREE cleanly separated compact carved warm-ivory & gold pill buttons reading 「PVE工坊」「快捷预设」「战绩收藏」.
+- RIGHT SCULPTED COMMAND PAVILION PANEL (x=1136..1884, y=132..1048): Majestic tall Xuanming carved jade-and-gold double-bordered festive pavilion panel with subtle low-contrast misty ink-wash mountain landscape across the warm parchment interior, delicate red silk tassel & plum blossoms anchored strictly on the outer frame corners, and a sculpted emerald-jade top header arch reading 「山门初启」 (x=1330..1690, y=138..214):
+  1) MODE TABS ROW (y=248..312, x=1192..1828): THREE evenly spaced carved tab pills with 14px gaps — left selected deep emerald-jade tab reading 「镇妖合作」, middle warm ivory-gold tab reading 「本周轮换」, right warm ivory-gold tab reading 「演武斗法」;
+  2) PREP PILLS ROW (y=332..392, x=1192..1828): TWO cleanly separated carved ivory-gold selection pills with 18px gap — left reading 「阵法：天覆阵」, right reading 「词缀：招财灯会」;
+  3) FLAGSHIP PRIMARY CTA (y=416..512, x=1192..1828): ONE grand sculpted vivid vermilion-lacquer and matte-gold cloud-scroll primary button with soft contact shadow reading 「一键快速匹配」;
+  4) SECONDARY ACTIONS ROW (y=532..608, x=1192..1828): TWO cleanly separated carved buttons with 18px gap — left deep emerald-jade & gold button reading 「单人秒开镇妖」, right warm ivory-gold button reading 「好友开黑房」;
+  5) ORNATE GOLD CLOUD DIVIDER LINE (y=634, x=1208..1812);
+  6) FIVE ICONIC FEATURE MEDALLIONS ROW (y=660..816, x=1192..1828): FIVE evenly spaced circular carved golden-jade medallions (diameter ~92px each, leave inner circles clean soft warm-cream/jade with NO icons baked inside so live feature icons mount cleanly) with clean caption space directly below for 「角色」「图鉴」「炼器」「商城」「战令」;
+  7) BOTTOM SUB-BAR ROW (y=848..918, x=1192..1828): TWO cleanly separated carved warm-ivory & gold buttons with 18px gap reading 「公开开黑房」 and 「系统设置」;
+  8) BOTTOM STATUS STRIP (y=942..1004, x=1192..1828): Slim recessed soft-jade & gold status bar reading 「山门就绪 · 零付费数值 · 随时可停」.
+
+[5. CHINESE TYPOGRAPHY & CHARACTER ACCURACY]
+Crisp hand-brushed calligraphic Kai Chinese lettering (matching LXGW WenKai / Xuanming standard). Verify every character stroke carefully with zero typos: 一, 符(竹+付), 镇(钅+真), 万, 妖(女+夭), 山, 门, 初, 启, 镇, 妖, 合, 作, 本, 周, 轮, 换, 演, 武, 斗, 法, 阵, 词, 缀, 一, 键, 快, 速, 匹, 配, 单, 人, 秒, 开, 好, 友, 黑, 房, 角, 色, 图, 鉴, 炼, 器, 商, 城, 战, 令, 公, 系, 统, 设, 置, 灵, 币, 粹, 工, 坊, 预, 绩, 收, 藏.
+
+[6. SLICE-FRIENDLY SEPARATION]
+Every button, tab, medallion socket, currency pill, and status strip must have crisp, closed gold or jade rims with at least 14px clean spacing between neighboring controls and clean contact shadows. NO blossoms, lanterns, or tassels may overlap any text area, button interior, or empty portrait circle.

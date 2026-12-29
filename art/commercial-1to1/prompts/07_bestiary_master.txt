@@ -1,0 +1,35 @@
+CANVAS & TRANSPARENT SAFE MARGINS:
+- Output exact 1680x944 PNG with 100% pure transparent RGBA exterior background (alpha == 0 at all four corners and around the outer ornate frame; zero courtyard background behind the modal).
+- Leave 28–40px transparent breathing margin on all four sides so every carved gold scroll, left red lantern, right red Chinese knot tassel, jade close clasp, and corner flower/ingot ornament is 100% uncropped.
+
+REFERENCE USAGE RULE:
+- Use Reference 1 (10-bestiary-overview.png) for the exact functional bestiary layout: top title plaque + top-right jade X close button + 4 category filter tabs + subtle subtitle row + centered 3x2 grid of 6 monster/boss/pet catalog cards + bottom pagination/return bar.
+- Use Reference 2 (modal_shell_master_approved.png) as the EXACT architectural outer frame, emerald-gold bevels, top emerald title plaque with taiji pearl, left hanging red lantern, right hanging red Chinese knot tassel, corner plum blossoms & golden ingots, and top-right jade X close button so this modal matches our UI kit 1:1.
+- Use Reference 3 (team-ui-main.png) for AAA commercial Xuanming hand-painted gouache richness, double-rimmed sculpted gold borders, emerald jade depth, and soft contact shadows — reject flat thin-line web-form cards.
+
+LIGHTING & PALETTE:
+- Bright warm sunlit Chinese New Year Daoist hand-painted matte/satin finish; zero neon glow, zero harsh dark shadows, zero plastic CGI.
+- Palette: warm cream rice-paper parchment (#F4ECD8 / #EFE3C4), deep pine emerald jade (#145A40 / #1D6E4F), imperial festive vermilion (#C22B22), sculpted antique gold (#E5B54D), deep ink brown (#2C1F14).
+
+MATERIAL HIERARCHY & EXACT LAYOUT (1680x944):
+1. Outer double-layered sculpted emerald-jade and filigree-gold window frame matching Reference 2, with left hanging red plum lantern, right hanging red Chinese knot tassel, corner white-gold plum blossoms & golden ingots, and soft atmospheric misty Daoist mountains painted lightly at the very bottom interior margin.
+2. Top center carved emerald-jade title plaque topped by a tiny taiji pearl, bearing crisp cream-gold Chinese text: 「灵影图鉴」 (pay strict attention to every radical: 灵=彐+火, 影=日+京+彡, 图=囗+冬, 鉴=竖竖撇点+金).
+3. Top-right circular carved jade-gold close button with cream 「×」 icon.
+4. Upper-inside 4-tab filter row (y ~ 172..240): 4 evenly spaced carved scroll-edge tabs with clean parchment gaps between them:
+   - Tab 1 (selected, deep emerald jade with gold cloud finials, cream text): 「全部」
+   - Tab 2 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「普通小妖」
+   - Tab 3 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「春节首领」
+   - Tab 4 (unselected, warm ivory parchment with gold cloud finials, dark ink text): 「伴随灵宠」
+5. Subtle subtitle strip (y ~ 252..286, left-aligned on clean parchment, dark muted brown text): 「山门试炼收录 · 点击灵影查看机制与破绽要诀」.
+6. Main 3x2 grid of 6 identical sculpted parchment-and-gold bestiary cards (x ~ 188..1492, y ~ 298..746; 3 columns x 2 rows, each card ~416x208px with clean 20px gutters and soft drop shadows):
+   - Each card has a refined double gold-and-jade corner-scrolled frame on warm cream parchment.
+   - Inside the left side of each card is a soft sunlit rounded-square/circular portrait frame alcove (~136x136px) with EMPTY clean cream interior — DO NOT draw any creatures or monsters inside the 6 portrait frames so the game engine renders all 15 real monsters, bosses, and pets dynamically with zero double-drawing!
+   - The right half of each card is clean warm parchment ready for dynamic name, tier badge, and behavior tags (keep completely clean or minimal uniform paper grain; no overlapping ornaments).
+7. Bottom action/pagination bar inside the frame (y ~ 774..846):
+   - Left-center ivory gold-rimmed button with dark ink text: 「上一页」
+   - Center clean warm parchment space with dark ink text: 「第 1 / 3 页」
+   - Right-center ivory gold-rimmed button with dark ink text: 「下一页」
+
+TEXT ACCURACY & SLICE-FRIENDLY SEPARATION:
+- Only crisp, accurately written Simplified Chinese characters: 灵影图鉴、全部、普通小妖、春节首领、伴随灵宠、上一页、下一页. Zero corrupted strokes, zero English words, zero random marks.
+- Crisp rectangular/pill boundaries with clean margins on every tab, all 6 cards, and both bottom pagination buttons.

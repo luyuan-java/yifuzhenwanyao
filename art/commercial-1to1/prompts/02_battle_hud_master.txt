@@ -1,0 +1,29 @@
+[1. CANVAS & TRANSPARENT CENTER]
+1920x1080 widescreen 16:9 2D commercial game battle HUD overlay screen for 《一符镇万妖》 on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`). The entire central battlefield arena (x=150..1770, y=200..800 and all outer open spaces between the 6 corner/edge HUD groups) MUST remain completely empty and pure transparent (`alpha = 0`) with ZERO background courtyard, ZERO ground stones, and ZERO characters so the live real-time Daoist battlefield renders cleanly underneath. Leave the far top-right 140x70px safe corner transparent for mini-game capsule avoidance.
+
+[2. REFERENCE USAGE RULE]
+Elevate the functional HUD layout of `survival_hud_normal.webp` to the exact Xuanming commercial hand-painted carved jade-and-gold architectural craftsmanship shown in `team-ui-main.png` and `battle_hud_master_approved.png`. Completely eliminate flat plain beige slabs and raw solid-color progress boxes — give every HUD plaque, gauge frame, joystick compass, and skill slot sculpted gold cloud edges, deep emerald jade depth, rich material contrast, and clean grounded contact shadows.
+
+[3. LIGHTING & FINISH]
+Bright soft daylight hand-painted Chinese cel-shaded matte and satin finish: deep emerald jade lacquered bezels, antique matte gold carved cloud rims, warm ivory-parchment readouts, vivid vermilion-lacquer accents, subtle crimson silk knots strictly at outer tips. ZERO neon glow, ZERO sci-fi glassmorphism, ZERO HDR bloom, ZERO dark horror mood.
+
+[4. MATERIAL HIERARCHY & EXACT HUD COMPONENT PLACEMENT]
+Place ONLY the 6 crisp, cleanly separated HUD groups around the screen edges on pure `alpha = 0` transparency:
+- GROUP 1 · TOP-LEFT HERO STATUS CARD (x=24..544, y=20..192): Sculpted carved emerald-jade & matte-gold double-bordered hero status card with delicate cloud corners. Left side (x=44..152, y=46..154): circular gilded portrait medallion socket (leave inner circle clean empty cream parchment so live hero portrait mounts cleanly). Right side (x=170..520): top hero name line 「青云道童 · Lv.12」, middle recessed gilded-jade gauge trough with crimson-vermilion HP bar 「气血 132 / 132」, bottom recessed gilded-jade gauge trough with luminous turquoise-jade XP bar 「修为 180 / 400」.
+- GROUP 2 · LEFT-EDGE RELIC SOCKETS (x=28..108, y=214..606): FOUR cleanly stacked square-arch carved jade-and-gold relic sockets (76x76 each with 24px vertical gaps; leave inner squares clean soft warm-jade backdrop with NO icons painted inside so live relic icons mount cleanly).
+- GROUP 3 · TOP-CENTER WAVE TELEMETRY BAR & CALLOUT SCROLL:
+  1) Sleek horizontal carved deep emerald-jade & matte-gold wave telemetry plaque (x=632..1288, y=20..100) with cloud-scroll endcaps reading 「第 1 波 · 02:35 · 击破 36 · 灵币 128」;
+  2) Floating slim carved warm-ivory parchment callout scroll directly below (x=680..1240, y=112..164, separated by clean transparent gap) reading 「五行合鸣 · 全队道法威能提升」.
+- GROUP 4 · TOP-RIGHT ACTION & UTILITY CLUSTER (x=1352..1892, y=20..164, respecting far top-right safe padding):
+  1) Upper row (y=22..88): left carved warm-ivory & gold pill button reading 「断线重连」 (x=1364..1556), right prominent carved vermilion-lacquer & gold button reading 「撤离结算」 (x=1576..1820);
+  2) Lower row (y=104..154): THREE compact cleanly separated carved warm-ivory & gold utility pills reading 「音效:开」(x=1376..1526), 「震屏:开」(x=1542..1692), 「设置」(x=1708..1820).
+- GROUP 5 · BOTTOM-LEFT TAIJI COMPASS JOYSTICK (x=36..244, y=836..1044): Ornate carved circular emerald-jade and matte-gold Daoist compass ring base (208x208) with subtle carved cardinal arrow notches and clean translucent-jade inner ring (leave inner center empty with NO thumb baked inside so the live Taiji thumb moves smoothly).
+- GROUP 6 · BOTTOM-RIGHT DAOIST SKILL DOCK (x=1184..1892, y=824..1056):
+  1) Upper mini-controls (y=828..880): TWO cleanly separated compact carved warm-ivory & gold pill buttons reading 「放置挂机:关」 (x=1476..1674) and 「发元宝表情」 (x=1692..1884);
+  2) Main skill slots row (y=904..1040): FOUR identically sized square-arch carved emerald-jade & matte-gold skill frames (110x110 each at x=1200, 1326, 1452, 1578; leave inner squares clean soft warm-cream/jade with NO weapon icons baked inside so live weapon icons & cooldown masks mount cleanly) + ONE larger flagship circular-octagonal vermilion-lacquer & matte-gold Ultimate skill medallion on the far right (134x134 at x=1746..1880, y=896..1030, clean inner center for live ultimate icon, small gilded badge space at bottom).
+
+[5. CHINESE TYPOGRAPHY & CHARACTER ACCURACY]
+Crisp hand-brushed calligraphic Kai Chinese lettering (matching LXGW WenKai / Xuanming standard). Zero typos: 青, 云, 道, 童, 气, 血, 修, 为, 第, 波, 击, 破, 灵, 币, 五, 行, 合, 鸣, 断, 线, 重, 连, 撤, 离, 结, 算, 音, 效, 开, 震, 屏, 设, 置, 放, 挂, 机, 关, 发, 元, 宝, 表, 情.
+
+[6. SLICE-FRIENDLY SEPARATION]
+Every single HUD group, button, relic socket, joystick ring, and skill frame must sit cleanly separated on pure `alpha = 0` transparency with crisp closed gold rims and at least 16px transparent gap between adjacent elements. Zero stray smoke, zero background haze, zero tassels crossing text or icon sockets.
