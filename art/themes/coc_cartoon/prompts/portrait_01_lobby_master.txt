@@ -1,0 +1,23 @@
+[1. VERTICAL PORTRAIT CANVAS & SAFE MARGINS]
+1080x1920 vertical 9:16 commercial mobile/mini-game lobby hall UI screen for 《一符镇万妖》 in the coc_cartoon (Bright Sunny Western Cartoon Fantasy Clan-Village — 欧美明亮卡通奇幻风, 100% original art, zero third-party IP) style. Leave top y=0..84 notch margin and top-right x=820..1080, y=0..124 mini-game capsule area clean sky/scenery with NO buttons occluded; leave bottom y=1864..1920 clean for HomeBar.
+
+[2. REFERENCE STYLE MATCH & INDEPENDENT PORTRAIT LAYOUT]
+Match the attached landscape reference's exact brushwork, palette, and chunky warm oak timber beams, chiseled limestone blocks, hammered golden-bronze corner rivets, recessed warm cream-parchment boards, and high-tactile glossy bevelled rounded buttons with bold warm-brown outlines, re-composed NATIVELY for vertical 1080x1920 one-hand mobile ergonomics (NEVER rotate or squish landscape!). Bright soft daylight, zero neon cyber bloom, zero typos.
+
+[3. EXACT 1080x1920 VERTICAL COORDINATE ZONES]
+- TOP-LEFT PLAYER PLAQUE (x=36..516, y=96..184): Ornate plaque with empty circular portrait socket on left (x=48..132, y=100..184, clean empty cream center) and nameplate reading 「青云道友 · Lv.12」.
+- TOP-RIGHT CURRENCY & SETTINGS (x=536..1040, y=104..176, safely below top-right capsule): Two compact resource pills 「灵币 3,200」(x=536..740) and 「灵粹 180」(x=748..944), plus circular settings medallion socket (x=956..1036, y=100..180).
+- TOP-CENTER TITLE PLAQUE & WEEKLY RIBBON:
+  1) Grand title crest banner (x=200..880, y=196..304) reading 「一符镇万妖」;
+  2) Ribbon below (x=300..780, y=312..362) reading 「本周五行 · 锋芒破阵周」.
+- UPPER-CENTER OPEN COURTYARD STAGE (x=60..1020, y=372..888): sunlit cobblestone fantasy guild plaza framed by cheerful timber-and-stone archway with fluttering red-gold pennants, emerald green meadow hills, bright blue sky with fluffy white clouds. Leave the center stage plaza (x=220..860, y=410..870) COMPLETELY EMPTY of any drawn character or pet so Unity mounts the live 2D skeletal hero & companion pet cleanly.
+- MIDDLE 5 HERO MEDALLION DOCK (x=96..984, y=892..988): Horizontal bar with FIVE empty circular portrait sockets (88x88 each at x=146, 321, 496, 671, 846, y=896, clean empty light centers, NO faces painted inside).
+- LOWER THUMB-ZONE COMMAND PAVILION CARD (x=44..1036, y=1004..1856): Framed command board with top crest header (x=310..770, y=1014..1086) reading 「山门初启」:
+  1) 3 mode tabs (y=1104..1178, ~284x74 at x=88, 398, 708): glossy emerald-green & gold selected tab 「镇妖合作」, chunky tan-stone & gold unselected tab 「本周轮换」「演武斗法」;
+  2) 2 prep pills (y=1194..1260, 430x66 at x=88, 562): 「阵法：天覆阵」「词缀：招财灯会」;
+  3) 1 large primary CTA button (x=104..976, y=1276..1388, 872x112, glossy bevelled orange-crimson & hammered-gold primary button) reading 「一键快速匹配」;
+  4) 2 secondary buttons (y=1404..1474, 424x70 at x=88, 568, glossy emerald-green button and chunky tan-wood & gold button): 「单人秒开镇妖」「好友开黑房」;
+  5) 5 empty circular feature medallion sockets (y=1492..1596, 104x104 at x=106, 297, 488, 679, 870, clean empty centers) with captions below (y=1600..1632): 「角色」「图鉴」「炼器」「商城」「战令」;
+  6) 3 utility buttons row (y=1648..1716, 286x68 at x=88, 397, 706): 「PVE工坊」「公开开黑房」「战绩收藏」;
+  7) Bottom status strip (x=136..944, y=1736..1792) reading 「山门就绪 · 零付费数值 · 随时可停」.
+Keep >=14px clean spacing and closed rims around every button, tab, and socket.

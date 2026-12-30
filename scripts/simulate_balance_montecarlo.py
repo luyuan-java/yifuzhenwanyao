@@ -506,10 +506,12 @@ def main() -> int:
         lines.append(f"| {s} 人队 | {pre['squad_rates'][s]:.2f}% | **{post['squad_rates'][s]:.2f}%** |")
     lines += [
         "",
-        "## 五、良心商业化与防退化红线复核",
-        "- 商城全量 39 项 SKU 强制 `combatBonus == 0`、`isGacha == false`，付费零影响局内数值曲线；",
-        "- 自定义 PVE 模板下调怪物血量/刷怪率时自动等比缩减收益并封顶 `rewardMult <= 1.0`，杜绝“零难度刷币房”；",
-        "- 假动作突进被玩家骗空后进入 `1.2s` 破绽窗（`+35%` 暴击反打），鼓励走位与反秀博弈。",
+        "## 五、三大独创杀手锏（90s 极速高潮 `blitz_climax` & 天罡合击 `coop_fusion`）与良心商业化复核",
+        "- **天罡合击·一符镇万妖 (`cast_coop_fusion`)**：团队/灵宠共鸣攒满 `fusionGauge == 100` 触发全屏镇妖剑雨 + 35% 团队护盾回春，并强制震碎首领护体进入 `1.8s` 黄金破绽窗（`+35%` 暴击易伤），使多人协同与单人灵宠助战对等爽快且不破坏 Boss 单调递增 TTK 曲线；",
+        "- **90 秒零门槛极速高潮爽局 (`blitz_climax`)**：开局直享 Lv.5 配对飞升超武 + 初始法宝 + 天命道果三选一，`t=2s` 与 `t=32s` 双首领连战，单局严格收敛于 `60s ~ 90s` 碎片时间窗口；结算确定性生成 6 位同图挑衅码（`challengeCode`）供好友同种子复刻比拼；",
+        "- **良心商业化零 P2W 红线**：商城全量 SKU（含 `seal_starter_1cny` ¥1 破冰福印与 `bundle_starter_impulse_85` 8.5 折缺口自动抵扣礼盒）强制 `combatBonus == 0`、`isGacha == false`，1 局免费试穿结算自动回收直推收藏，付费零影响局内数值曲线；",
+        "- **自定义 PVE 模板防刷封顶**：下调怪物血量/刷怪率时自动等比缩减收益并封顶 `rewardMult <= 1.0`，杜绝“零难度刷币房”；",
+        "- **假动作破绽博弈**：假动作突进被玩家骗空后进入 `1.2s` 破绽窗（`+35%` 暴击反打），鼓励走位与反秀博弈。",
     ]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\nReport written to {out} (verdict={verdict})")

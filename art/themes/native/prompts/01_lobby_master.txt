@@ -1,0 +1,28 @@
+[1. CANVAS & SAFE MARGINS]
+1920x1080 full-bleed widescreen 16:9 commercial 2D game lobby hall UI screen for 《一符镇万妖》 in the `native` theme (Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll style — 山海青绿岩彩琉璃绘卷风, distinct 3rd original visual identity contrasting sharply with vermilion-paper `dao_q` and Western wood-stone `coc_cartoon`). Leave the far upper-right 140x72px corner clean for mini-game capsule safe area.
+
+[2. REFERENCE USAGE RULE]
+The attached reference (`lobby_master_approved.png`) is provided STRICTLY for exact 1920x1080 coordinate slot placement (top-left player plaque, top-center title arch & weekly ribbon, top-right 2 currency plaques + settings medallion, open center-left terrace stage with NO character drawn in the center plaza, bottom-left 5 circular hero sockets + 3 utility pills, and right tall command panel). COMPLETELY REPLACE the red-lantern/spring-courtyard palette with luminous Shanhai Jing mineral-pigment (`青绿山水矿物岩彩`) craftsmanship: malachite cyan-teal (`#1C7C7D`), deep lapis lazuli azure (`#1E4E8C`), champagne celestial gold filigree (`#E9C978`), translucent carved cloud-mica glaze panels (`#EFF7F6`), and a sunlit Kunlun floating jade terrace amidst sea-of-clouds peaks!
+
+[3. LIGHTING & FINISH]
+Bright soft celestial daylight, refined mineral-pigment & satin-glaze 2D hand-painted finish. ZERO neon cyber bloom, ZERO dark horror gloom, ZERO red spring couplets or paper lanterns, ZERO Western oak wood.
+
+[4. EXACT 1:1 COORDINATE LAYOUT ON 1920x1080]
+- OPEN KUNLUN CELESTIAL TERRACE STAGE (left-center, x=140..1080, y=180..850): Sunlit Kunlun white-jade & malachite inlaid terrace overlooking turquoise sea-of-clouds mountains and floating bronze-jade mythic pavilions. Leave the center jade astrolabe plaza (x=280..860, y=260..810) COMPLETELY EMPTY of characters (NO hero and NO pet drawn there!).
+- TOP-LEFT PLAYER PLAQUE (x=48..460, y=44..136): Carved lapis-glaze & champagne-gold plaque with empty circular golden portrait socket on left (x=60..156, y=48..144) and pale celadon glaze tray reading 「青云道友 · Lv.12」.
+- TOP-CENTER TITLE ARCH & WEEKLY RIBBON:
+  1) Sculpted deep lapis-lazuli & malachite-gold cloud-scroll plaque (x=600..1120, y=14..122) reading 「一符镇万妖」 in champagne-gold calligraphy;
+  2) Translucent celadon-mica & gold ribbon below (x=694..1060, y=126..178) reading 「本周五行 · 锋芒破阵周」.
+- TOP-RIGHT CURRENCY & SETTINGS (x=1190..1728, y=48..132): Two celadon-glaze & gold resource plaques 「灵币 3,200」 (x=1190..1426) and 「灵粹 180」 (x=1432..1634), plus circular lapis-gold astrolabe medallion socket (x=1644..1728).
+- BOTTOM-LEFT HERO & UTILITY DOCK (x=36..1110, y=886..1046): Carved lapis-and-malachite horizontal glaze dock — left has FIVE empty circular champagne-gold portrait sockets (x=96, 195, 294, 392, 490, y=926, 86x86 each, clean empty pale-celadon centers); right has THREE celadon-gold pill buttons (y=944, 154x66 at x=608, 773, 936) reading 「PVE工坊」「快捷预设」「战绩收藏」.
+- RIGHT SHANHAI GLAZE COMMAND SCROLL PANEL (x=1136..1884, y=132..1048): Double-bordered lapis-lazuli, malachite-teal & champagne-gold architectural scroll frame with faint mineral blue-green mountain-mist silk interior and top lapis-gold crest reading 「山门初启」:
+  1) 3 carved glaze mode tabs (y=250, ~198x80 at x=1180, 1397, 1600): selected deep lapis-azure & gold tab 「镇妖合作」, pale celadon-gold tabs 「本周轮换」「演武斗法」;
+  2) 2 celadon-gold prep pills (y=342, h=73 at x=1198, 1506): 「阵法：天覆阵」「词缀：招财灯会」;
+  3) 1 grand luminous amber-champagne gold & malachite-rimmed primary CTA button (x=1222, y=411, 536x109) reading 「一键快速匹配」;
+  4) 2 carved glaze buttons (y=528, ~278x68 at x=1201, 1507): deep malachite-teal 「单人秒开镇妖」, pale celadon-gold 「好友开黑房」;
+  5) 5 empty circular champagne-gold & malachite feature medallion sockets (y=650, 106x106 at x=1180, 1308, 1436, 1564, 1692, clean empty centers) with captions below: 「角色」「图鉴」「炼器」「商城」「战令」;
+  6) 2 celadon-gold buttons (y=829, ~277x74 at x=1202, 1506): 「公开开黑房」「系统设置」;
+  7) Recessed deep lapis-teal status strip (x=1246, y=924, 492x50) reading 「山门就绪 · 零付费数值 · 随时可停」.
+
+[5. TYPOGRAPHY & SLICE SEPARATION]
+Crisp calligraphic Kai Chinese lettering, zero typos, at least 14px clean spacing and closed gold rims around every control.

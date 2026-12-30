@@ -1,0 +1,11 @@
+1024x1024 commercial 2D game character & layered 2D skeletal bone-rig sprite sheet for 《一符镇万妖》 in the `native` theme (Shanhai Jing Mineral Blue-Green & Lapis Glaze Mythic Scroll style — 山海青绿岩彩神话风, 24-degree top-down 2.5D perspective, refined 2.8-head mythic chibi proportions, 100% original character design) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`, NO background boxes, NO grid lines, NO text labels).
+
+Arrange 6 cleanly separated sprites in a spacious 3-column by 2-row layout with at least 48px pure transparent gap between every item:
+- TOP-LEFT [Cell 1]: Isolated Hero HEAD part (serene young Kunlun Shanhai Spirit Seeker head with ink-black hair bound by a carved malachite-and-champagne-gold cloud crown, luminous azure eyes, clean neck base for 2D bone pivot).
+- TOP-CENTER [Cell 2]: Isolated Hero TORSO & ROBE part (layered mineral malachite-cyan, lapis-azure & white-silk mythic cultivator robe with champagne-gold astrolabe belt and cloud boots, arms omitted cleanly at shoulder sockets for 2D skeletal rigging).
+- TOP-RIGHT [Cell 3]: Isolated Hero WEAPON ARM & TALISMAN ARM pair (upper sub-part: right sleeve arm holding a translucent青绿昆仑琉璃剑 malachite-glaze celestial sword vertically; lower sub-part: left sleeve arm holding a glowing lapis-gold Shanhai astrolabe talisman seal, separated by 30px transparent gap).
+- BOTTOM-LEFT [Cell 4]: Complete assembled Kunlun Shanhai Spirit Seeker hero in graceful 24-degree 2.5D combat stance wielding the malachite-glaze sword and lapis astrolabe talisman.
+- BOTTOM-CENTER [Cell 5]: Original adorable Celestial Kunlun Jade Qilin-Deer Cub companion pet (pale celadon-white fur with luminous turquoise-gold antlers and tiny floating cloud ribbons).
+- BOTTOM-RIGHT [Cell 6]: Original majestic Shanhai Bronze-Malachite Taotie Sentinel Boss (ancient mineral-green patinated bronze & champagne-gold mythic guardian spirit with glowing lapis-blue rune core, stylized hand-painted rock-pigment finish).
+
+Bright soft celestial daylight shading, crisp closed outlines, zero neon bloom, pure transparent `alpha = 0` background everywhere outside the 6 sprites.

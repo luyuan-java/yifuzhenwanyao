@@ -1,0 +1,16 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game master modal shell & reusable UI control kit for 《一符镇万妖》 (`native` Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll style — 山海青绿岩彩琉璃风) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`).
+
+[2. REFERENCE USAGE RULE]
+Match the exact 1680x944 pixel slot coordinates of the attached reference (`modal_shell_master_approved.png`), while COMPLETELY replacing the red-lantern/warm-parchment palette with Shanhai mineral malachite cyan-teal (`#1C7C7D`), deep lapis-lazuli azure (`#1E4E8C`), champagne celestial gold filigree (`#E9C978`), and pale celadon-silk panels with faint mineral blue-green Kunlun mountain-cloud artwork along the lower interior!
+
+[3. EXACT 1:1 MASTER KIT LAYOUT]
+- OUTER SHANHAI GLAZE FRAME (x=88..1592, y=72..888): Double-layered champagne-gold, lapis-azure, and malachite-teal mythic scroll frame with turquoise jade cloud corners and pale celadon-silk interior.
+- TOP-CENTER LAPIS-GOLD PLAQUE (x=540..1140, y=20..132) reading 「系统设置」.
+- TOP-RIGHT CLOSE MEDALLION (x=1454..1546, y=82..174 / upper-right frame corner): Circular malachite-and-gold clasp with crisp 「×」.
+- TOP 3 GLAZE TABS ROW (y=188..268, at x=301, 676, 1033, ~336x80 each): Left selected deep lapis-azure & gold tab 「声音」, middle unselected pale-celadon & gold tab 「画面」, right unselected pale-celadon & gold tab 「操作」.
+- CENTER RECESSED INNER CARD (x=202..1476, y=283..738): Pale celadon-silk recessed panel with crisp gold-and-malachite hairline border and faint blue-green mineral peaks along bottom, containing THREE horizontal audio slider rows (labels 「背景音乐」「战斗音效」「提示音量」, gold-rimmed lapis slider tracks with glowing cyan-malachite fill and round turquoise-gold slider knobs, right readouts 「72%」「85%」「60%」).
+- BOTTOM 3 ACTION BUTTONS (y=758..846, ~322x88 at x=319, 676, 1037): Left pale-celadon & gold secondary button 「一键静音」, middle pale-celadon & gold secondary button 「恢复默认」, right flagship luminous amber-champagne gold & lapis-rimmed primary button 「保存设置」.
+
+[4. TYPOGRAPHY & SLICE SEPARATION]
+Crisp Kai Chinese lettering, zero typos, at least 24px clean separation around every tab, inner card, slider knob, and bottom button.

@@ -1,0 +1,12 @@
+[1. VERTICAL 960x1568 FLOATING VICTORY SETTLEMENT MODAL]
+960x1568 vertical commercial game victory settlement modal for 《一符镇万妖》 in native (Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll — 山海青绿岩彩琉璃绘卷风) on a 100% PURE TRANSPARENT RGBA background (alpha = 0, all 4 outer corners strictly alpha = 0).
+
+[2. STYLE & EXACT VERTICAL SETTLEMENT ZONES]
+Match the attached reference's Shanhai Jing mineral-pigment craftsmanship: malachite cyan-teal (#1C7C7D), deep lapis-lazuli azure (#1E4E8C), champagne celestial gold filigree (#E9C978), and translucent cloud-mica celadon glaze panels (#EFF7F6) — zero red lanterns, zero oak wood:
+- OUTER CARVED VERTICAL FRAME (x=36..924, y=64..1512), top-center crest banner (x=230..730, y=18..126) reading 「镇妖告捷」, top-right circular close button (x=820..904, y=72..156) with crisp 「×」.
+- TOP 4 KPI TILES ROW (y=156..268, 190x112 each across x=76..884): 「用时 03:20」「推进 第8波」「击破 268」「灵币 +180」.
+- UPPER HERO & CHALLENGE CODE BAR (x=76..884, y=286..446): Left empty circular hero portrait socket (116x116 at x=96..212, clean empty center), center summary 「青云道童 · 镇妖合作 · 同图挑衅码」, right compact button (x=664..864, y=332..402) reading 「收藏战绩」.
+- MIDDLE SQUAD & DAMAGE BREAKDOWN TRAY (x=76..884, y=466..1066): Clean recessed light board with top ribbon 「道友战绩与伤害明细」 and clean uncluttered interior.
+- BATTLE PASS PROGRESS BAR (x=76..884, y=1086..1204): Ornate bar reading 「永不过期战令 · 本局 +120 经验 · 永不清零」 with right button (x=636..860, y=1110..1180) 「前往领战令」.
+- BOTTOM 3 ACTION BUTTONS (y=1236..1344): Left button (x=76..326) 「免广直领+40」, center flagship primary button (x=344..616, luminous amber-champagne gold & malachite-rimmed primary button) 「返回大厅」, right button (x=634..884) 「同码再战」.
+Zero typos, pure alpha = 0 outside the outer carved frame.

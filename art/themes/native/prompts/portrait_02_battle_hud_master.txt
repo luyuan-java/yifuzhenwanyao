@@ -1,0 +1,19 @@
+[1. VERTICAL 1080x1920 PURE TRANSPARENT HUD OVERLAY]
+1080x1920 vertical 9:16 commercial 2D game battle HUD overlay for 《一符镇万妖》 in native (Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll — 山海青绿岩彩琉璃绘卷风) on a 100% PURE TRANSPARENT RGBA background (alpha = 0, all 4 corners strictly alpha = 0). The entire central vertical battlefield (x=30..1050, y=460..1460) and top-right mini-game capsule corner (x=830..1080, y=0..124) MUST remain 100% pure transparent (alpha = 0) with ZERO ground and ZERO characters.
+
+[2. STYLE & EXACT 5 PORTRAIT HUD CLUSTERS]
+Match the attached reference's Shanhai Jing mineral-pigment craftsmanship: malachite cyan-teal (#1C7C7D), deep lapis-lazuli azure (#1E4E8C), champagne celestial gold filigree (#E9C978), and translucent cloud-mica celadon glaze panels (#EFF7F6) — zero red lanterns, zero oak wood with bright daylight hand-painted finish:
+- CLUSTER 1 · TOP-CENTER WAVE BANNER & CALLOUT (avoiding top-right capsule):
+  1) Wave plaque (x=210..830, y=84..152) reading 「第 1 波 · 02:35 · 击破 36」;
+  2) Callout scroll ribbon (x=190..850, y=160..214) reading 「五行合鸣 · 全队道法威能提升」.
+- CLUSTER 2 · TOP-LEFT COMPACT HERO STATUS CARD & 4 RELIC SOCKETS:
+  1) Hero card (x=28..524, y=228..364): empty circular portrait socket on left (x=40..132, y=244..336, clean empty center), top name 「青云道童 · Lv.12」, glossy crimson HP bar 「气血 132/132」, emerald-cyan XP bar 「修为 180/400」;
+  2) 4 horizontal relic sockets right below (y=374..450, 76x76 each at x=32, 118, 204, 290, clean empty light centers).
+- CLUSTER 3 · TOP-RIGHT ACTION & AUDIO CONTROLS (x=556..1052, y=228..358):
+  1) Upper row (y=232..292): button 「断线重连」(x=560..796) and primary button 「撤离结算」(x=808..1048);
+  2) Lower row (y=302..354): three compact pills 「音效:开」(x=560..714), 「震屏:开」(x=726..880), 「设置」(x=892..1048).
+- CLUSTER 4 · BOTTOM-LEFT JOYSTICK RING (x=52..300, y=1572..1820): Circular 248x248 carved compass ring with clean translucent empty center.
+- CLUSTER 5 · BOTTOM-RIGHT SINGLE-HAND SKILL DOCK (x=420..1052, y=1488..1836):
+  1) Upper pills (y=1492..1548): 「放置挂机:关」(x=596..812) and 「天罡合击」(x=826..1044);
+  2) Main skill row (y=1576..1820): FOUR rounded-square skill frames (106x106 at x=432, 550, 668, 786, y=1694..1800, clean empty centers) + ONE large circular flagship Ultimate medallion frame on the far right (148x148 at x=898..1046, y=1660..1808, clean empty center).
+100% pure alpha=0 everywhere outside these 5 edge HUD clusters.

@@ -1,0 +1,12 @@
+[1. VERTICAL 960x1568 FLOATING MODAL ON PURE TRANSPARENCY]
+960x1568 vertical commercial game level-up 3-card selection modal for 《一符镇万妖》 in native (Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll — 山海青绿岩彩琉璃绘卷风) on a 100% PURE TRANSPARENT RGBA background (alpha = 0, all 4 outer corners strictly alpha = 0).
+
+[2. STYLE & VERTICAL 3-STACK CARD LAYOUT]
+Match the attached reference's Shanhai Jing mineral-pigment craftsmanship: malachite cyan-teal (#1C7C7D), deep lapis-lazuli azure (#1E4E8C), champagne celestial gold filigree (#E9C978), and translucent cloud-mica celadon glaze panels (#EFF7F6) — zero red lanterns, zero oak wood, redesigned cleanly for vertical one-hand thumb selection with THREE stacked wide horizontal skill cards:
+- OUTER CARVED VERTICAL WINDOW FRAME (x=36..924, y=64..1512) with ornate corner brackets and clean warm light interior.
+- TOP-CENTER CREST BANNER (x=230..730, y=18..126) reading 「道法精进」.
+- SUBTITLE STRIP (x=100..860, y=144..194) reading 「修为突破 · 团队等级 Lv.3（选卡期间已暂停进攻）」.
+- THREE STACKED HORIZONTAL SKILL CARDS (x=84..876, 792x312 each at y=214..526, y=548..860, y=882..1194): Each card has an empty circular icon socket on the left (124x124 at x=114..238, clean empty center), title & description area in the middle (Card 1 「飞剑诀 · Lv.2→Lv.3」, Card 2 「护身金光 · 新心法 Lv.1」, Card 3 「青囊灵葫 · 新道法 Lv.1」), and a tactile confirm button on the right (x=668..846, h=76) reading 「选定此法」.
+- BOTTOM DUAL BUTTONS (y=1236..1332): Left button (x=88..462) 「免费重随（剩2次）」, right button (x=498..872) 「跳过（回血+经验）」.
+- FOOTER HINT (x=140..820, y=1356..1412) reading 「凑齐配对心法可觉醒超武 · 随时可封印卡手项」.
+Zero typos, >=18px clean separation, 4 outer corners strictly alpha = 0.

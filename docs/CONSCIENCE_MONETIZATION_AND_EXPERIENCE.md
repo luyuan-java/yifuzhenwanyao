@@ -42,3 +42,7 @@
   - 开黑房内只要任一队友拥有或试穿招财灯会/聚宝仙茶庭院主题或名著群英/十殿奇境 DLC（`dlc_classic_heroes_gallery` / `dlc_ten_realms_expedition`），全队 5 人立即共享（`sharedThemeCombatBonus == 0`）；
   - 支持好友外观/游历手记直购赠礼（`POST /api/v1/shop/gift`，自动拦截受赠方已拥有项防浪费）；
   - 房间可复购小额气氛耗材「招财红绸礼炮（¥3/90 币，全队各沾喜气 +35 币）」与「聚宝仙茶同乐席（¥6/180 币，全队各 +70 币）」（`POST /api/v1/rooms/celebrate` & `/claim`），单房同时上限 3 场防刷屏，每账号每周沾喜气上限 300 灵币（UTC+8 周一 05:00 重置，无日清打卡焦虑）。
+- **高转化破冰与结算试穿回收三板斧（2026-12-29 升级）**：
+  - **¥1 迎新破冰福印（`seal_starter_1cny`，60 币 / ¥1）** + **仙缘初启 8.5 折缺口自动抵扣礼盒（`bundle_starter_impulse_85`，8500 bps）**：自动扣减玩家已拥有的任意单品并附带 `expectedPriceCentsCny` 报价防并发错买校验，全量校验 `combatBonus == 0`、`isGacha == false`；
+  - **1 局免费试穿结算自动回收闭环（`oneMatchOnly = true` -> `matchesLeft = 1`）**：玩家在百宝阁一键开启 1 局免费试穿/试带灵宠直接带入实时 WebSocket 战场，对局结算回调 `HandleSettlementCallback` 自动回收试穿单品（绝不误授永久权）并记录 `lastRecycledTrialItemId`，结算弹窗非阻断推送「享 8.5 折迎新礼盒收藏」转化入口；
+  - **真实渠道开关与黑卡退款 64 位位图精准回收硬闸**：统一支持 `GAME_AUTH_MODE=sandbox|prod`（兼容 `DAO_AUTH_MODE`）与 `GAME_PAY_MODE=sandbox|prod`（兼容 `DAO_PAY_MODE`），覆盖微信/抖音/Steam/Apple App Store/Google Play 鉴权验单，国内无版号小游戏在 `prod` 下物理隐藏并拦截真钱内购与赠礼，退款按 64 位来源位图精准回收对应单品与穿戴态。

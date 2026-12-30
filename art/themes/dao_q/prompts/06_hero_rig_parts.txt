@@ -1,0 +1,9 @@
+1024x1024 commercial 2D layered skeletal bone-rig parts sheet for the `dao_q` protagonist (`青云道童`) of 《一符镇万妖》, matching the exact Daoist Spring Q-chibi style, face, hair, emerald-and-gold Daoist robe, and jade talisman sword of the attached reference (`original-base__hero_daotong.png`), on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`, NO grid lines, NO boxes, NO text labels).
+
+Arrange 4 cleanly separated 24-degree 2.5D body/equipment parts in a spacious 2x2 grid with at least 64px pure transparent gap between parts for Unity 2D Skeletal Rigging (`YifuSkeletalRig2D`):
+- TOP-LEFT [Part 1 - HEAD]: Isolated chibi head of 青云道童 (warm brown hair in Daoist topknot with emerald-gold headband, cheerful face, clean neck base for head-bone pivot).
+- TOP-RIGHT [Part 2 - TORSO & ROBE]: Isolated emerald-green, cream-white & gold-trimmed Daoist robe torso with hanging jade gourds at waist and Daoist cloud boots (both arms cleanly omitted at shoulders so arm bones articulate freely without double arms).
+- BOTTOM-LEFT [Part 3 - RIGHT SWORD ARM]: Isolated right sleeve arm holding the luminous emerald-jade Daoist talisman sword vertically with clean shoulder pivot at top.
+- BOTTOM-RIGHT [Part 4 - LEFT TALISMAN ARM & RIBBON]: Isolated left sleeve arm holding a glowing golden-vermilion镇妖符 Daoist paper talisman with clean shoulder pivot.
+
+Bright soft daylight hand-painted matte finish, crisp outlines, pure `alpha = 0` transparency everywhere outside the 4 parts.

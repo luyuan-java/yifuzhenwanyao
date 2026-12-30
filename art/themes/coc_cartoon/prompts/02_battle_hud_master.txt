@@ -1,0 +1,25 @@
+[1. CANVAS & TRANSPARENT CENTER]
+1920x1080 widescreen 16:9 commercial 2D game battle HUD overlay for 《一符镇万妖》 (`coc_cartoon` bright sunny Western cartoon fantasy style, 100% original artwork) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`). The entire central battlefield (x=150..1770, y=200..800 and all gaps between the 6 edge HUD clusters) MUST remain pure transparent (`alpha = 0`) with ZERO ground, ZERO grass, and ZERO characters.
+
+[2. REFERENCE USAGE RULE]
+Match the exact 1920x1080 pixel slot coordinates of the attached reference (`battle_hud_master_approved.png`), while COMPLETELY replacing the Chinese jade ornaments with chunky Western cartoon fantasy warm oak wood, chiseled limestone, hammered bronze-gold rivets, and glossy tactile bevelled rounded buttons!
+
+[3. LIGHTING & FINISH]
+Bright daylight stylized Western cartoon 3D-to-2D hand-painted finish with bold clean outlines, chunky bevels, and crisp drop shadows. ZERO neon glow, ZERO background haze.
+
+[4. EXACT 6 HUD CLUSTERS ON PURE TRANSPARENCY]
+- GROUP 1 · TOP-LEFT HERO STATUS SHIELD CARD (x=24..544, y=20..192): Chunky oak-wood & hammered-gold status frame with empty circular golden portrait socket on left (clean cream interior, NO face painted inside), top name bar 「青云道童 · Lv.12」, glossy ruby-red HP bar 「气血 132 / 132」, and glossy sky-blue XP bar 「修为 180 / 400」.
+- GROUP 2 · LEFT-EDGE 4 RELIC SOCKETS (x=28..108, y=214..606): FOUR stacked rounded-square chiseled stone & gold frames (76x76 each, empty warm cream interiors with NO icons painted inside).
+- GROUP 3 · TOP-CENTER WAVE BANNER & CALLOUT RIBBON:
+  1) Chunky oak-and-gold timber plaque (x=632..1288, y=20..100) reading 「第 1 波 · 02:35 · 击破 36 · 灵币 128」;
+  2) Floating carved parchment-and-wood scroll ribbon below (x=680..1240, y=112..164) reading 「五行合鸣 · 全队道法威能提升」.
+- GROUP 4 · TOP-RIGHT CONTROLS (x=1352..1892, y=20..164):
+  1) Upper row (y=22..88): tactile tan-stone button 「断线重连」 (x=1364..1556) and glossy orange-red button 「撤离结算」 (x=1576..1820);
+  2) Lower row (y=104..154): three compact tan-wood pill buttons 「音效:开」(x=1376..1526), 「震屏:开」(x=1542..1692), 「设置」(x=1708..1820).
+- GROUP 5 · BOTTOM-LEFT JOYSTICK RING (x=36..244, y=836..1044): Chunky circular bronze-and-stone fantasy compass ring (208x208, clean translucent empty center with NO thumb drawn inside).
+- GROUP 6 · BOTTOM-RIGHT SKILL DOCK (x=1184..1892, y=824..1056):
+  1) Upper mini pills (y=828..880): two tan-wood buttons 「放置挂机:关」 (x=1476..1674) and 「发元宝表情」 (x=1692..1884);
+  2) Main row (y=896..1040): FOUR rounded-square oak & gold skill frames (110x110 at x=1200, 1326, 1452, 1578, clean empty cream centers) + ONE larger circular golden-orange Ultimate medallion frame on the far right (134x134 at x=1746..1880, y=896..1030, clean empty cream center).
+
+[5. TYPOGRAPHY & CLEAN ALPHA]
+Crisp Chinese text with zero typos; 100% pure `alpha = 0` transparency everywhere outside the 6 HUD clusters.

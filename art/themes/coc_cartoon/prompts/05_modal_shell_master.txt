@@ -1,0 +1,16 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game master modal shell & reusable UI control kit for 《一符镇万妖》 (`coc_cartoon` bright sunny Western cartoon fantasy style, 100% original artwork) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`).
+
+[2. REFERENCE USAGE RULE]
+Match the exact 1680x944 pixel slot coordinates of the attached reference (`modal_shell_master_approved.png`), while COMPLETELY transforming the materials into chunky Western cartoon fantasy warm oak timber beams, chiseled limestone trim, hammered golden rivets, warm cream-parchment panels, and glossy tactile bevelled rounded controls!
+
+[3. EXACT 1:1 MASTER KIT LAYOUT]
+- OUTER CHUNKY OAK & CHISELED STONE FRAME (x=88..1592, y=72..888): Thick warm oak timber & carved stone frame with golden shield corners, subtle low-contrast sunny fantasy castle-hill silhouette along the bottom of the warm cream-parchment interior.
+- TOP-CENTER CREST BANNER (x=540..1140, y=20..132): Chiseled emerald-stone & hammered-gold arch plaque reading 「系统设置」.
+- TOP-RIGHT CLOSE BUTTON (x=1454..1546, y=82..174 / aligned cleanly on upper-right frame corner): Circular glossy emerald-and-gold clasp with crisp cream 「×」.
+- TOP 3 ROUNDED TABS ROW (y=188..268, at x=301, 676, 1033, ~336x80 each): Left selected glossy emerald-green & gold tab 「声音」, middle unselected tan-wood & gold tab 「画面」, right unselected tan-wood & gold tab 「操作」.
+- CENTER RECESSED INNER CARD (x=202..1476, y=283..738): Warm cream-parchment recessed panel with crisp oak-and-gold border, containing THREE spaced horizontal audio slider rows (labels 「背景音乐」「战斗音效」「提示音量」, chunky wood-and-gold slider tracks with glossy emerald-green fill and round golden-gem slider knobs, right readouts 「72%」「85%」「60%」).
+- BOTTOM 3 TACTILE ACTION BUTTONS (y=758..846, ~322x88 at x=319, 676, 1037): Left tan-gold secondary button 「一键静音」, middle tan-gold secondary button 「恢复默认」, right flagship glossy orange-red & gold primary button 「保存设置」.
+
+[4. TYPOGRAPHY & SLICE SEPARATION]
+Crisp bold Chinese lettering, zero typos, at least 24px clean separation around every tab, inner card, slider knob, and bottom button.

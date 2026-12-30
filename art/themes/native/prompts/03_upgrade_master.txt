@@ -1,0 +1,15 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game level-up 3-card selection modal for 《一符镇万妖》 (`native` Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll style — 山海青绿岩彩琉璃风) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`).
+
+[2. REFERENCE USAGE RULE]
+Preserve the exact 1680x944 frame & 3-card coordinate rectangles of the attached reference (`upgrade_master_approved.png`), while COMPLETELY replacing the red-lantern/warm-beige palette with Shanhai mineral malachite cyan-teal, deep lapis-lazuli azure plaques, champagne celestial gold cloud filigree, and pale celadon-silk interiors with faint blue-green Kunlun mountain-mist mineral painting along the bottom!
+
+[3. EXACT 1:1 MODAL LAYOUT]
+- OUTER SHANHAI GLAZE FRAME (x=88..1592, y=76..888) with lapis-and-gold cloud corners and delicate turquoise jade chimes tucked strictly at outer upper corners, pale celadon-silk interior.
+- TOP-CENTER LAPIS-GOLD PLAQUE (x=540..1140, y=22..136) reading 「道法精进」.
+- SUBTITLE LINE (x=340..1340, y=156..204): 「修为突破 · 团队等级 Lv.3（选卡期间已暂停妖魔进攻）」.
+- THREE SHANHAI GLAZE ARCH CARDS (y=222..742, 380x520 each at x=196, 650, 1104): Malachite-teal & champagne-gold ogee-arch cards with empty circular golden icon sockets near top (clean pale-celadon centers), sample text (Card 1 「飞剑诀 / Lv.2 → Lv.3」, Card 2 「护身金光 / 新心法 · Lv.1」, Card 3 「青囊灵葫 / 新道法 · Lv.1」), and deep lapis-teal & gold bottom CTA pill inside each card reading 「选定此法」.
+- BOTTOM ACTION ROW (y=774..850): Two pale-celadon & champagne-gold secondary buttons — left (x=420..790) 「免费重随（剩 2 次）」, right (x=890..1260) 「跳过（回血 + 经验）」.
+
+[4. TYPOGRAPHY & CLEAN ALPHA]
+Crisp Kai Chinese lettering, zero typos, pure `alpha = 0` outer corners, clean 24px separation between controls.

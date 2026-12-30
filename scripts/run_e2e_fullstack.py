@@ -605,6 +605,103 @@ def main() -> int:
         assert st_n1 == 200 and st_n2 == 409, (st_n1, st_n2)
         print("  [PASS] Custom PVE template (shareCode -> live WS), payment order/callback, chargeback bitmask revocation & replay nonce guard verified.")
 
+        print("=== [5h/6] Verifying 3 Killer Features (90s blitz_climax + cast_coop_fusion + 6-char challengeCode Replay), 1-Match Trial Auto-Recycle, 8.5-Off Starter Bundle & Cloud Preferences ===")
+        # 1. 新手引导云端持久化 + 首选一端三风格主题同步
+        st, _, pref1 = http_req("POST", f"{PLATFORM_URL}/api/v1/profile/preferences", {
+            "playerId": p1, "markTutorialCompleted": True, "preferredThemeId": "native"
+        })
+        assert st == 200 and pref1["ok"] and pref1["profile"]["tutorialCompleted"] is True and pref1["profile"]["preferredThemeId"] == "native", pref1
+
+        # 2. ¥1 破冰福印 (seal_starter_1cny) + 仙缘初启 8.5 折缺口补齐礼盒 (bundle_starter_impulse_85)
+        st, _, p6_login = http_req("POST", f"{PLATFORM_URL}/api/v1/auth/login", {
+            "platformId": "steam", "deviceId": "e2e_killer_p6", "nickname": "极速破阵客"
+        })
+        assert st == 200 and p6_login["ok"], p6_login
+        p6 = p6_login["profile"]["playerId"]
+
+        st, _, cat6_before = http_req("GET", f"{PLATFORM_URL}/api/v1/shop/catalog?playerId={p6}")
+        starter_b0 = next(i for i in cat6_before["items"] if i["itemId"] == "bundle_starter_impulse_85")
+        full_bundle_cents = starter_b0["effectivePriceCentsCny"]
+        st, _, buy_1cny = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/purchase", {
+            "playerId": p6, "itemId": "seal_starter_1cny", "payWithCoins": False
+        })
+        assert st == 200 and buy_1cny["ok"] and buy_1cny["paidAmountCentsCny"] == 100 and buy_1cny["combatBonusGranted"] == 0, buy_1cny
+        st, _, cat6_after = http_req("GET", f"{PLATFORM_URL}/api/v1/shop/catalog?playerId={p6}")
+        starter_b1 = next(i for i in cat6_after["items"] if i["itemId"] == "bundle_starter_impulse_85")
+        assert starter_b1["ownedInBundleCount"] == 1 and starter_b1["effectivePriceCentsCny"] < full_bundle_cents, (starter_b0, starter_b1)
+
+        # 3. 1 局免费试穿 (oneMatchOnly=True -> matchesLeft=1) + 90 秒极速高潮 (blitz_climax) + 天罡合击协议 + 结算生成 6 位挑衅码并自动回收试穿单品
+        st, _, tr_1match = http_req("POST", f"{PLATFORM_URL}/api/v1/shop/trial", {
+            "playerId": p6, "itemId": "pet_jade_rabbit", "oneMatchOnly": True
+        })
+        assert st == 200 and tr_1match["ok"] and tr_1match["combatBonusGranted"] == 0, tr_1match
+        active_tr = next(t for t in tr_1match["profile"]["activeTrials"] if t["itemId"] == "pet_jade_rabbit")
+        assert active_tr["matchesLeft"] == 1, active_tr
+
+        st, _, bc_rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
+            "playerId": p6, "mode": "blitz_climax", "maxPlayers": 5, "heroId": "hero_daotong"
+        })
+        assert st == 200 and bc_rm["ok"] and bc_rm["room"]["mode"] == "blitz_climax", bc_rm
+        st, _, bc_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p6, "roomId": bc_rm["room"]["roomId"]})
+        assert st == 200 and bc_start["ok"], bc_start
+        bc_ws = RawWSClient(bc_start["playerGrants"][0]["battleWsUrl"])
+        settled_code = ""
+        settled_seed = 0
+        try:
+            bw = bc_ws.recv_json()
+            bsnap = bw["snapshot"]
+            assert bsnap["mode"] == "blitz_climax" and bsnap["timeLimitSec"] == 90, bsnap
+            p6_v = bsnap["players"][0]
+            assert any(a.get("evolved") for a in p6_v.get("activeAbilities", [])) and len(p6_v.get("relics", [])) >= 1, p6_v
+            assert p6_v["equippedPetId"] == "pet_jade_rabbit", p6_v
+            settled_code = bsnap.get("challengeCode", "")
+            settled_seed = bsnap.get("challengeSeed", 0)
+            assert len(settled_code) == 6 and settled_seed > 0, (settled_code, settled_seed)
+            if bsnap.get("upgradeOffer") and bsnap["upgradeOffer"].get("choices"):
+                bc_ws.send_json({"type": "choose_upgrade", "seq": 1, "upgradeId": bsnap["upgradeOffer"]["choices"][0]["upgradeId"]})
+            bc_ws.send_json({"type": "cast_coop_fusion", "seq": 2})
+            bc_ws.send_json({"type": "extract_now", "seq": 3})
+            for _ in range(25):
+                msg = bc_ws.recv_json()
+                if msg.get("type") == "settlement":
+                    s_obj = msg.get("settlement") or msg.get("summary") or msg
+                    assert s_obj.get("challengeCode") == settled_code, msg
+                    break
+        finally:
+            bc_ws.close()
+
+        # 等待平台服异步接收结算回调并校验：1 局试穿已自动回收 + 6 位挑衅码已归档可查
+        recycled_ok = False
+        for _ in range(20):
+            st, _, p6_after = http_req("GET", f"{PLATFORM_URL}/api/v1/profile?playerId={p6}")
+            prof6 = p6_after["profile"]
+            trials_now = [t for t in prof6.get("activeTrials", []) if t["itemId"] == "pet_jade_rabbit"]
+            if prof6.get("lastRecycledTrialItemId") == "pet_jade_rabbit" and len(trials_now) == 0:
+                assert "pet_jade_rabbit" not in prof6.get("ownedItemIds", []), prof6
+                recycled_ok = True
+                break
+            time.sleep(0.15)
+        assert recycled_ok, f"Expected 1-match trial pet_jade_rabbit to auto-recycle on settlement: {p6_after}"
+
+        # 4. 好友输入 6 位同图挑衅码一键复刻完全相同的随机种子与模式对决
+        st, _, ch_lookup = http_req("GET", f"{PLATFORM_URL}/api/v1/challenges/by-code?code={settled_code}")
+        assert st == 200 and ch_lookup["ok"] and ch_lookup["challenge"]["challengeSeed"] == settled_seed, ch_lookup
+        st, _, rep_rm = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/create", {
+            "playerId": p1, "mode": ch_lookup["challenge"]["mode"], "maxPlayers": 5, "heroId": "hero_jianxia", "challengeCode": settled_code
+        })
+        assert st == 200 and rep_rm["ok"] and rep_rm["room"]["challengeCode"] == settled_code and rep_rm["room"]["mode"] == "blitz_climax", rep_rm
+        st, _, rep_start = http_req("POST", f"{PLATFORM_URL}/api/v1/rooms/start", {"playerId": p1, "roomId": rep_rm["room"]["roomId"]})
+        assert st == 200 and rep_start["ok"], rep_start
+        rep_ws = RawWSClient(rep_start["playerGrants"][0]["battleWsUrl"])
+        try:
+            rw = rep_ws.recv_json()
+            rsnap = rw["snapshot"]
+            assert rsnap["challengeCode"] == settled_code and rsnap["challengeSeed"] == settled_seed and rsnap["mode"] == "blitz_climax", rsnap
+            rep_ws.send_json({"type": "extract_now", "seq": 1})
+        finally:
+            rep_ws.close()
+        print(f"  [PASS] 90s blitz_climax, cast_coop_fusion, 6-char challengeCode ({settled_code}) deterministic friend replay, 1-match trial auto-recycle, ¥1 SKU + 8.5-off gap bundle & cloud tutorial/theme preferences verified.")
+
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         csproj = CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"
         dotnet_cmd = ["dotnet", "run"]

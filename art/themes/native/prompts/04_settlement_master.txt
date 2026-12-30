@@ -1,0 +1,16 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game victory settlement modal for 《一符镇万妖》 (`native` Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll style — 山海青绿岩彩琉璃风) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`).
+
+[2. REFERENCE USAGE RULE]
+Match the exact 1680x944 pixel slot coordinates of the attached reference (`settlement_master_approved.png`), while COMPLETELY transforming the frame and controls into Shanhai mineral malachite cyan-teal, deep lapis-lazuli azure plaques, champagne celestial gold filigree, and pale celadon-silk panels!
+
+[3. EXACT 1:1 MODAL LAYOUT]
+- OUTER SHANHAI GLAZE FRAME (x=88..1592, y=72..888) with lapis-gold cloud corners, top-center lapis-azure & gold plaque (x=540..1140, y=20..132) reading 「镇妖告捷」, and top-right circular malachite-gold close medallion (center x=1554, y=98) with crisp 「×」.
+- LEFT HERO ALCOVE (x=140..496, y=164..604): Circular champagne-gold & celadon astrolabe halo (x=152..484, y=168..496, clean empty pale-celadon center with NO character drawn inside), caption 「青云道童 · 镇妖合作」, and celadon-gold button below (x=184..452, y=544..602) reading 「收藏本局战绩」.
+- RIGHT-TOP 4 GLAZE KPI TILES (y=164..284, 240x120 each at x=524..1544): 「游历用时 / 03:20」「推进波次 / 第 8 波」「击破妖魔 / 268」「本局灵币 / +180」.
+- RIGHT-MIDDLE SQUAD TRAY (x=524..1544, y=304..604): Recessed pale-celadon silk tray with gold-malachite trim and top lapis-gold ribbon 「道友战绩与本次所得」 (clean empty pale-celadon interior).
+- LOWER FULL-WIDTH TRAVEL PASS BAR (x=140..1540, y=626..734): Deep lapis-azure & gold horizontal plaque reading 「永不过期战令 · 本局 +120 经验 · 永不清零」 with cyan-gold progress bar on left and amber-champagne gold CTA button on right (x=1224..1504, y=646..714) reading 「前往领战令」.
+- BOTTOM 3 BUTTONS (y=758..846): Left celadon-gold pill (x=284..584) 「免广卡直领 +40币」, center flagship amber-champagne gold primary button (x=660..1020) 「返回大厅」, right celadon-gold pill (x=1096..1396) 「永久免广告」.
+
+[4. TYPOGRAPHY & CLEAN ALPHA]
+Crisp Kai Chinese lettering, zero typos, pure transparent outer background (`alpha = 0`).

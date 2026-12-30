@@ -26,6 +26,19 @@
   - 通过 `YifuUiFeedback` 注入 PlayMode 按压 `0.96x→1.00x` BackOut 与弹窗 `0.96x→1.00x` CubicOut 淡入；
 - **安全区与小游戏胶囊避让**：全屏背景置 `canvas` 底层全出血，交互控件统一收口在 `SafeAreaFitter` + `YifuGetMiniGameTopInsetRatio`（微信/抖音右上角胶囊避让）安全框内；所有模态弹窗启用 `CanvasGroup` 焦点隔离，保障手柄/键盘方向键不穿透底层。
 
+## 4. 一端三风格（`dao_q` / `coc_cartoon` / `native`）× 横竖屏双独立 1:1 UI + Per-UI 显式锚点 + `SpriteAtlas V2` 分主题图集契约（2026-12-29 升级）
+
+1. **三套高反差原创美术风格（`yifuzhenwanyao-art/themes/{dao_q,coc_cartoon,native}/`）**：
+   - **`dao_q`（道家 Q 版新春国风）**：朱砂 `#B92D26` + 翠玉 `#2C7A68` + 鎏金 `#E8B84B` + 宣纸 `#F4ECD8`；
+   - **`coc_cartoon`（欧美明亮卡通奇幻部落风，100% 原创美术）**：暖橡木 `#8B5224` + 灰白石砖 + 皇家宝石绿 `#1E7A2E` / 绯红旗幡 + 厚涂立体金铆钉按钮；
+   - **`native`（山海青绿岩彩琉璃绘卷风）**：孔雀石青绿 `#188C7E` + 青金石深蓝 `#143B7D` + 香槟曜金 `#E8C468` + 云母浮雕琉璃边，三套风格视觉辨识度鲜明且逻辑碰撞盒、脚底根点 Pivot (`[0.5, 0.125]`) 与联机协议 100% 同服互通。
+2. **横屏版 (`1920×1080` / 弹窗 `1680×944`) 与竖屏版 (`1080×1920` / 弹窗 `960×1568`) 严格分开独立制作 + Per-UI 显式锚点**：
+   - 严禁横竖屏互相硬缩拉伸：横屏锁定 `matchWidthOrHeight = 1f` (`scale = 1.000`) 对应 `layout.landscape.json`，竖屏锁定 `matchWidthOrHeight = 0f` (`scale = 1.000`) 对应 `layout.portrait.json`（30 套独立 UI 包、681 个显式锚点，全部 `staticLockDiffMax == 0`）；
+   - 双朝向独立画布 Prefab `Assets/Resources/Prefabs/UI/YifuCanvas_Landscape.prefab` 与 `YifuCanvas_Portrait.prefab` 及 `YifuUiLayout1to1.PlaceWithExplicitAnchor` 按每个控件显式 `anchorMin/anchorMax/pivot/safeArea` 贴边避让，在 `16:9 / 16:10 / 21:9 (2520×1080)` 与 `9:16 / 9:19.5 (1080×2340)` 下均零偏位、零重叠。
+3. **Unity `SpriteAtlas V2` 分主题图集 Icon 模式 + 构建标志物理裁剪**：
+   - `YifuBuildAndAtlasOptimizer`（`IPreprocessBuildWithReport`）强制 `EditorSettings.spritePackerMode = SpritePackerMode.SpriteAtlasV2` 并回读校验，按主题生成 9 张 V2 图集：`Atlas_{UI_Common,Icons,Combat}_{dao_q,coc_cartoon,native}.spriteatlasv2`（`Padding = 4px >= 4`、`Allow Rotation = Off`、`Tight Packing = Off`、`Generate Mip Maps = Off`、`sRGB = On`、`ASTC_6x6`），大底壳 `shell_empty.png` 独立分层不挤爆 2048 贴图，运行时统一经 `YifuThemeManager` -> `SpriteAtlas.GetSprite(key)` 解析；
+   - `scripts/build_client_themes.ps1 -GameTheme dao_q|coc_cartoon|native|all -Orientation landscape|portrait|both` 在单风格/单朝向出包时物理隔离非目标风格资源与 `.spriteatlasv2`，并自动注入 `GAME_THEME_*` / `GAME_ORIENTATION_*` 编译宏。
+
 ## 3. 场景三层明度/饱和度分离规范（实装于 Shader）
 
 1. **Layer 1 · 地表与远景（`Yifu/GroundUnlit`）**：`_Saturation = 0.82`、`_Brightness = 0.94`，暖砂岩庭院石板保持低干扰柔和明度，`sortingOrder = -12000`；

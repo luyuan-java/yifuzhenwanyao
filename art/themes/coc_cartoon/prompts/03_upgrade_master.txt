@@ -1,0 +1,15 @@
+[1. CANVAS & TRANSPARENT SAFE MARGINS]
+1680x944 floating commercial game level-up 3-card selection modal for 《一符镇万妖》 (`coc_cartoon` bright sunny Western cartoon fantasy style, 100% original artwork) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`).
+
+[2. REFERENCE USAGE RULE]
+Preserve the exact 1680x944 frame & 3-card coordinate rectangles of the attached reference (`upgrade_master_approved.png`), while COMPLETELY transforming the materials into chunky Western cartoon fantasy warm oak beams, chiseled limestone arches, hammered golden rivets, warm cream-parchment cards, and glossy bevelled emerald-green & amber-wood buttons!
+
+[3. EXACT 1:1 MODAL LAYOUT]
+- OUTER CHUNKY OAK & STONE WINDOW FRAME (x=88..1592, y=76..888): Thick warm oak timber & carved limestone border with golden corner shields and small cheerful red-gold banners tucked strictly at the outer upper corners (never touching inner cards), warm cream-parchment interior.
+- TOP-CENTER CREST BANNER (x=540..1140, y=22..136): Chiseled emerald-stone & gold arch banner reading 「道法精进」.
+- SUBTITLE LINE (x=340..1340, y=156..204): Crisp dark-brown text 「修为突破 · 团队等级 Lv.3（选卡期间已暂停妖魔进攻）」.
+- THREE CHUNKY FANTASY SKILL CARDS (y=222..742, 380x520 each at x=196, 650, 1104): Thick golden-wood & chiseled-stone arched cards with empty circular golden icon sockets near top (leave inner circles clean empty cream), sample Chinese text in middle (Card 1 「飞剑诀 / Lv.2 → Lv.3」, Card 2 「护身金光 / 新心法 · Lv.1」, Card 3 「青囊灵葫 / 新道法 · Lv.1」), and glossy bevelled emerald-green bottom CTA pill inside each card reading 「选定此法」.
+- BOTTOM ACTION ROW (y=774..850): Two tactile bevelled warm tan-gold buttons — left (x=420..790) 「免费重随（剩 2 次）」, right (x=890..1260) 「跳过（回血 + 经验）」.
+
+[4. TYPOGRAPHY & SLICE SEPARATION]
+Crisp bold Chinese lettering, zero typos, pure `alpha = 0` outer corners, clean 24px separation between cards and buttons.

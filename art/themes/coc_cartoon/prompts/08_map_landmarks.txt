@@ -1,0 +1,4 @@
+1024x1024 commercial 2D top-down 2.5D battlefield environment landmark & prop sheet in the `coc_cartoon` theme (bright sunny Western cartoon fantasy style, 100% original artwork) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`, NO text, NO boxes):
+- LEFT HALF (x=48..560, y=192..832): Large flat circular carved limestone & hammered-gold Sun-Rune Arena Center Plaza Medallion (top-down perspective, recessed warm stone rings inlaid with subtle golden sun-compass runes, designed for characters to walk over cleanly).
+- RIGHT HALF (x=640..960, y=180..860): Chunky 24-degree 2.5D fantasy Oak-and-Stone Brazier Banner Pillar (carved stone base, sturdy warm oak post with a cheerful fluttering red-gold pennant and warm sunlit lantern brazier on top, clean grounded contact shadow).
+Pure `alpha = 0` transparency between and around both props.

@@ -11,7 +11,7 @@ $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $clientDir = Join-Path $root 'yifuzhenwanyao-client'
 
 if (-not $UnityExe) {
-    $searchRoots = @("C:\Program Files\Unity\Hub\Editor")
+    $searchRoots = @((Join-Path $env:ProgramFiles "Unity\Hub\Editor"))
     $hubCfg = Join-Path $env:APPDATA "UnityHub\secondaryInstallPath.json"
     if (Test-Path $hubCfg) {
         $sec = (Get-Content -Raw $hubCfg).Trim().Trim('"').Replace('\\', '\')

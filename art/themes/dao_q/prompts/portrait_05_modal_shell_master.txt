@@ -1,0 +1,12 @@
+[1. VERTICAL 960x1568 FLOATING REUSABLE MODAL SHELL]
+960x1568 vertical commercial game master modal shell & reusable UI control kit for 《一符镇万妖》 in dao_q (Spring Daoist Q-version Chinese Fantasy — 道家Q版新春国风) on a 100% PURE TRANSPARENT RGBA background (alpha = 0, all 4 outer corners strictly alpha = 0).
+
+[2. STYLE & EXACT VERTICAL MODAL KIT ZONES]
+Match the attached reference's luminous celadon jade plaques, vermilion cinnabar lacquer primary buttons, warm ivory xuan-paper panels, brushed imperial gold cloud-filigree rims, auspicious red silk tassels & spring courtyard architecture:
+- OUTER CARVED VERTICAL FRAME (x=36..924, y=64..1512) with ornate corner brackets and warm clean interior.
+- TOP-CENTER CREST BANNER (x=230..730, y=18..126) reading 「系统设置」.
+- TOP-RIGHT CIRCULAR CLOSE BUTTON (x=820..904, y=72..156) with crisp 「×」.
+- TOP 3 ROUNDED TABS ROW (y=162..238, 248x76 each at x=84, 356, 628): Left deep celadon-emerald jade & gold selected tab 「声音」, middle warm ivory xuan-paper & gold unselected tab 「画面」, right warm ivory xuan-paper & gold unselected tab 「操作」.
+- LARGE RECESSED INNER CONTENT PANEL (x=76..884, y=258..1216): Clean spacious recessed light panel with crisp border and 3 clean sample audio slider rows in the upper half (「背景音乐 72%」「战斗音效 85%」「提示音量 60%」) and clean open parchment/glaze space below.
+- BOTTOM 3 ACTION BUTTONS (y=1244..1348, 252x104 each at x=80, 354, 628): Left secondary 「一键静音」, middle secondary 「恢复默认」, right primary (vermilion cinnabar lacquer & brushed-gold auspicious button) 「保存设置」.
+Zero typos, >=20px clean separation around tabs and buttons, pure alpha = 0 outside frame.

@@ -86,3 +86,30 @@
   - **客户端 C# 契约与 1:1 资产门禁（`ClientContractCheck`）**：**PASS（exit 0）**——**86 DTO** 全 `[Serializable]` 零 `Dictionary`、0-P2W/零抽卡/反上班守卫、262 艺术资产 + **9 屏 `DaoUi1to1` 包（61 切片 + `.meta`、236 坐标、全部 `staticLockDiffMax == 0`）** + 全量客户端联机/QoL 符号 wiring 全绿；
   - **Roslyn C# 编译核验**：21 个 Runtime 脚本 Player 模式 **0 Errors, 0 Warnings**；完整 31 脚本 Editor 编译中新增/修改的 `YifuUi1to1FidelityCapture.cs` **0 Errors, 0 Warnings**（仅预存 `YifuBuildAndAtlasOptimizer.cs` 缺本机 `7000.0.0a23` 未安装的 `UnityEditor.WebGL`）；
   - **完整性与红线审计**：`DaoUi1to1` 97 资产 / 97 `.meta`（0 缺失、0 孤立、0 重复 GUID）；`yifuzhenwanyao-server` 上游改动数 **0**；新增代码/脚本 **0 硬编码盘符、0 明文 Key**。
+
+## 六、2026-12-29 一端三风格（`dao_q` / `coc_cartoon` / `native`）× 横竖屏双独立 1:1 商业母图、`SpriteAtlas V2` 9 图集合批、2D 分层骨骼与 Unity `7000.0.0b2` 40 屏 D3D12 实拍终验
+
+### 1. 本机已登录 Codex CLI（`local_codex_cli`，`gpt-image-2.6-sunburst` / `max`）美术母图生成四项来源回执总表
+
+- **生成通道**：100% 经 `scripts/Invoke-ImageApi.ps1 -ForceCodexFallback` 调用本机已登录 Codex CLI（`local_codex_cli`，仓库零明文 OpenAI API Key）；
+- **模型与画质规格**：全部锁定 `gpt-image-2.6-sunburst` + `max` 最高画质；
+- **实际参考图锚点**：`yifuzhenwanyao-art/commercial-1to1/masters/{lobby,battle_hud,upgrade,settlement,modal_shell}_master_approved.png` 及 `yifuzhenwanyao-client/Assets/Resources/DaoArt/{original-base__hero_daotong,env_battle_ground_01}.png`；
+- **成图与 `.generation.json` 回执归档路径（全部纳入 `yifuzhenwanyao-art` Git LFS）**：
+  - 横屏商业 UI 母图（`1920×1080` / `1680×944`）：`yifuzhenwanyao-art/themes/{coc_cartoon,native}/masters/{lobby,battle_hud,upgrade,settlement,modal_shell}_master_approved.png`（及对应 `.generation.json`）；
+  - 竖屏独立商业 UI 母图（`1080×1920` / `960×1568`）：`yifuzhenwanyao-art/themes/{dao_q,coc_cartoon,native}/ui/portrait/masters/{lobby,battle_hud,upgrade,settlement,modal_shell}_master_approved.png`（及对应 `.generation.json`）；
+  - 三风格角色立绘与 2D 分层骨骼部件母图（`1024×1024` RGBA 透底，四角 `alpha == 0`）：`yifuzhenwanyao-art/themes/dao_q/characters/hero_rig_parts_master.png`、`yifuzhenwanyao-art/themes/{coc_cartoon,native}/characters/roster_and_rig_master.png`（及对应 `.generation.json`）；
+  - 三风格战场无缝地表与地标母图：`yifuzhenwanyao-art/themes/{coc_cartoon,native}/map/{env_battle_ground,map_landmarks_master}.png`（及对应 `.generation.json`）；
+  - 同源三件套离线真字体 QA 审片总台：`yifuzhenwanyao-art/themes/three-themes-review.html` + `yifuzhenwanyao-art/themes/dual_orientation_1to1_manifest.json`（全量 **30 套横竖屏 UI 包 `staticLockDiffMax == 0`**，**3 套 `skeletal_rig_assembled_qa.png` 零断颈/零残边**）。
+
+### 2. Unity `7000.0.0b2` 分主题 `SpriteAtlas V2` 实测回读与 40 屏 1:1 离屏实拍报告
+
+- **`SpriteAtlas V2` 回读核验报告**（`yifuzhenwanyao-client/IntegrationReports/spriteatlas-v2-verify.json`）：
+  - `EditorSettings.spritePackerMode` 实测回读值 = **`SpriteAtlasV2`**（`ok = true`）；
+  - 9 张分主题 V2 图集全部 `canBindSample == true`、`Padding = 4px`、`Allow Rotation = Off`、`Tight Packing = Off`、`MipMaps = Off`：
+    - `dao_q`：`Atlas_UI_Common_dao_q` (`81` sprites) / `Atlas_Icons_dao_q` (`36` sprites) / `Atlas_Combat_dao_q` (`115` sprites)；
+    - `coc_cartoon`：`Atlas_UI_Common_coc_cartoon` (`78` sprites) / `Atlas_Icons_coc_cartoon` (`41` sprites) / `Atlas_Combat_coc_cartoon` (`8` sprites)；
+    - `native`：`Atlas_UI_Common_native` (`77` sprites) / `Atlas_Icons_native` (`41` sprites) / `Atlas_Combat_native` (`8` sprites)；
+  - 双朝向独立显式锚点画布 Prefab：`Assets/Resources/Prefabs/UI/YifuCanvas_Landscape.prefab` (`1920×1080`, `match=1.0`) & `YifuCanvas_Portrait.prefab` (`1080×1920`, `match=0.0`)。
+- **Unity `7000.0.0b2` D3D12 40 屏 1:1 实拍核验报告**（`yifuzhenwanyao-client/IntegrationReports/captures-1to1/fidelity_capture_report.json`）：
+  - `ok = true`、`editorVersion = "7000.0.0b2"`、`wenkaiTextCount = 1274`、**`nonWenkaiTextCount = 0`**、**`0` 粉屏像素**；
+  - 覆盖 `dao_q` 横屏 9 屏 + 竖屏 9 屏、`coc_cartoon` 横屏 5 屏 + 竖屏 5 屏、`native` 横屏 5 屏 + 竖屏 5 屏，以及 **`21:9` 超宽屏 (`2520×1080`)** 与 **`9:19.5` 全面屏 (`1080×2340`)** 显式锚点贴边实测图，全部已逐张与定稿母图肉眼比对 100% 达标。

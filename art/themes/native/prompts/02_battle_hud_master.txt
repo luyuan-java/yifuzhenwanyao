@@ -1,0 +1,22 @@
+[1. CANVAS & TRANSPARENT CENTER]
+1920x1080 widescreen 16:9 commercial 2D game battle HUD overlay for 《一符镇万妖》 (`native` Shanhai Mineral Blue-Green & Lapis Glaze Mythic Scroll style — 山海青绿岩彩琉璃风) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`). The entire central battlefield (x=150..1770, y=200..800 and all gaps between the 6 edge HUD clusters) MUST remain pure transparent (`alpha = 0`) with ZERO ground and ZERO characters.
+
+[2. REFERENCE USAGE RULE]
+Match the exact 1920x1080 pixel slot coordinates of the attached reference (`battle_hud_master_approved.png`), while COMPLETELY replacing the red-lantern/spring-jade palette with Shanhai mineral malachite cyan-teal (`#1C7C7D`), deep lapis-lazuli azure (`#1E4E8C`), champagne celestial gold filigree (`#E9C978`), and translucent celadon-mica glaze!
+
+[3. EXACT 6 HUD CLUSTERS ON PURE TRANSPARENCY]
+- GROUP 1 · TOP-LEFT HERO STATUS CARD (x=24..544, y=20..192): Carved lapis-lazuli & champagne-gold status frame with empty circular golden portrait socket on left (clean pale-celadon interior), top name bar 「青云道童 · Lv.12」, mineral coral-gold HP bar 「气血 132 / 132」, and luminous cyan-malachite XP bar 「修为 180 / 400」.
+- GROUP 2 · LEFT-EDGE 4 RELIC SOCKETS (x=28..108, y=214..606): FOUR stacked square-arch malachite-glaze & champagne-gold frames (76x76 each, clean empty pale-celadon centers).
+- GROUP 3 · TOP-CENTER WAVE PLAQUE & CALLOUT SCROLL:
+  1) Deep lapis-azure & champagne-gold cloud plaque (x=632..1288, y=20..100) reading 「第 1 波 · 02:35 · 击破 36 · 灵币 128」;
+  2) Floating pale-celadon mica scroll ribbon below (x=680..1240, y=112..164) reading 「五行合鸣 · 全队道法威能提升」.
+- GROUP 4 · TOP-RIGHT CONTROLS (x=1352..1892, y=20..164):
+  1) Upper row (y=22..88): pale-celadon & gold pill 「断线重连」 (x=1364..1556) and amber-champagne gold primary pill 「撤离结算」 (x=1576..1820);
+  2) Lower row (y=104..154): three compact celadon-gold pills 「音效:开」(x=1376..1526), 「震屏:开」(x=1542..1692), 「设置」(x=1708..1820).
+- GROUP 5 · BOTTOM-LEFT ASTROLABE JOYSTICK RING (x=36..244, y=836..1044): Circular carved lapis-and-champagne-gold celestial astrolabe ring (208x208, clean translucent empty center).
+- GROUP 6 · BOTTOM-RIGHT SKILL DOCK (x=1184..1892, y=824..1056):
+  1) Upper mini pills (y=828..880): two celadon-gold pills 「放置挂机:关」 (x=1476..1674) and 「发元宝表情」 (x=1692..1884);
+  2) Main row (y=896..1040): FOUR square-arch malachite-glaze & gold skill frames (110x110 at x=1200, 1326, 1452, 1578, clean empty centers) + ONE larger octagonal lapis-and-amber-gold Ultimate medallion frame on far right (134x134 at x=1746..1880, y=896..1030, clean empty center).
+
+[4. TYPOGRAPHY & CLEAN ALPHA]
+Crisp Chinese calligraphy, zero typos, pure `alpha = 0` transparency everywhere outside the 6 HUD clusters.

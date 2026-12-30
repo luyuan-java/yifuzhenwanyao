@@ -1,5 +1,26 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-29 · 十项全栈生产规范全量闭环：一端三风格（`dao_q`/`coc_cartoon`/`native`）× 横竖屏双独立 1:1 UI、`SpriteAtlas V2` 9 图集、2D 分层骨骼、三大独创杀手锏、45s 非阻断引导与物理裁剪多风格实编包交付
+
+### 本次交付与核验
+1. **十项全栈规范同步落盘**：完整写入并同步更新 `AGENTS.md`、`README.md` 与 `HANDOFF_PROGRESS.md`，全仓脚本与 `.generation.json` 回执统一规范为仓库相对路径（零硬编码盘符、零明文 API Key）。
+2. **独立多人战斗服三大杀手锏升级（`yifuzhenwanyao-battle-server`）**：
+   - 实装多人协同满屏合体绝招 **「天罡合击·一符镇万妖」**（`cast_coop_fusion`，`fusionGauge 0..100`，单人局灵宠/AI 道友对等共鸣触发，全屏镇妖剑雨 + 全队 35% 回春 + 首领 `1.8s` 破绽易伤窗）；
+   - 实装 **90 秒零门槛极速高潮爽局（`blitz_climax`）**（开局 Lv.5 配对超武 + 初始法宝 + 天命道果三选一 + 双首领狂潮）与结算 **6 位确定性同图挑衅码（`challengeCode` / `challengeSeed`）**；`go vet` 与全量单测（含 `killer_features_test.go`）100% 通过。
+3. **局外平台服良心变现与渠道增强（`yifuzhenwanyao-server/yifu_platform`，上游 `xuanming-server-mmo` 修改文件数仍为 `0`）**：
+   - 新增 `GAME_AUTH_MODE` / `GAME_PAY_MODE`（兼容 `DAO_*`）及 Apple App Store / Google Play 生产验单钩子；
+   - 新增 `seal_starter_1cny`（¥1 迎新破冰福印）与 `bundle_starter_impulse_85`（8.5 折缺口自动抵扣礼盒，0 战斗数值）；
+   - 实装 **1 局免费试穿结算自动回收闭环**（`oneMatchOnly=true` -> `matchesLeft=1` -> 结算自动回收写入 `lastRecycledTrialItemId`）、`POST /api/v1/profile/preferences`（`tutorialCompleted` / `preferredThemeId` 云同步）及 `GET /api/v1/challenges/by-code` 同种子复刻建房；全量单测 100% 通过。
+4. **一端三风格 × 横竖屏双独立 1:1 美术母图与 2D 分层骨骼（`yifuzhenwanyao-art` Git LFS）**：
+   - 全部通过本机已登录 Codex CLI（`local_codex_cli`，`gpt-image-2.6-sunburst` / `max`）生成三套风格横屏（`1920×1080` / `1680×944`）与竖屏（`1080×1920` / `960×1568`）商业母图、2D 分层骨骼部件与战场贴图；
+   - `scripts/slice_three_themes_1to1.py` 与 `scripts/slice_portrait_and_anchors_1to1.py` 完成全量 **30 套横竖屏 UI 包（681 个 Per-UI 显式锚点，`staticLockDiffMax == 0`）** 与三风格 4 部件骨骼切片（`hero_head/torso/arm_right/arm_left`）。
+5. **Unity `7000.0.0b2` 客户端接线、`SpriteAtlas V2` 9 图集、40 屏 D3D12 实拍、物理裁剪多风格出包与全栈 E2E**：
+   - 落地 `YifuThemeManager`（`IThemeAssetResolver`）、`YifuSkeletalRig2D`（一骨三肤 4 段动作曲线）、`YifuInteractiveOnboarding`（45 秒非阻断可跳过引导）、`TripoLocalDetector` 与 `YifuMultiplayerGameController.DualOrientationAndFeatures`；
+   - Unity `7000.0.0b2` 批处理实测 `EditorSettings.spritePackerMode == SpriteAtlasV2`，9 张分主题图集全部 `canBindSample == true`，40 张三风格横竖屏 + `21:9` / `9:19.5` 1:1 截图 `0` 粉屏、`1274` 处霞鹜文楷文本（`nonWenkai == 0`），并经 `scripts/build_client_themes.ps1` 完成 `dao_q` / `coc_cartoon` / `native` 物理裁剪独立出包；
+   - `ClientContractCheck`、10,000 局蒙特卡洛仿真（5 英雄极差 `3.60% <= 8%`，`HEALTHY`）与 `python scripts/run_e2e_fullstack.py`（`[1/6]..[6/6]` 含 `[5h/6]`）100% 全绿通过。
+
+---
+
 ## 2026-12-27 · 新电脑换机全量同步与干净克隆补漏
 
 ### 本次补漏与同步核验

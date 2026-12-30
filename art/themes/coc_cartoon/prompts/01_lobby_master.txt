@@ -1,0 +1,29 @@
+[1. CANVAS & SAFE MARGINS]
+1920x1080 full-bleed widescreen 16:9 commercial 2D fantasy action game lobby hall UI screen for 《一符镇万妖》 in the `coc_cartoon` theme (bright sunny Western cartoon fantasy clan-village style, 100% original artwork, zero third-party copyrighted characters or logos). Leave the far upper-right 140x72px corner clean for mini-game capsule safe area.
+
+[2. REFERENCE USAGE RULE]
+The attached reference image (`lobby_master_approved.png`) is provided STRICTLY for exact 1920x1080 coordinate slot placement (top-left player plaque, top-center title arch & weekly ribbon, top-right two resource pills + settings medallion, open center-left courtyard stage with NO character drawn in the center plaza, bottom-left 5 circular hero sockets + 3 utility pills, and right tall command board with 3 mode tabs, 2 prep pills, 1 big primary CTA, 2 secondary buttons, 5 circular feature medallions, 2 bottom buttons, and 1 status strip). COMPLETELY REPLACE the Chinese jade/paper aesthetic with high-saturation sunny Western cartoon fantasy craftsmanship: chunky warm oak timber beams, chiseled limestone blocks, hammered golden-bronze corner rivets, lush emerald meadow & sunny stone keep courtyard on the left, and glossy tactile bevelled rounded buttons!
+
+[3. LIGHTING & FINISH]
+Bright sunny midday daylight, high-saturation stylized Western 3D-render-to-2D hand-painted cartoon finish with bold clean warm-brown outlines, chunky bevelled wood/stone/gold thickness, and crisp contact drop shadows. ZERO neon cyber glow, ZERO dark gloomy shadows, ZERO flat web-form boxes.
+
+[4. MATERIAL HIERARCHY & EXACT 1:1 COORDINATE LAYOUT]
+Match the reference's exact pixel zones on 1920x1080:
+- OPEN SUNNY FANTASY VILLAGE STAGE (left-center, x=140..1080, y=180..850): Sunlit cobblestone village plaza framed by a cheerful timber-and-stone guild archway with fluttering red-gold pennants on the far left, bright blue sky with fluffy clouds and green fantasy hills behind. Leave the center stone plaza (x=280..860, y=260..810) COMPLETELY EMPTY of characters (NO hero and NO pet drawn there!) so Unity mounts the live animated 2D skeletal hero & companion pet cleanly.
+- TOP-LEFT PLAYER PLAQUE (x=48..460, y=44..136): Chunky oak-and-gold shield bar with an empty circular golden portrait socket on the left (x=60..156, y=48..144) and warm cream wood-parchment nameplate reading 「青云道友 · Lv.12」.
+- TOP-CENTER TITLE BANNER & WEEKLY RIBBON:
+  1) Grand chiseled stone-and-gold crest banner (x=600..1120, y=14..122) reading 「一符镇万妖」 in bold golden-ivory lettering with dark warm outline;
+  2) Carved warm-wood & gold ribbon below (x=694..1060, y=126..178) reading 「本周五行 · 锋芒破阵周」.
+- TOP-RIGHT CURRENCY & SETTINGS (x=1190..1728, y=48..132): Two chunky rounded stone-and-gold resource pills reading 「灵币 3,200」 (x=1190..1426) and 「灵粹 180」 (x=1432..1634), plus a circular bronze-gear medallion socket on the right (x=1644..1728).
+- BOTTOM-LEFT HERO & UTILITY DOCK (x=36..1110, y=886..1046): Sturdy chiseled stone-and-oak horizontal dock bar — left has FIVE empty circular golden shield sockets (x=96, 195, 294, 392, 490, y=926, 86x86 each, clean empty cream centers with NO portraits drawn inside); right has THREE tactile rounded tan-wood & gold buttons (y=944, 154x66 at x=608, 773, 936) reading 「PVE工坊」「快捷预设」「战绩收藏」.
+- RIGHT CHUNKY OAK & STONE COMMAND BOARD (x=1136..1884, y=132..1048): Thick warm oak timber & carved stone frame with golden corner brackets, recessed warm cream-parchment interior, and top golden-green crest header reading 「山门初启」:
+  1) 3 rounded tactile mode tabs (y=250, ~198x80 at x=1180, 1397, 1600): selected glossy emerald-green tab 「镇妖合作」, warm tan-stone tabs 「本周轮换」「演武斗法」;
+  2) 2 rounded stone-parchment prep pills (y=342, h=73 at x=1198, 1506): 「阵法：天覆阵」「词缀：招财灯会」;
+  3) 1 huge glossy bevelled orange-crimson & gold primary CTA button (x=1222, y=411, 536x109) reading 「一键快速匹配」;
+  4) 2 tactile bevelled buttons (y=528, ~278x68 at x=1201, 1507): glossy emerald-green 「单人秒开镇妖」, warm tan-gold 「好友开黑房」;
+  5) 5 empty circular golden-wood feature medallion sockets (y=650, 106x106 at x=1180, 1308, 1436, 1564, 1692, clean empty cream centers) with captions below: 「角色」「图鉴」「炼器」「商城」「战令」;
+  6) 2 rounded tan-gold buttons (y=829, ~277x74 at x=1202, 1506): 「公开开黑房」「系统设置」;
+  7) Recessed dark-emerald stone status strip (x=1246, y=924, 492x50) reading 「山门就绪 · 零付费数值 · 随时可停」.
+
+[5. CHINESE TYPOGRAPHY & SLICE SEPARATION]
+Crisp bold readable Chinese lettering, zero typos. Keep at least 14px clean spacing and closed bevelled rims around every button, tab, and medallion socket so 1:1 slicing is spotless.

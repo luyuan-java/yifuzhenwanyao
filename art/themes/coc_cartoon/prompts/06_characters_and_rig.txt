@@ -1,0 +1,11 @@
+1024x1024 commercial 2D game character & layered 2D skeletal bone-rig sprite sheet for 《一符镇万妖》 in the `coc_cartoon` theme (bright sunny Western cartoon fantasy style, bold clean outlines, chunky 2.5-head chibi proportions, 24-degree top-down 2.5D perspective, 100% original character design, ZERO copyrighted third-party characters or logos) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`, NO background boxes, NO grid lines, NO text labels).
+
+Arrange 6 cleanly separated sprites in a spacious 3-column by 2-row layout with at least 48px pure transparent gap between every item:
+- TOP-LEFT [Cell 1]: Isolated Hero HEAD part (cheerful original young Suncrest Rune Knight chibi head with messy chestnut hair, golden sun-rune headband, bright expressive eyes, clean neck base for 2D bone pivot).
+- TOP-CENTER [Cell 2]: Isolated Hero TORSO & BOOTS part (chunky royal-teal & warm-leather fantasy tunic with golden sun buckle and sturdy adventurer boots, arms omitted cleanly at shoulder sockets for 2D skeletal rigging).
+- TOP-RIGHT [Cell 3]: Isolated Hero WEAPON ARM & RUNE TALISMAN SHIELD pair (upper sub-part: right arm holding a chunky glowing golden-emerald broadsword vertically; lower sub-part: left arm holding a carved wooden sun-talisman buckler, cleanly separated by 30px transparent gap).
+- BOTTOM-LEFT [Cell 4]: Complete assembled original Suncrest Rune Knight chibi hero in dynamic 24-degree 2.5D three-quarter combat stance, holding the golden-emerald rune sword and sun-talisman buckler.
+- BOTTOM-CENTER [Cell 5]: Original cute chunky Golden Sun-Gryphon Cub companion pet (fluffy cream-and-gold feathered lion-eagle cub with tiny emerald collar charm, cheerful bouncy pose).
+- BOTTOM-RIGHT [Cell 6]: Original chunky Chiseled Runestone Treasure Golem Boss (mossy limestone & hammered-gold fantasy golem carrying a glowing treasure coffer on its back, expressive cartoon brow, imposing yet playful).
+
+Bright soft daylight shading, crisp closed outlines, zero glow bleed, pure transparent `alpha = 0` background everywhere outside the 6 sprites.

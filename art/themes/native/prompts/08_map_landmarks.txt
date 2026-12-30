@@ -1,0 +1,4 @@
+1024x1024 commercial 2D top-down 2.5D battlefield environment landmark & prop sheet in the `native` theme (Shanhai Mineral Blue-Green & Lapis Glaze Mythic style) on a 100% PURE TRANSPARENT RGBA background (`alpha = 0`, all 4 corners strictly `alpha = 0`, NO text, NO boxes):
+- LEFT HALF (x=48..560, y=192..832): Large flat circular Kunlun Lapis-and-Malachite Celestial Astrolabe Center Plaza Medallion (top-down perspective, pale white-jade rings inlaid with mineral cyan-green & champagne-gold Shanhai constellation runes, flat walkable plaza emblem).
+- RIGHT HALF (x=640..960, y=180..860): Elegant 24-degree 2.5D Kunlun Carved Malachite-Jade & Champagne-Gold Cloud-Lotus Lamp Pillar (white-jade pedestal, turquoise-bronze column topped with a luminous lapis-glaze lotus lantern, clean soft contact shadow).
+Pure `alpha = 0` transparency between and around both props.
