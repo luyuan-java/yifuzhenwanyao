@@ -101,12 +101,13 @@ try {
     }
 
     # 2. 单朝向物理隔离：-Orientation landscape 排除竖屏母壳；-Orientation portrait 排除横屏母壳
+    $orientThemes = if ($GameTheme -eq 'all') { $allThemes } else { @($GameTheme) }
     if ($Orientation -eq 'landscape') {
-        foreach ($th in $allThemes) {
+        foreach ($th in $orientThemes) {
             Stage-OutIfPresent "Assets/Resources/Themes/$th/ui/portrait"
         }
     } elseif ($Orientation -eq 'portrait') {
-        foreach ($th in $allThemes) {
+        foreach ($th in $orientThemes) {
             Stage-OutIfPresent "Assets/Resources/Themes/$th/ui/landscape"
             Stage-OutIfPresent "Assets/Resources/Themes/$th/ui/lobby"
             Stage-OutIfPresent "Assets/Resources/Themes/$th/ui/battle_hud"
@@ -114,7 +115,9 @@ try {
             Stage-OutIfPresent "Assets/Resources/Themes/$th/ui/settlement"
             Stage-OutIfPresent "Assets/Resources/Themes/$th/ui/modal_shell"
         }
-        Stage-OutIfPresent "Assets/Resources/DaoUi1to1"
+        if ($GameTheme -eq 'all' -or $GameTheme -eq 'dao_q') {
+            Stage-OutIfPresent "Assets/Resources/DaoUi1to1"
+        }
     }
 
     $reportsDir = Join-Path $clientDir 'IntegrationReports'
@@ -144,16 +147,37 @@ try {
     }
     Write-Host "[BuildThemes] Unity build succeeded ($Target / $GameTheme / $Orientation)."
 } finally {
-    # 严格逆序恢复被隔离的资源目录与 .meta，保证开发工作区 100% 无损干净
+    function Restore-StagedEntry([string]$DstPath, [string]$SrcPath) {
+        if (-not (Test-Path -LiteralPath $DstPath)) { return }
+        if (Test-Path -LiteralPath $DstPath -PathType Container) {
+            if (Test-Path -LiteralPath $SrcPath -PathType Container) {
+                Get-ChildItem -LiteralPath $DstPath -Force | ForEach-Object {
+                    Restore-StagedEntry $_.FullName (Join-Path $SrcPath $_.Name)
+                }
+                Remove-Item -LiteralPath $DstPath -Recurse -Force -ErrorAction SilentlyContinue
+            } else {
+                $pDir = Split-Path -Parent $SrcPath
+                if ($pDir -and -not (Test-Path -LiteralPath $pDir)) {
+                    New-Item -ItemType Directory -Force -Path $pDir | Out-Null
+                }
+                [System.IO.Directory]::Move($DstPath, $SrcPath)
+            }
+        } else {
+            $pDir = Split-Path -Parent $SrcPath
+            if ($pDir -and -not (Test-Path -LiteralPath $pDir)) {
+                New-Item -ItemType Directory -Force -Path $pDir | Out-Null
+            }
+            if (Test-Path -LiteralPath $SrcPath) {
+                Remove-Item -LiteralPath $SrcPath -Force
+            }
+            [System.IO.File]::Move($DstPath, $SrcPath)
+        }
+    }
+
+    # 严格逆序恢复被隔离的资源目录与 .meta，根绝 Move-Item 同名目录嵌套问题
     for ($i = $movedPairs.Count - 1; $i -ge 0; $i--) {
         $pair = $movedPairs[$i]
-        if (Test-Path $pair.Dst) {
-            $srcParent = Split-Path -Parent $pair.Src
-            if ($srcParent -and -not (Test-Path $srcParent)) {
-                New-Item -ItemType Directory -Force -Path $srcParent | Out-Null
-            }
-            Move-Item -Force -Path $pair.Dst -Destination $pair.Src
-        }
+        Restore-StagedEntry $pair.Dst $pair.Src
     }
     if (Test-Path $stagingRoot) {
         Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $stagingRoot
