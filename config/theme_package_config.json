@@ -1,0 +1,31 @@
+{
+  "schema": "yifu.theme_package_config.v1",
+  "version": "1.0.0",
+  "primaryTheme": "dao_q",
+  "bundleAllInBasePackage": false,
+  "remoteThemePackBaseUrl": "/theme-packs",
+  "cacheFolderName": "ThemePacks",
+  "themes": [
+    {
+      "themeId": "dao_q",
+      "displayName": "道家Q版国风",
+      "packFileName": "theme_dao_q.yifupack",
+      "manifestFileName": "manifest.json",
+      "enabled": true
+    },
+    {
+      "themeId": "coc_cartoon",
+      "displayName": "欧美卡通奇幻",
+      "packFileName": "theme_coc_cartoon.yifupack",
+      "manifestFileName": "manifest.json",
+      "enabled": true
+    },
+    {
+      "themeId": "native",
+      "displayName": "山海青绿绘卷",
+      "packFileName": "theme_native.yifupack",
+      "manifestFileName": "manifest.json",
+      "enabled": true
+    }
+  ]
+}

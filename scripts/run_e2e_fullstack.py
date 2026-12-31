@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import socket
@@ -147,6 +148,9 @@ class RawWSClient:
 
 
 def main() -> int:
+    print("=== [0/6] Exporting config-driven on-demand .yifupack theme bundles ===")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "export_theme_packs.py")], cwd=ROOT, check=True)
+
     print("=== [1/6] Building Go platform & battle servers ===")
     battle_bin = BATTLE_DIR / "bin" / ("battle-e2e.exe" if os.name == "nt" else "battle-e2e")
     platform_bin = PLATFORM_DIR / "bin" / ("platform-e2e.exe" if os.name == "nt" else "platform-e2e")
@@ -701,6 +705,40 @@ def main() -> int:
         finally:
             rep_ws.close()
         print(f"  [PASS] 90s blitz_climax, cast_coop_fusion, 6-char challengeCode ({settled_code}) deterministic friend replay, 1-match trial auto-recycle, ¥1 SKU + 8.5-off gap bundle & cloud tutorial/theme preferences verified.")
+
+        print("=== [5i/6] Verifying Config-Driven Primary Theme + On-Demand .yifupack HTTP Pull & SHA256 Integrity ===")
+        theme_cfg = json.loads((ROOT / "config" / "theme_package_config.json").read_text(encoding="utf-8"))
+        assert theme_cfg["bundleAllInBasePackage"] is False, theme_cfg
+        st_opt, opt_hdrs, _ = http_req("OPTIONS", f"{PLATFORM_URL}/theme-packs/coc_cartoon/theme_coc_cartoon.yifupack")
+        assert st_opt == 204 and opt_hdrs.get("Access-Control-Allow-Origin") == "*", (st_opt, opt_hdrs)
+
+        st_idx, _, pack_idx = http_req("GET", f"{PLATFORM_URL}/theme-packs/index.json")
+        assert st_idx == 200 and pack_idx["primaryTheme"] == theme_cfg["primaryTheme"] and len(pack_idx["packs"]) == 3, pack_idx
+
+        for pack_meta in pack_idx["packs"]:
+            tid = pack_meta["themeId"]
+            pfile = pack_meta["packFileName"]
+            st_m, _, m_remote = http_req("GET", f"{PLATFORM_URL}/theme-packs/{tid}/manifest.json")
+            assert st_m == 200 and m_remote["sha256"] == pack_meta["sha256"], m_remote
+            with urllib.request.urlopen(f"{PLATFORM_URL}/theme-packs/{tid}/{pfile}", timeout=15) as resp:
+                assert resp.status == 200
+                raw_pack = resp.read()
+            assert len(raw_pack) == pack_meta["sizeBytes"], (tid, len(raw_pack), pack_meta["sizeBytes"])
+            assert hashlib.sha256(raw_pack).hexdigest() == pack_meta["sha256"], tid
+            assert raw_pack[:5] == b"YFPK\x01", tid
+            (hdr_len,) = struct.unpack("<I", raw_pack[5:9])
+            hdr = json.loads(raw_pack[9 : 9 + hdr_len].decode("utf-8"))
+            keys = {e["key"] for e in hdr["entries"]}
+            assert f"Themes/{tid}/rig/hero_torso" in keys, (tid, len(keys))
+            assert f"Themes/{tid}/ui/portrait/lobby/shell_empty" in keys, tid
+            if tid == "dao_q":
+                assert "DaoUi1to1/lobby/shell_empty" in keys, tid
+            else:
+                assert f"Themes/{tid}/ui/lobby/shell_empty" in keys, tid
+
+        st_trav, _, _ = http_req("GET", f"{PLATFORM_URL}/theme-packs/..%2Fyifu_platform_state.json")
+        assert st_trav == 400, st_trav
+        print(f"  [PASS] Config-driven primaryTheme='{theme_cfg['primaryTheme']}' + live HTTP /theme-packs/ download & SHA256/YFPK header verification passed for all 3 themes.")
 
         print("=== [6/6] Running Unity Client C# Contract Check & Upstream Zero-Edit Audit ===")
         csproj = CLIENT_DIR / "Tools" / "ClientContractCheck" / "ClientContractCheck.csproj"

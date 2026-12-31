@@ -48,9 +48,10 @@
 3. **2D / 2.5D 骨骼动画与 3D 材质/本地 Tripo 务实策略**：
    - **2D / 2.5D 角色**：优先采用 **2D 分层部件骨骼动画（`YifuSkeletalRig2D` 分部件骨骼树：躯干/头部/主手器物/副手符印 + 4 段动作曲线）**，实现一套骨骼关节树无缝切换 `dao_q` / `coc_cartoon` / `native` 三套风格部件皮肤与外观换装；
    - **3D 模型与地表网格**：新建 3D 资产优先检测本机已安装的 **Tripo**（`TripoLocalDetector`）；三风格切换时，支持 UV/材质直换的网格（如战场地面 Quad）直接执行 **Material / Texture Swap**（100% 复用碰撞与坐标），结构不支持硬换的保持原样不强行穿帮。
-4. **逻辑键解耦 + 构建标志物理裁剪**：
+4. **配置驱动主包优先单风格 + 按需拉取独立资源包热切换（拒绝三套塞一包）**：
    - 客户端严禁写死单一风格或单朝向路径，统一经 `IThemeAssetResolver` / `YifuThemeManager` 按逻辑键与当前横/竖屏朝向解析至对应风格的 `SpriteAtlas V2`、骨骼皮肤与 `layout.landscape.json` / `layout.portrait.json`；全风格锁定同一脚底根点 Pivot 与逻辑碰撞半径。
-   - 构建脚本 `scripts/build_client_themes.ps1 -GameTheme dao_q|coc_cartoon|native|all -Orientation landscape|portrait|both` 自动注入编译宏 `GAME_THEME_*` 与 `GAME_ORIENTATION_*`，单风格/单朝向构建时物理隔离其余风格与朝向大底壳不进包，确保每个单风格小游戏首包 `<= 4 MiB`。
+   - **配置驱动优先内置**：`config/theme_package_config.json`（同步至 `Assets/Resources/YifuThemeConfig.json`，`bundleAllInBasePackage = false`）显式声明当前包的默认优先风格 `primaryTheme`（如 `dao_q`、`coc_cartoon` 或 `native`）；构建脚本 `scripts/build_client_themes.ps1 -PrimaryTheme dao_q|coc_cartoon|native -Orientation landscape|portrait|both`（兼容 `-GameTheme`）先调用 `scripts/export_theme_packs.py` 导出跨全平台单文件按需资源包 `theme-packs/<themeId>/theme_<themeId>.yifupack`，再物理移出非优先风格资源，使主包**仅携带 1 套优先内置风格**（确保小游戏首包 `<= 4 MiB`）。
+   - **运行时按需拉取与热切换**：单风格优先出包后，客户端界面仍完整展示三套可选风格并标注状态（`[主包优先]` / `[已缓存]` / `[按需拉取]`）；当玩家切换至非主包内置风格时，`YifuRuntimeThemePack` 自动从配置源 `remoteThemePackBaseUrl`（默认平台服 `/theme-packs/<themeId>/theme_<themeId>.yifupack` 或 CDN）拉取单文件资源包、落盘本地缓存（完整保留九宫格 `border`、骨骼 `pivot/PPU` 与地图 `Repeat` 平铺）并实时热切换 UI、2D 骨骼与战场地面。
 
 ### 1.6 玩家体验四条红线与高转化良心商业化（第五部分）
 1. **代码级强制校验四条硬红线**：

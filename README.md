@@ -27,7 +27,7 @@
 3. **一端三风格 + 横屏/竖屏两套独立 UI + Per-UI 显式锚点契约（1 套代码 = 3 画风 × 横竖屏独立成品包）**：
    - 三套高辨识度原创画风：`dao_q`（道家 Q 版新春国风）、`coc_cartoon`（欧美明亮卡通奇幻部落风，100% 原创）、`native`（山海青绿琉璃绘卷神话风）；
    - 横屏（`1920×1080` / 弹窗 `1680×944`）与竖屏（`1080×1920` / 弹窗 `960×1568`）分别独立定稿母图、同源切图并配置 `layout.landscape.json` / `layout.portrait.json` 显式 `anchorMin/anchorMax/pivot/safeArea`，高频小图标与九宫格切片共用对应风格的 `SpriteAtlas V2`（`Atlas_UI_Common_<theme>` / `Atlas_Icons_<theme>` / `Atlas_Combat_<theme>`，`Padding >= 4px`）；
-   - 支持运行时一键秒切风格与横竖屏自适应，支持构建期按 `-GameTheme` 与 `-Orientation` 物理裁剪资源（小游戏首包严格 `<= 4 MiB`）。
+   - **配置驱动主包优先 + 按需拉取热切换（拒绝三套全塞单包）**：由 `config/theme_package_config.json`（同步至 `Assets/Resources/YifuThemeConfig.json`）指定出包默认优先内置风格 `primaryTheme`（如优先 `dao_q` 或优先 `coc_cartoon`），主包物理仅打入该 1 套优先风格（小游戏首包严格 `<= 4 MiB`）；其余风格经 `scripts/export_theme_packs.py` 导出为跨全平台单文件 `theme-packs/<themeId>/theme_<themeId>.yifupack`，玩家在游戏内点击切换其他风格时自动从平台服 `/theme-packs/` 或 CDN 按需拉取、落盘缓存并实时热切换 UI、2D 骨骼与地图。
 4. **「不肝、不氪、不像上班、随时玩」高转化良心商业化**：
    - 代码级锁死 `combatBonus == 0`、`isGacha == false`、无体力、无每日打卡、无滚服战力榜；国内无版号小游戏 `prod` 自动隐藏真钱内购与赠礼；
    - PC 买断 + 全队共享 DLC、小游戏周限额自愿激励 + 永久免广告卡、0 数值陪伴灵宠（送免费青云小灵狐）、1 局免费试穿（结算自动回收直推缺口 8.5 折礼盒 `bundle_starter_impulse_85`）、4 卷永不过期游历手记与 64 位黑卡退款位图精准回收。
@@ -72,10 +72,11 @@ python scripts/run_e2e_fullstack.py
 # 4. 本地一键启动双服供 Unity 编辑器实机联调（平台服 :18081 / 战斗服 :18082）
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_local_stack.ps1
 
-# 5. 按一端三风格标志 (-GameTheme) 与横竖屏朝向 (-Orientation) 物理裁剪构建客户端包（首包 <= 4 MiB）
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_client_themes.ps1 -GameTheme dao_q -Orientation both -Target WebGL
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_client_themes.ps1 -GameTheme coc_cartoon -Orientation landscape -Target Win64
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_client_themes.ps1 -GameTheme native -Orientation portrait -Target Win64
+# 5. 按配置优先内置单风格 (-PrimaryTheme / config/theme_package_config.json) 精简出包 + 同步导出其余风格按需 .yifupack 资源包
+python scripts/export_theme_packs.py
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_client_themes.ps1 -PrimaryTheme dao_q -Orientation both -Target WebGL
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_client_themes.ps1 -PrimaryTheme coc_cartoon -Orientation both -Target Win64
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_client_themes.ps1 -PrimaryTheme native -Orientation portrait -Target Win64
 python scripts/audit_webgl_budget.py
 
 # 6. 运行 10,000 局数值平衡蒙特卡洛仿真 & 跟进上游 xuanming-server-mmo 修复（零冲突校验）

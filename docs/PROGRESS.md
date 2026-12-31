@@ -1,5 +1,20 @@
 # 一符镇万妖 · 开发进度与换机接续记录
 
+## 2026-12-30 · 配置驱动「主包优先单风格 + 其余风格 `.yifupack` 按需拉取热切换」全栈闭环
+
+### 本次交付与核验
+1. **配置驱动主包优先单风格架构（拒绝三套风格全塞单包）**：
+   - 新增 `config/theme_package_config.json`（同步至 `yifuzhenwanyao-client/Assets/Resources/YifuThemeConfig.json`），采用兼容 Unity `JsonUtility` 的 100% 扁平数组结构声明 `primaryTheme`、`bundleAllInBasePackage = false`、`remoteThemePackBaseUrl = "/theme-packs"` 与三套启用风格列表；
+   - 新增 `scripts/export_theme_packs.py`（自动解析 `.png.meta` 中的 `spritePixelsToUnits`、`alignment/spritePivot`、`spriteBorder` 九宫格与 `wrapU` Repeat 平铺属性），一键导出跨全平台单文件按需资源包 `theme-packs/{dao_q,coc_cartoon,native}/theme_*.yifupack` + `manifest.json`（`dao_q` 含 `Themes/dao_q` 与 `DaoUi1to1` 共 144 项，确保非 `dao_q` 优先出包后仍可 100% 按需拉取切回 `dao_q`）；`/theme-packs/` 已加入 `.gitignore` 零仓库膨胀。
+2. **局外平台服 `/theme-packs/` 安全按需分发（`yifuzhenwanyao-server/yifu_platform`，上游修改文件数仍为 `0`）**：
+   - `internal/httpapi/server.go` 新增 `/theme-packs/` `GET/HEAD` 静态包分发（自动发现 `YIFU_THEME_PACKS_DIR` 或 `../../theme-packs`，支持 CORS `204` 预检、缓存头与严格路径清洗/防 `..` 目录穿越校验），通过 `TestThemePacksOnDemandStaticHostingAndTraversalGuard` 单测。
+3. **Unity `7000.0.0b2` 运行时按需拉取、持久化缓存与实时热切换（`yifuzhenwanyao-client`）**：
+   - 新增 `YifuRuntimeThemePack.cs`，升级 `YifuThemeManager.cs`：单风格优先包运行时仍完整列出 `dao_q` / `coc_cartoon` / `native` 三套风格并展示 `[主包优先]` / `[已缓存]` / `[按需拉取]` 状态；切至非内置风格时自动按「本地持久化缓存 → 远端 `/theme-packs/` 或 CDN HTTP 拉取并落盘 → 离线旁置 `ThemePacks/` 兜底」加载 `.yifupack` 并实时热切换横竖屏 UI、2D 分层骨骼与战场地面；
+   - 升级 `scripts/build_client_themes.ps1` 支持默认从 `config/theme_package_config.json` 读取优先内置风格或通过 `-PrimaryTheme` 覆盖，出包前自动导出 `.yifupack`、写入构建期 `YifuThemeConfig.json` 并物理剥离非优先风格资源；
+   - 实证通过：Unity `7000.0.0b2` `VerifyRuntimeThemePacksBatch`（3 套 `.yifupack` 九宫格/骨骼 Pivot/地图 Repeat 全部 `ok=true`）、`-PrimaryTheme coc_cartoon -Target Win64` 精简出包（`0` 错误）、`ClientContractCheck` 与 `python scripts/run_e2e_fullstack.py`（含 `[5i/6]` 真进程 HTTP 拉取 `.yifupack` SHA256 核验）100% 全绿。
+
+---
+
 ## 2026-12-29 · 十项全栈生产规范全量闭环：一端三风格（`dao_q`/`coc_cartoon`/`native`）× 横竖屏双独立 1:1 UI、`SpriteAtlas V2` 9 图集、2D 分层骨骼、三大独创杀手锏、45s 非阻断引导与物理裁剪多风格实编包交付
 
 ### 本次交付与核验
@@ -354,4 +369,4 @@
 
 ### 下一步可推进事项（按需开展）
 - 接入各渠道真实 SDK 密钥与商店配置（Steam AppID、WeChat AppID、TapTap/App Store/Google Play IAP 商品 ID）并进行真机实测；
-- 如需补充新春节/玩法 UI 或美术素材，优先通过本机多 Key 轮换脚本 `%LOCALAPPDATA%\DaoGameImageApi\Invoke-ImageApi.ps1`（锁定 `gpt-image-2.6-sunburst` / `max`）生成并随图落盘 `.generation.json` 回执。
+- 如需补充新春节/玩法 UI 或美术素材，统一通过 `scripts/Invoke-ImageApi.ps1 -ForceCodexFallback` 调用本机已登录 Codex CLI（锁定 `gpt-image-2.6-sunburst` / `max`）生成并随图落盘仓库相对路径 `.generation.json` 回执。

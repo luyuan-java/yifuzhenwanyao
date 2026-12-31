@@ -5,3 +5,4 @@ Thumbs.db
 *.log
 __pycache__/
 .local-data/
+/theme-packs/

@@ -1,19 +1,24 @@
 ﻿<#
 .SYNOPSIS
-    《一符镇万妖》一端三风格 + 横竖屏双独立 UI 按构建标志物理裁剪出包脚本（第四节 §4 & 第七节 §1）。
+    《一符镇万妖》配置驱动「主包优先单风格 + 其余风格按需拉取」物理裁剪出包脚本（第四节 §4 & 第七节 §1）。
 .DESCRIPTION
-    支持按 `-GameTheme dao_q|coc_cartoon|native|all` 与 `-Orientation landscape|portrait|both`
-    自动物理隔离非目标风格与非目标朝向的 Resources/图集资源（暂移至 Unity 忽略目录 `.ThemeStripStaging~` 并在 finally 100% 恢复），
-    注入编译宏 `GAME_THEME_*` 与 `GAME_ORIENTATION_*`，调用 Unity 7000 产出真实可运行构建包，并对 WebGL 构建自动执行首包 <= 4 MiB 审计。
+    默认读取 `config/theme_package_config.json` 中的 `primaryTheme`（亦可通过 `-PrimaryTheme` / `-GameTheme` 显式指定优先内置风格，如 `dao_q` 或 `coc_cartoon` 或 `native`）：
+    1. 先调用 `scripts/export_theme_packs.py` 导出三套风格的跨端单文件按需资源包 `theme-packs/<themeId>/theme_<themeId>.yifupack`（供平台服 `/theme-packs/` 或 CDN 按需拉取）；
+    2. 将本次构建选定的 `primaryTheme` 写入 `Assets/Resources/YifuThemeConfig.json`，并把非优先风格的 `Themes/<other>`、`DaoAtlases/Atlas_*_<other>.spriteatlasv2`（及非 `dao_q` 优先时的 `DaoUi1to1`）物理暂移出主包；
+    3. 调用 Unity 7000 产出仅含优先内置风格的精简运行包（运行时仍展示全部三套风格，玩家点击其他风格时自动从 `/theme-packs/` 或 CDN 拉取对应 `.yifupack` 并实时热切换）；
+    4. `finally` 块 100% 无损恢复暂移资源与默认 `YifuThemeConfig.json`。
     全脚本仅使用仓库相对路径与 Unity Hub 标准发现机制，零硬编码盘符。
 #>
 param(
-    [ValidateSet('dao_q', 'coc_cartoon', 'native', 'all')]
-    [string]$GameTheme = 'dao_q',
+    [Alias('PrimaryTheme')]
+    [ValidateSet('', 'dao_q', 'coc_cartoon', 'native', 'all')]
+    [string]$GameTheme = '',
     [ValidateSet('landscape', 'portrait', 'both')]
     [string]$Orientation = 'both',
     [ValidateSet('WebGL', 'Win64', 'Android')]
     [string]$Target = 'WebGL',
+    [string]$ThemeConfig = '',
+    [switch]$IncludeOfflineSidecarPacks,
     [string]$Output = '',
     [string]$UnityExe = ''
 )
@@ -21,6 +26,33 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $clientDir = Join-Path $repoRoot 'yifuzhenwanyao-client'
+$cfgPath = if (-not [string]::IsNullOrWhiteSpace($ThemeConfig)) {
+    (Resolve-Path $ThemeConfig).Path
+} else {
+    Join-Path $repoRoot 'config\theme_package_config.json'
+}
+
+if (-not (Test-Path -LiteralPath $cfgPath)) {
+    throw "未找到主题打包配置文件: $cfgPath"
+}
+$cfgRaw = Get-Content -LiteralPath $cfgPath -Raw -Encoding UTF8
+$cfgObj = $cfgRaw | ConvertFrom-Json
+
+if ([string]::IsNullOrWhiteSpace($GameTheme)) {
+    if ($cfgObj.bundleAllInBasePackage -eq $true) {
+        $GameTheme = 'all'
+    } elseif (-not [string]::IsNullOrWhiteSpace($cfgObj.primaryTheme)) {
+        $GameTheme = $cfgObj.primaryTheme.Trim().ToLowerInvariant()
+    } else {
+        $GameTheme = 'dao_q'
+    }
+}
+
+$effectivePrimary = if ($GameTheme -eq 'all') {
+    if (-not [string]::IsNullOrWhiteSpace($cfgObj.primaryTheme)) { $cfgObj.primaryTheme.Trim().ToLowerInvariant() } else { 'dao_q' }
+} else {
+    $GameTheme
+}
 
 function Resolve-UnityEditorExe([string]$ExplicitExe) {
     if (-not [string]::IsNullOrWhiteSpace($ExplicitExe) -and (Test-Path $ExplicitExe)) {
@@ -57,7 +89,17 @@ function Resolve-UnityEditorExe([string]$ExplicitExe) {
 }
 
 $unity = Resolve-UnityEditorExe $UnityExe
-Write-Host "[BuildThemes] Unity=$unity | Theme=$GameTheme | Orientation=$Orientation | Target=$Target"
+Write-Host "[BuildThemes] Unity=$unity | PrimaryTheme=$effectivePrimary (PackMode=$GameTheme) | Orientation=$Orientation | Target=$Target"
+
+# 0. 在物理剥离前先导出全量三套风格的按需 `.yifupack` 资源包（供平台服 `/theme-packs/` 或 CDN 按需下发）
+$exportScript = Join-Path $repoRoot 'scripts\export_theme_packs.py'
+& python $exportScript --config $cfgPath --no-sync-client-config
+if ($LASTEXITCODE -ne 0) {
+    throw "导出按需主题资源包 (.yifupack) 失败！"
+}
+
+$clientThemeCfgPath = Join-Path $clientDir 'Assets\Resources\YifuThemeConfig.json'
+$originalClientCfgBytes = if (Test-Path -LiteralPath $clientThemeCfgPath) { [System.IO.File]::ReadAllBytes($clientThemeCfgPath) } else { $null }
 
 $stagingRoot = Join-Path $clientDir 'Assets\.ThemeStripStaging~'
 $movedPairs = New-Object System.Collections.Generic.List[object]
@@ -83,7 +125,13 @@ try {
         Remove-Item -Recurse -Force $stagingRoot
     }
 
-    # 1. 单风格物理隔离：其余 2 套风格的 Themes/<other> 与 DaoAtlases/Atlas_*_<other>.spriteatlasv2 物理移出包体
+    # 将本次构建的优先主题写入 Resources/YifuThemeConfig.json（UTF-8 无 BOM）
+    $cfgObj.primaryTheme = $effectivePrimary
+    $cfgObj.bundleAllInBasePackage = ($GameTheme -eq 'all')
+    $buildCfgJson = ($cfgObj | ConvertTo-Json -Depth 8) + "`n"
+    [System.IO.File]::WriteAllText($clientThemeCfgPath, $buildCfgJson, (New-Object System.Text.UTF8Encoding($false)))
+
+    # 1. 主包单风格优先物理隔离：仅保留优先风格的资源进主包，其余 2 套风格走运行时 `.yifupack` 按需拉取
     $allThemes = @('dao_q', 'coc_cartoon', 'native')
     if ($GameTheme -ne 'all') {
         foreach ($th in $allThemes) {
@@ -95,7 +143,7 @@ try {
             }
         }
         if ($GameTheme -ne 'dao_q') {
-            # 非 dao_q 单风格出包时物理隔离 dao_q 横屏专属大底壳目录 DaoUi1to1
+            # 非 dao_q 作为优先主包时，物理移出 dao_q 横屏大底壳目录 DaoUi1to1（已完整打入 theme_dao_q.yifupack 按需包）
             Stage-OutIfPresent "Assets/Resources/DaoUi1to1"
         }
     }
@@ -145,7 +193,7 @@ try {
         $tail = if (Test-Path $logFile) { (Get-Content $logFile -Tail 60) -join "`n" } else { 'no log' }
         throw "Unity 批处理构建失败 (exit=$($proc.ExitCode)):`n$tail"
     }
-    Write-Host "[BuildThemes] Unity build succeeded ($Target / $GameTheme / $Orientation)."
+    Write-Host "[BuildThemes] Unity build succeeded ($Target / PrimaryTheme=$effectivePrimary / $Orientation)."
 } finally {
     function Restore-StagedEntry([string]$DstPath, [string]$SrcPath) {
         if (-not (Test-Path -LiteralPath $DstPath)) { return }
@@ -182,6 +230,32 @@ try {
     if (Test-Path $stagingRoot) {
         Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $stagingRoot
     }
+    if ($null -ne $originalClientCfgBytes) {
+        [System.IO.File]::WriteAllBytes($clientThemeCfgPath, $originalClientCfgBytes)
+    } else {
+        [System.IO.File]::Copy($cfgPath, $clientThemeCfgPath, $true)
+    }
+}
+
+if ($IncludeOfflineSidecarPacks -and $GameTheme -ne 'all') {
+    $buildDir = if (-not [string]::IsNullOrWhiteSpace($Output)) {
+        $fullOut = Join-Path $clientDir $Output
+        if ($Target -eq 'WebGL') { $fullOut } else { Split-Path -Parent $fullOut }
+    } elseif ($Target -eq 'Win64') {
+        Join-Path $clientDir "Builds\Win64_${GameTheme}_${Orientation}"
+    } elseif ($Target -eq 'Android') {
+        Join-Path $clientDir "Builds\Android_${GameTheme}_${Orientation}"
+    } else {
+        Join-Path $clientDir "Builds\WebGL_${GameTheme}_${Orientation}"
+    }
+    $sidecarDst = Join-Path $buildDir 'ThemePacks'
+    New-Item -ItemType Directory -Force -Path $sidecarDst | Out-Null
+    foreach ($th in @('dao_q', 'coc_cartoon', 'native')) {
+        if ($th -ne $GameTheme) {
+            Copy-Item -Recurse -Force (Join-Path $repoRoot "theme-packs\$th") (Join-Path $sidecarDst $th)
+        }
+    }
+    Write-Host "[BuildThemes] Copied non-primary on-demand sidecar packs into $sidecarDst"
 }
 
 if ($Target -eq 'WebGL') {
